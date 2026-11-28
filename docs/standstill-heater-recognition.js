@@ -1,0 +1,14 @@
+// Two-wire vertical heater grid with a separate heat/case mark, not a PE terminal.
+const lo=(l,k)=>Math.min(l.a[k],l.b[k]),hi=(l,k)=>Math.max(l.a[k],l.b[k]);
+export function recognizeStandstillHeaters(g,blocks){
+ const out=[],lines=(g.primitives||[]).filter(l=>!l.dashed),vs=lines.filter(l=>Math.abs(l.a.x-l.b.x)<.4),hs=lines.filter(l=>Math.abs(l.a.y-l.b.y)<.4);
+ for(const left of vs){const y=lo(left,'y'),h=hi(left,'y')-y;if(h<12||h>36)continue;const right=vs.find(l=>l.a.x-left.a.x>3&&l.a.x-left.a.x<12&&Math.abs(lo(l,'y')-y)<.4&&Math.abs(hi(l,'y')-y-h)<.4);if(!right)continue;const x=left.a.x,w=right.a.x-x,cx=x+w/2,rungs=hs.filter(l=>Math.abs(lo(l,'x')-x)<.4&&Math.abs(hi(l,'x')-x-w)<.4&&l.a.y>=y-.4&&l.a.y<=y+h+.4).sort((a,b)=>a.a.y-b.a.y);if(rungs.length<5||Math.abs(rungs[0].a.y-y)>.5||Math.abs(rungs.at(-1).a.y-y-h)>.5)continue;
+  const pitch=h/(rungs.length-1);if(rungs.slice(1).some((l,i)=>Math.abs(l.a.y-rungs[i].a.y-pitch)>.5))continue;
+  const top=vs.find(l=>Math.abs(l.a.x-cx)<.5&&Math.abs(hi(l,'y')-y)<.4&&lo(l,'y')<y-2),bottom=vs.find(l=>Math.abs(l.a.x-cx)<.5&&Math.abs(lo(l,'y')-y-h)<.4&&hi(l,'y')>y+h+2),bar=vs.find(l=>l.a.x>x+w+2&&l.a.x<x+w*2&&lo(l,'y')>y&&hi(l,'y')<y+h&&hi(l,'y')-lo(l,'y')>h*.5);if(!top||!bottom||!bar)continue;
+  if(lines.some(l=>l!==bar&&[l.a,l.b].some(p=>Math.abs(p.x-bar.a.x)<.4&&p.y>=lo(bar,'y')-.4&&p.y<=hi(bar,'y')+.4)))continue;
+  const near=blocks.filter(b=>b.x<x&&x-b.x<90&&x-(b.x+b.w)<18&&b.y>y-10&&b.y<y+h+18),v=near.find(b=>/^1[xX×][\d.]+V$/.test(b.text.replace(/\s/g,''))),power=near.find(b=>/^[\d.]+W\/[\d.]+A$/i.test(b.text.replace(/\s/g,'')));if(!v||!power)continue;const m=power.text.replace(/\s/g,'').match(/^([\d.]+)W\/([\d.]+)A$/i),caption=blocks.filter(b=>b.y>y+h+10&&b.y<y+h+85&&Math.abs(b.x+b.w/2-cx)<75).sort((a,b)=>Math.abs(a.y-b.y)<2?a.x-b.x:a.y-b.y).map(b=>b.text).join('');if(!/加热/.test(caption))continue;
+  const cable=blocks.filter(b=>/^\d+W\d+(?:\.\d+)?$/.test(b.text)&&b.x<x&&x-b.x<70&&b.y<y&&y-b.y<100).sort((a,b)=>b.y-a.y)[0],box={x:x-1,y,w:bar.a.x-x+2,h};if(out.some(d=>Math.abs(d.box.x-box.x)<1&&Math.abs(d.box.y-y)<1))continue;
+  out.push({id:'standstill-heater-'+out.length,type:'standstillHeater',tag:(cable?.text||'停机')+'·加热器（临时）',temporaryTag:true,sourceCable:cable?.text,sourceCaption:caption,displayName:'电机停机加热器（两线）',box,maskBoxes:[box],ports:[{id:'1',label:'供电端1（功能）',x:top.a.x,y},{id:'2',label:'供电端2（功能）',x:bottom.a.x,y:y+h}],ratings:{phases:1,voltageV:Number(v.text.match(/[xX×]([\d.]+)V/)[1]),powerW:Number(m[1]),powerKW:Number(m[1])/1000,currentA:Number(m[2]),sourceText:[v.text,power.text]},geometryDetected:true,confirmed:false,review:true,evidence:[{feature:'vertical_heater_grid_two_leads_isolated_heat_mark_nameplate_and_caption',count:rungs.length}],description:'两线停机加热负载；1/2仅为仿真功能端口，原图未标器件端子号。侧边短条为加热/外壳图形，未画外接PE，不生成PE端子；仅模拟通断，不计算温升和电流。'});
+ }
+ return out;
+}

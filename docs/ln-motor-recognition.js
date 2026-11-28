@@ -1,0 +1,11 @@
+import {circularContours,motorRatings} from './motor-connection-recognition.js?v=cross-page-repair-v1';
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+export function recognizeLNMotors(g,blocks,candidates){const out=[];for(const c of circularContours(g)){
+ if(c.r<7||!['M','~'].every(t=>blocks.some(b=>b.text.trim()===t&&b.x>=c.box.x&&b.x<=c.box.x+c.box.w&&b.y>=c.box.y&&b.y<=c.box.y+c.box.h)))continue;
+ const labels=['L','N'].map((t,i)=>blocks.filter(b=>b.text.trim()===t&&Math.abs(b.x-c.x)<c.r*.8&&(i?b.y>c.y:b.y<c.box.y)&&distance(b,c)<c.r*2).sort((a,b)=>distance(a,c)-distance(b,c))[0]);if(labels.some(b=>!b))continue;
+ const feeds=labels.map((b,i)=>(g.primitives||[]).filter(l=>!l.dashed&&Math.abs(l.a.x-l.b.x)<.4&&Math.abs(l.a.x-c.x)<c.r*.2&&Math.min(l.a.y,l.b.y)<(i?c.y+c.r*1.8:c.box.y+.8)&&Math.max(l.a.y,l.b.y)>(i?c.y+c.r-.8:c.y-c.r*1.8)&&distance(l.a,l.b)>2&&Math.max(distance(l.a,c),distance(l.b,c))<c.r*2).sort((a,z)=>distance(a.a,b)-distance(z.a,b))[0]);if(feeds.some(l=>!l))continue;
+ const ports=feeds.map((l,i)=>({id:i?'N':'L',label:i?'N':'L',...(distance(l.a,c)>distance(l.b,c)?l.a:l.b)}));
+ const pe=blocks.find(b=>b.text.trim()==='PE'&&b.x<c.x&&b.y>c.y&&distance(b,c)<c.r*2.5),earth=pe&&(g.primitives||[]).find(l=>!l.dashed&&Math.abs(l.a.x-l.b.x)>2&&Math.abs(l.a.y-l.b.y)>2&&Math.min(distance(l.a,c),distance(l.b,c))>c.r*.8&&Math.min(distance(l.a,c),distance(l.b,c))<c.r*1.2&&Math.max(distance(l.a,c),distance(l.b,c))<c.r*2&&Math.min(l.a.x,l.b.x)<c.box.x);if(earth)ports.push({id:'PE',label:'PE',...(distance(earth.a,c)>distance(earth.b,c)?earth.a:earth.b)});
+ const points=[{x:c.box.x,y:c.box.y},{x:c.box.x+c.box.w,y:c.box.y+c.box.h},...ports],box={x:Math.min(...points.map(p=>p.x)),y:Math.min(...points.map(p=>p.y)),w:Math.max(...points.map(p=>p.x))-Math.min(...points.map(p=>p.x)),h:Math.max(...points.map(p=>p.y))-Math.min(...points.map(p=>p.y))};const tag=candidates.filter(q=>/^\d*M\d+$/.test(q.code)&&distance(q,c)<c.r*6).sort((a,b)=>distance(a,c)-distance(b,c))[0]?.code||null;
+ out.push({id:'ln-motor-'+out.length,type:'lnMotor',tag,displayName:'L/N交流电机',box,maskBoxes:[c.box],ports,ratings:motorRatings(blocks,c.box),description:'圆形M及交流标记、L/N引线识别；保留PE独立保护接地，不推断电压或内部电路。',evidence:[{feature:'M_circle_AC_LN_independent_feeds',count:2}],geometryDetected:true,confirmed:false,review:true});
+ }return out;}

@@ -1,0 +1,25 @@
+// AC L/N surge protection: require two input modules, MOV/GDT protection geometry,
+// an enclosing segmented frame, real PE leads and a compatible model label.
+const lo=(l,k)=>Math.min(l.a[k],l.b[k]),hi=(l,k)=>Math.max(l.a[k],l.b[k]),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+export function recognizeACSurge(g,blocks,candidates=[]){
+ const out=[],lines=(g.primitives||[]).filter(l=>!l.dashed),vs=lines.filter(l=>Math.abs(l.a.x-l.b.x)<.4),hs=lines.filter(l=>Math.abs(l.a.y-l.b.y)<.4),rects=g.rectangles||[];
+ for(const l of blocks.filter(b=>b.text==='L')){
+  const n=blocks.filter(b=>b.text==='N'&&Math.abs(b.y-l.y)<1&&b.x-l.x>15&&b.x-l.x<55).sort((a,b)=>a.x-b.x)[0];if(!n)continue;const pitch=n.x-l.x;
+  const feeds=[l,n].map(b=>vs.filter(v=>Math.abs(v.a.x-b.x+1.5)<1&&lo(v,'y')<b.y&&lo(v,'y')>b.y-10&&hi(v,'y')>b.y&&hi(v,'y')<b.y+8&&hi(v,'y')-lo(v,'y')>4&&hi(v,'y')-lo(v,'y')<12).sort((a,c)=>Math.abs(a.a.x-b.x+1.5)-Math.abs(c.a.x-b.x+1.5))[0]);if(feeds.some(v=>!v)||Math.abs(hi(feeds[0],'y')-hi(feeds[1],'y'))>.6)continue;
+  const axes=feeds.map(v=>v.a.x),top=hi(feeds[0],'y'),modules=axes.map(x=>rects.find(r=>Math.abs(r.x+r.w/2-x)<.6&&Math.abs(r.w-pitch/2)<1&&Math.abs(r.h-r.w)<1&&r.y>top+pitch*.3&&r.y<top+pitch*.7));if(modules.some(v=>!v))continue;
+  const row=hs.filter(v=>Math.abs(v.a.y-top)<.5&&lo(v,'x')>axes[0]-pitch*1.3&&hi(v,'x')<axes[1]+pitch*.8),left=Math.min(...row.map(v=>lo(v,'x'))),right=Math.max(...row.map(v=>hi(v,'x')));if(row.length<4||left>axes[0]-pitch*.5||right<axes[1]+pitch*.3||right-left>pitch*3)continue;
+  const sides=[left,right].map(x=>vs.filter(v=>Math.abs(v.a.x-x)<.5&&lo(v,'y')>=top-.5&&lo(v,'y')<top+pitch*2.5&&hi(v,'y')<=top+pitch*2.8));if(sides.some(s=>s.length<5))continue;const bottoms=sides.map(s=>Math.max(...s.map(v=>hi(v,'y')))),bottom=Math.min(...bottoms);if(Math.abs(bottoms[0]-bottoms[1])>.6||bottom-top<pitch*1.5||bottom-top>pitch*2.7)continue;
+  const base=hs.filter(v=>Math.abs(v.a.y-bottom)<.5&&lo(v,'x')>=left-.5&&hi(v,'x')<=right+.5);if(base.length<4||Math.min(...base.map(v=>lo(v,'x')))>left+.5||Math.max(...base.map(v=>hi(v,'x')))<right-.5)continue;
+  const mov=lines.find(v=>Math.abs(v.a.x-v.b.x)>pitch*.25&&Math.abs(v.a.y-v.b.y)>pitch*.2&&lo(v,'x')>axes[0]-pitch*.3&&hi(v,'x')<axes[0]+pitch*.3&&lo(v,'y')>modules[0].y+modules[0].h&&hi(v,'y')<bottom-5);
+  const tube=(g.contours||[]).find(c=>!c.dashed&&c.points.length>20&&c.w>pitch*.15&&c.w<pitch*.35&&Math.abs(c.w-c.h)<1&&Math.abs(c.x+c.w/2-axes[1])<1&&c.y>modules[1].y+modules[1].h&&c.y+c.h<bottom-4);if(!mov||!tube)continue;
+  const pe=axes.map(x=>vs.find(v=>Math.abs(v.a.x-x)<.6&&Math.abs(lo(v,'y')-bottom)<.5&&hi(v,'y')-bottom>4&&hi(v,'y')-bottom<12));if(pe.some(v=>!v)||!pe.every(v=>blocks.some(b=>b.text==='PE'&&dist(b,{x:v.a.x,y:hi(v,'y')})<8)))continue;
+  const earthBus=hs.find(v=>Math.abs(lo(v,'x')-axes[0])<.5&&Math.abs(hi(v,'x')-axes[1])<.5&&v.a.y>bottom-6&&v.a.y<bottom);if(!earthBus)continue;
+  const box={x:left,y:top,w:right-left,h:bottom-top},models=blocks.filter(b=>/^DS4\d+[A-Z]*-\d+(?:\/[A-Z]+)?$/i.test(b.text.replace(/\s/g,''))&&b.x>left-110&&b.x<right+80&&b.y>top&&b.y<bottom),model=models.sort((a,b)=>dist(a,{x:right,y:top+box.h/2})-dist(b,{x:right,y:top+box.h/2}))[0];if(!model)continue;
+  const tag=candidates.filter(c=>/^\d+F\d+$/.test(c.code)&&c.x>left-75&&c.x<right+75&&c.y>top-5&&c.y<bottom).sort((a,b)=>dist(a,model)-dist(b,model))[0]?.code;if(!tag||out.some(d=>d.tag===tag))continue;
+  const ports=[{id:'L',label:'L',x:axes[0],y:lo(feeds[0],'y')},{id:'N',label:'N',x:axes[1],y:lo(feeds[1],'y')},...pe.map((v,i)=>({id:'PE'+(i+1),label:'PE',x:v.a.x,y:hi(v,'y')}))],blades=[];
+  const pins=['11','12','14'].map(id=>{const b=blocks.find(b=>b.text===id&&b.x>left-3&&b.x<left+pitch*.3&&b.y>top+pitch*.4&&b.y<bottom-pitch*.6);const tail=b&&hs.find(v=>Math.abs(lo(v,'x')-left)<.5&&hi(v,'x')>left+pitch*.2&&hi(v,'x')<left+pitch*.4&&Math.abs(v.a.y-b.y-1)<1);return tail?{id,label:id,x:left,y:tail.a.y}:null;});
+  if(pins.every(Boolean)){ports.push(...pins);const common=pins[0],nc=pins[1],no=pins[2],blade=lines.find(v=>Math.abs(lo(v,'x')-(left+pitch*.27))<1&&lo(v,'y')>nc.y&&hi(v,'y')<no.y&&Math.abs(v.a.x-v.b.x)>.5&&Math.abs(v.a.y-v.b.y)>1.5),noStem=vs.find(v=>v.a.x>left+pitch*.25&&v.a.x<left+pitch*.35&&Math.abs(hi(v,'y')-no.y)<.5&&lo(v,'y')>common.y);if(blade&&noStem){const movingEnd=Math.abs(blade.a.y-common.y)>Math.abs(blade.b.y-common.y)?'a':'b';blades.push({...blade,changeover:true,movingEnd,restPoint:blade[movingEnd],activePoint:{x:noStem.a.x,y:lo(noStem,'y')}});}}
+  out.push({id:'ac-surge-'+out.length,type:'spdACSingle',tag,displayName:'单相交流浪涌保护器（L/N/PE）',modelName:model.text,box,drawingBox:{x:left,y:Math.min(...ports.map(p=>p.y)),w:right-left,h:Math.max(...ports.map(p=>p.y))-Math.min(...ports.map(p=>p.y))},maskBoxes:[box],ports,blades,hiddenPorts:['11','12','14'].filter(id=>!ports.some(p=>p.id===id)),description:model.text+'；L/N保护支路不作稳态导线，两个PE端按原图接地母线贯通；本图初始11–12，手动模拟失效切到11–14。不计算浪涌、钳位电压和实际保护能力。',evidence:[{feature:'AC_model_LN_modules_MOV_GDT_segmented_frame_and_PE_bus',count:2}],geometryDetected:true,confirmed:false,review:true});
+ }
+ return out;
+}
