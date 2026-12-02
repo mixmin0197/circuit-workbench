@@ -1,0 +1,260 @@
+{
+ "IGBT": [
+  {
+   "type": "igbt",
+   "tag": "-5V1",
+   "box": {
+    "x": 120,
+    "y": 105,
+    "w": 33,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 150,
+     "y": 105
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 150,
+     "y": 135
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 120,
+     "y": 120
+    }
+   ],
+   "evidence": [
+    "generic_igbt_channel_gate_plate_arrow_tag"
+   ]
+  },
+  {
+   "type": "igbt",
+   "tag": "-5V2",
+   "box": {
+    "x": 270,
+    "y": 105,
+    "w": 33,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "E",
+     "label": "E",
+     "x": 300,
+     "y": 105
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 300,
+     "y": 135
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 270,
+     "y": 120
+    }
+   ],
+   "evidence": [
+    "generic_igbt_channel_gate_plate_arrow_tag"
+   ]
+  },
+  {
+   "type": "igbt",
+   "tag": "-5V3",
+   "box": {
+    "x": 420,
+    "y": 105,
+    "w": 33,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 450,
+     "y": 105
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 450,
+     "y": 135
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 420,
+     "y": 120
+    }
+   ],
+   "evidence": [
+    "generic_igbt_channel_gate_plate_arrow_tag"
+   ]
+  }
+ ],
+ "晶闸管": [
+  {
+   "type": "thyristor",
+   "tag": "-3V1",
+   "box": {
+    "x": 144,
+    "y": 105,
+    "w": 20,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 150,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 150,
+     "y": 129
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 164,
+     "y": 137
+    }
+   ],
+   "evidence": [
+    "generic_thyristor_triangle_bar_gate_tag"
+   ]
+  },
+  {
+   "type": "thyristor",
+   "tag": "-3V2",
+   "box": {
+    "x": 294,
+    "y": 105,
+    "w": 18,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 300,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 300,
+     "y": 129
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 312,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_thyristor_triangle_bar_gate_tag"
+   ]
+  },
+  {
+   "type": "thyristor",
+   "tag": "-3V3",
+   "box": {
+    "x": 444,
+    "y": 97,
+    "w": 20,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "K",
+     "label": "K",
+     "x": 450,
+     "y": 105
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 450,
+     "y": 129
+    },
+    {
+     "id": "G",
+     "label": "G1",
+     "x": 464,
+     "y": 97
+    }
+   ],
+   "evidence": [
+    "generic_thyristor_triangle_bar_gate_tag"
+   ]
+  }
+ ],
+ "稳压二极管": [
+  {
+   "type": "zener",
+   "tag": "-4V1",
+   "box": {
+    "x": 144,
+    "y": 105,
+    "w": 12,
+    "h": 27
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 150,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 150,
+     "y": 129
+    }
+   ],
+   "evidence": [
+    "generic_zener_bar_flags_tag"
+   ]
+  },
+  {
+   "type": "zener",
+   "tag": "-4V2",
+   "box": {
+    "x": 294,
+    "y": 102,
+    "w": 12,
+    "h": 27
+   },
+   "ports": [
+    {
+     "id": "K",
+     "label": "K",
+     "x": 300,
+     "y": 105
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 300,
+     "y": 129
+    }
+   ],
+   "evidence": [
+    "generic_zener_bar_flags_tag"
+   ]
+  }
+ ]
+}

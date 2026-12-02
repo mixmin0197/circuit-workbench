@@ -1,8 +1,8 @@
-import {documentAudit,pageRecord,RECOGNITION_REVISION} from './document-network.js?v=shaft-sensor-v1';
-import {documentLinkageAudit,establishDocumentLinkage} from './document-linkage.js?v=shaft-sensor-v1';
-import {analyzeProjectIdentity,identitySignature} from './project-identity.js?v=shaft-sensor-v1';
-import {portPosition} from './symbols.js?v=shaft-sensor-v1';
-import {tracePage} from './vector-trace.js?v=shaft-sensor-v1';
+import {documentAudit,pageRecord,RECOGNITION_REVISION} from './document-network.js?v=public-generic-symbols-v2';
+import {documentLinkageAudit,establishDocumentLinkage} from './document-linkage.js?v=public-generic-symbols-v2';
+import {analyzeProjectIdentity,identitySignature} from './project-identity.js?v=public-generic-symbols-v2';
+import {portPosition} from './symbols.js?v=public-generic-symbols-v2';
+import {tracePage} from './vector-trace.js?v=public-generic-symbols-v2';
 import * as pdfjs from './vendor/pdf.min.mjs';
 
 const json=JSON.stringify,pin=e=>e.component+':'+e.port,wireKey=w=>[pin(w.from),pin(w.to)].sort().join('|');

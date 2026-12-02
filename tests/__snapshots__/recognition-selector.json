@@ -1,0 +1,86 @@
+{
+ "左停右选择开关": [
+  {
+   "type": "selectorLR",
+   "tag": "5S13",
+   "actuator": "turn",
+   "box": {
+    "x": 430.2,
+    "y": 125,
+    "w": 36.8,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "3A",
+     "label": "3 · 触点1",
+     "x": 450,
+     "y": 125
+    },
+    {
+     "id": "4A",
+     "label": "4 · 触点1",
+     "x": 450,
+     "y": 135
+    },
+    {
+     "id": "4B",
+     "label": "4 · 触点2",
+     "x": 464,
+     "y": 125
+    },
+    {
+     "id": "3B",
+     "label": "3 · 触点2",
+     "x": 464,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_no_terminal_labels_tag",
+    "generic_two_no_poles_one_turn_left_right_legend"
+   ]
+  },
+  {
+   "type": "selectorLR",
+   "tag": "5S4",
+   "actuator": "turn",
+   "box": {
+    "x": 180.2,
+    "y": 125,
+    "w": 36.8,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "3A",
+     "label": "3 · 触点1",
+     "x": 200,
+     "y": 125
+    },
+    {
+     "id": "4A",
+     "label": "4 · 触点1",
+     "x": 200,
+     "y": 135
+    },
+    {
+     "id": "4B",
+     "label": "4 · 触点2",
+     "x": 214,
+     "y": 125
+    },
+    {
+     "id": "3B",
+     "label": "3 · 触点2",
+     "x": 214,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_no_terminal_labels_tag",
+    "generic_two_no_poles_one_turn_left_right_legend"
+   ]
+  }
+ ]
+}

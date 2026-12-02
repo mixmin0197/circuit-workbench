@@ -1,0 +1,499 @@
+{
+ "gridMonitor 初始状态": {
+  "coils": {},
+  "contacts": {},
+  "energized": [
+   "HL1",
+   "KF1",
+   "KV1"
+  ],
+  "closed": {
+   "FU3": true,
+   "KF1": true,
+   "KV1": true,
+   "QF1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "gridMonitor 缺相": {
+  "coils": {},
+  "contacts": {},
+  "energized": [],
+  "closed": {
+   "FU3": false,
+   "KF1": true,
+   "KV1": true,
+   "QF1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "interlock 初始状态": {
+  "coils": {
+   "KM1": false,
+   "KM2": false
+  },
+  "contacts": {
+   "KM1": false,
+   "KM2": false
+  },
+  "energized": [],
+  "closed": {
+   "AUX1": true,
+   "AUX2": true,
+   "SA1": false,
+   "SA2": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "interlock 同时合闸": {
+  "coils": {
+   "KM1": false,
+   "KM2": false
+  },
+  "contacts": {
+   "KM1": false,
+   "KM2": false
+  },
+  "energized": [],
+  "closed": {},
+  "remaining": {},
+  "inrush": {},
+  "unstable": true,
+  "shorts": [],
+  "warnings": [
+   "回路没有稳定状态：检查反馈、互锁或 PLC 联动条件"
+  ]
+ },
+ "pitchBackup 初始状态": {
+  "coils": {},
+  "contacts": {},
+  "energized": [
+   "HL1"
+  ],
+  "closed": {
+   "U1": true,
+   "VD1": true,
+   "VD2": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "pitchBackup 电量耗尽": {
+  "coils": {},
+  "contacts": {},
+  "energized": [],
+  "closed": {
+   "U1": false,
+   "VD1": true,
+   "VD2": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "precharge 冲击合闸": {
+  "coils": {
+   "C1": true,
+   "KM1": true,
+   "KM2": false
+  },
+  "contacts": {
+   "C1": false,
+   "KM1": true,
+   "KM2": false
+  },
+  "energized": [
+   "C1",
+   "KM1"
+  ],
+  "closed": {
+   "C1": false,
+   "C1S": false,
+   "KM1C": true,
+   "KM1N": false,
+   "KM2C": false,
+   "R1": true,
+   "SA1": true,
+   "SA2": true
+  },
+  "remaining": {
+   "C1": 3
+  },
+  "inrush": {
+   "C1": true
+  },
+  "unstable": false,
+  "shorts": [],
+  "warnings": [
+   "C1：直流母线未经预充电电阻直接得电（冲击合闸）"
+  ]
+ },
+ "precharge 初始状态": {
+  "coils": {
+   "C1": false,
+   "KM1": false,
+   "KM2": false
+  },
+  "contacts": {
+   "C1": false,
+   "KM1": false,
+   "KM2": false
+  },
+  "energized": [],
+  "closed": {
+   "C1": false,
+   "C1S": false,
+   "KM1C": false,
+   "KM1N": true,
+   "KM2C": false,
+   "R1": true,
+   "SA1": false,
+   "SA2": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "precharge 完成": {
+  "coils": {
+   "C1": true,
+   "KM1": true,
+   "KM2": false
+  },
+  "contacts": {
+   "C1": true,
+   "KM1": true,
+   "KM2": false
+  },
+  "energized": [
+   "C1",
+   "KM1"
+  ],
+  "closed": {
+   "C1": true,
+   "C1S": true,
+   "KM1C": true,
+   "KM1N": false,
+   "KM2C": false,
+   "R1": true,
+   "SA1": true,
+   "SA2": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "self 初始状态": {
+  "coils": {
+   "KM1": false
+  },
+  "contacts": {
+   "KM1": false
+  },
+  "energized": [],
+  "closed": {
+   "KAUX": false,
+   "KLAMP": false,
+   "KMAIN": false,
+   "QF1": true,
+   "SB0": true,
+   "SB1": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "self 失电后来电": {
+  "coils": {
+   "KM1": false
+  },
+  "contacts": {
+   "KM1": false
+  },
+  "energized": [],
+  "closed": {
+   "KAUX": false,
+   "KLAMP": false,
+   "KMAIN": false,
+   "QF1": false,
+   "SB0": true,
+   "SB1": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "self 自保持": {
+  "coils": {
+   "KM1": true
+  },
+  "contacts": {
+   "KM1": true
+  },
+  "energized": [
+   "HL1",
+   "KM1",
+   "M1"
+  ],
+  "closed": {
+   "KAUX": true,
+   "KLAMP": true,
+   "KMAIN": true,
+   "QF1": true,
+   "SB0": true,
+   "SB1": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "tof 初始状态": {
+  "coils": {
+   "KT1": false
+  },
+  "contacts": {},
+  "energized": [],
+  "closed": {
+   "KTA": false,
+   "SA1": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "ton 初始状态": {
+  "coils": {
+   "KT1": false
+  },
+  "contacts": {
+   "KT1": false
+  },
+  "energized": [],
+  "closed": {
+   "KTA": false,
+   "SA1": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "windSafety 初始状态": {
+  "coils": {
+   "KA1": false
+  },
+  "contacts": {
+   "KA1": false
+  },
+  "energized": [
+   "KS1",
+   "KW1"
+  ],
+  "closed": {
+   "ES1": true,
+   "KAH": false,
+   "KAL": false,
+   "KS1": true,
+   "KW1": true,
+   "SB1": false,
+   "SQ1": true,
+   "SV1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "windSafety 断开：右扭缆极限": {
+  "coils": {
+   "KA1": false
+  },
+  "contacts": {
+   "KA1": false
+  },
+  "energized": [
+   "KS1",
+   "KW1"
+  ],
+  "closed": {
+   "ES1": true,
+   "KAH": false,
+   "KAL": false,
+   "KS1": true,
+   "KW1": true,
+   "SB1": false,
+   "SQ1": true,
+   "SV1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "windSafety 断开：左扭缆极限": {
+  "coils": {
+   "KA1": false
+  },
+  "contacts": {
+   "KA1": false
+  },
+  "energized": [
+   "KS1",
+   "KW1"
+  ],
+  "closed": {
+   "ES1": true,
+   "KAH": false,
+   "KAL": false,
+   "KS1": true,
+   "KW1": true,
+   "SB1": false,
+   "SQ1": true,
+   "SV1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "windSafety 断开：急停": {
+  "coils": {
+   "KA1": false
+  },
+  "contacts": {
+   "KA1": false
+  },
+  "energized": [
+   "KS1",
+   "KW1"
+  ],
+  "closed": {
+   "ES1": false,
+   "KAH": false,
+   "KAL": false,
+   "KS1": true,
+   "KW1": true,
+   "SB1": false,
+   "SQ1": true,
+   "SV1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "windSafety 断开：振动": {
+  "coils": {
+   "KA1": false
+  },
+  "contacts": {
+   "KA1": false
+  },
+  "energized": [
+   "KS1",
+   "KW1"
+  ],
+  "closed": {
+   "ES1": true,
+   "KAH": false,
+   "KAL": false,
+   "KS1": true,
+   "KW1": true,
+   "SB1": false,
+   "SQ1": true,
+   "SV1": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "windSafety 断开：看门狗": {
+  "coils": {
+   "KA1": false
+  },
+  "contacts": {
+   "KA1": false
+  },
+  "energized": [
+   "KS1"
+  ],
+  "closed": {
+   "ES1": true,
+   "KAH": false,
+   "KAL": false,
+   "KS1": true,
+   "KW1": true,
+   "SB1": false,
+   "SQ1": true,
+   "SV1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "windSafety 断开：过速": {
+  "coils": {
+   "KA1": false
+  },
+  "contacts": {
+   "KA1": false
+  },
+  "energized": [
+   "KS1",
+   "KW1"
+  ],
+  "closed": {
+   "ES1": true,
+   "KAH": false,
+   "KAL": false,
+   "KS1": true,
+   "KW1": true,
+   "SB1": false,
+   "SQ1": true,
+   "SV1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ }
+}

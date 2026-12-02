@@ -1,0 +1,168 @@
+{
+ "RC 抑制支路": [
+  {
+   "type": "coil",
+   "tag": "5K1",
+   "box": {
+    "x": 138.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "A1",
+     "label": "A1",
+     "x": 150,
+     "y": 115
+    },
+    {
+     "id": "A2",
+     "label": "A2",
+     "x": 150,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_in_wire_gap_terminal_labels_tag"
+   ]
+  },
+  {
+   "type": "rcSnubber",
+   "tag": "5R1",
+   "box": {
+    "x": 185.75,
+    "y": 115,
+    "w": 8.5,
+    "h": 22.7
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 190,
+     "y": 115
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 190,
+     "y": 137.7
+    }
+   ],
+   "evidence": [
+    "generic_resistor_box_and_capacitor_plates_terminal_labels_tag"
+   ]
+  },
+  {
+   "type": "rcSnubber",
+   "tag": "5R2",
+   "box": {
+    "x": 327,
+    "y": 115,
+    "w": 6,
+    "h": 14.1
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 330,
+     "y": 115
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 330,
+     "y": 129.1
+    }
+   ],
+   "evidence": [
+    "generic_resistor_box_and_capacitor_plates_tag"
+   ]
+  }
+ ],
+ "分励脱扣器": [
+  {
+   "type": "shuntRelease",
+   "tag": "-7Q4-YO",
+   "box": {
+    "x": 318.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "C2",
+     "label": "C2",
+     "x": 330,
+     "y": 115
+    },
+    {
+     "id": "C1",
+     "label": "C1",
+     "x": 330,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_c1_c2_terminals_tag"
+   ]
+  },
+  {
+   "type": "shuntRelease",
+   "tag": "7Q3.YO",
+   "box": {
+    "x": 138.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "C1",
+     "label": "C1",
+     "x": 150,
+     "y": 115
+    },
+    {
+     "id": "C2",
+     "label": "C2",
+     "x": 150,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_c1_c2_terminals_tag"
+   ]
+  },
+  {
+   "type": "shuntRelease",
+   "tag": "分励脱扣（临时）",
+   "box": {
+    "x": 498.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "C1",
+     "label": "C1",
+     "x": 510,
+     "y": 115
+    },
+    {
+     "id": "C2",
+     "label": "C2",
+     "x": 510,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_c1_c2_terminals"
+   ]
+  }
+ ]
+}

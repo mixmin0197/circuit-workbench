@@ -1,0 +1,167 @@
+{
+ "KT 线圈": [
+  {
+   "type": "timerON",
+   "tag": "-KT1",
+   "box": {
+    "x": 290,
+    "y": 325,
+    "w": 20,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "A1",
+     "label": "A1",
+     "x": 300,
+     "y": 325
+    },
+    {
+     "id": "A2",
+     "label": "A2",
+     "x": 300,
+     "y": 345
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_in_wire_gap_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_timer_code",
+     "count": 1
+    }
+   ],
+   "delayModeUnknown": true
+  }
+ ],
+ "二极管": [
+  {
+   "type": "diode",
+   "tag": "-V1",
+   "box": {
+    "x": 294,
+    "y": 265,
+    "w": 12,
+    "h": 24
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 300,
+     "y": 265
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 300,
+     "y": 289
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_diode_triangle_bar_tag",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "电容": [
+  {
+   "type": "capacitor",
+   "tag": "-C1",
+   "box": {
+    "x": 292,
+    "y": 277,
+    "w": 16,
+    "h": 6
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 300,
+     "y": 277
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 283
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_capacitor_parallel_plates_tag",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "电感": [
+  {
+   "type": "reactor",
+   "tag": "-L1",
+   "box": {
+    "x": 297,
+    "y": 255,
+    "w": 9,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 300,
+     "y": 255
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_arc_humps_tag",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "锯齿电阻": [
+  {
+   "type": "resistor",
+   "tag": "-R1",
+   "box": {
+    "x": 295,
+    "y": 255,
+    "w": 10,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 300,
+     "y": 255
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_zigzag_tag",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

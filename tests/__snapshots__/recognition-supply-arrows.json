@@ -1,0 +1,168 @@
+{
+ "来线电源": [
+  {
+   "type": "threephase",
+   "tag": "690V-L1-1 / 690V-L2-1 / 690V-L3-1 / 690V-N-1",
+   "box": {
+    "x": 59.9,
+    "y": 67.8,
+    "w": 14.4,
+    "h": 56.4
+   },
+   "ports": [
+    {
+     "id": "L1",
+     "label": "690V-L1-1",
+     "x": 67.1,
+     "y": 75,
+     "side": "in",
+     "reference": "/03-2"
+    },
+    {
+     "id": "L2",
+     "label": "690V-L2-1",
+     "x": 67.1,
+     "y": 89,
+     "side": "in",
+     "reference": "/03-2"
+    },
+    {
+     "id": "L3",
+     "label": "690V-L3-1",
+     "x": 67.1,
+     "y": 103,
+     "side": "in",
+     "reference": "/03-2"
+    },
+    {
+     "id": "N",
+     "label": "690V-N-1",
+     "x": 67.1,
+     "y": 117,
+     "side": "in",
+     "reference": "/03-2"
+    }
+   ],
+   "hiddenPorts": [],
+   "state": true,
+   "boundary": true,
+   "evidence": [
+    {
+     "feature": "generic_supply_arrows",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "type": "ac",
+   "tag": "AUX-L / AUX-N",
+   "box": {
+    "x": 59.9,
+    "y": 167.8,
+    "w": 14.4,
+    "h": 28.4
+   },
+   "ports": [
+    {
+     "id": "P",
+     "label": "AUX-L",
+     "x": 67.1,
+     "y": 175,
+     "side": "in",
+     "reference": "/03-4"
+    },
+    {
+     "id": "N",
+     "label": "AUX-N",
+     "x": 67.1,
+     "y": 189,
+     "side": "in",
+     "reference": "/03-4"
+    }
+   ],
+   "hiddenPorts": [],
+   "state": true,
+   "boundary": true,
+   "evidence": [
+    {
+     "feature": "generic_supply_arrows",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "dc",
+   "tag": "PUMP_24V / PUMP_0V",
+   "box": {
+    "x": 59.9,
+    "y": 247.8,
+    "w": 14.4,
+    "h": 34.4
+   },
+   "ports": [
+    {
+     "id": "P",
+     "label": "PUMP_24V",
+     "x": 67.1,
+     "y": 255,
+     "side": "in",
+     "reference": "/04-1"
+    },
+    {
+     "id": "N",
+     "label": "PUMP_0V",
+     "x": 67.1,
+     "y": 275,
+     "side": "in",
+     "reference": "/04-1"
+    }
+   ],
+   "hiddenPorts": [],
+   "state": true,
+   "boundary": true,
+   "evidence": [
+    {
+     "feature": "generic_supply_arrows",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "dc",
+   "tag": "L+ / M",
+   "box": {
+    "x": 59.9,
+    "y": 327.8,
+    "w": 14.4,
+    "h": 34.4
+   },
+   "ports": [
+    {
+     "id": "P",
+     "label": "L+",
+     "x": 67.1,
+     "y": 335,
+     "side": "in",
+     "reference": "/04-2"
+    },
+    {
+     "id": "N",
+     "label": "M",
+     "x": 67.1,
+     "y": 355,
+     "side": "in",
+     "reference": "/04-2"
+    }
+   ],
+   "hiddenPorts": [],
+   "state": true,
+   "boundary": true,
+   "evidence": [
+    {
+     "feature": "generic_supply_arrows",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "PLC 通道": [
+  {
+   "type": "plcDI",
+   "tag": "-KF2.I0.3",
+   "channel": "I0.3",
+   "module": "-KF2",
+   "pin": "21",
+   "box": {
+    "x": 100,
+    "y": 217,
+    "w": 85,
+    "h": 78
+   },
+   "ports": [
+    {
+     "id": "I",
+     "label": "21",
+     "x": 142.5,
+     "y": 295
+    }
+   ],
+   "hiddenPorts": [
+    "M"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_leads_channel_pins",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "plcDO",
+   "tag": "-KF2.Q1.2",
+   "channel": "Q1.2",
+   "module": "-KF2",
+   "pin": "34",
+   "box": {
+    "x": 240,
+    "y": 217,
+    "w": 85,
+    "h": 78
+   },
+   "ports": [
+    {
+     "id": "Q",
+     "label": "34",
+     "x": 282.5,
+     "y": 295
+    }
+   ],
+   "hiddenPorts": [
+    "P",
+    "M"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_leads_channel_pins",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "plcDI",
+   "tag": "-KF2.%I4.7",
+   "channel": "%I4.7",
+   "module": "-KF2",
+   "pin": "9",
+   "box": {
+    "x": 380,
+    "y": 217,
+    "w": 85,
+    "h": 78
+   },
+   "ports": [
+    {
+     "id": "I",
+     "label": "9",
+     "x": 422.5,
+     "y": 295
+    }
+   ],
+   "hiddenPorts": [
+    "M"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_leads_channel_pins",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalInterface1",
+   "tag": "-KF5.AI3",
+   "channel": "AI3",
+   "module": "-KF5",
+   "pin": "12",
+   "box": {
+    "x": 520,
+    "y": 217,
+    "w": 85,
+    "h": 78
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "12",
+     "x": 562.5,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_leads_channel_pins",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "五针通道": [
+  {
+   "type": "signalChannel5",
+   "tag": "-KF8.CH2",
+   "channel": "CH2",
+   "module": "-KF8",
+   "box": {
+    "x": 200,
+    "y": 225,
+    "w": 150,
+    "h": 70
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 225,
+     "y": 295
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 250,
+     "y": 295
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 275,
+     "y": 295
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 303.7,
+     "y": 295
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 328.7,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_leads_channel_pins",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "现场设备方框": [
+  {
+   "type": "fieldSignal3",
+   "tag": "方框接口（临时）",
+   "box": {
+    "x": 300,
+    "y": 255,
+    "w": 90,
+    "h": 90
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "+",
+     "x": 300,
+     "y": 275
+    },
+    {
+     "id": "2",
+     "label": "-",
+     "x": 300,
+     "y": 300
+    },
+    {
+     "id": "3",
+     "label": "PE",
+     "x": 300,
+     "y": 325
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_leads_pins",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}

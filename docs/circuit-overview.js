@@ -1,4 +1,4 @@
-import {analyzeProjectIdentity} from './project-identity.js?v=shaft-sensor-v1';
+import {analyzeProjectIdentity} from './project-identity.js?v=public-generic-symbols-v2';
 export const systems=[
  ['power','供配电与UPS',/供电|配电|电源|主模|POWER SUPPLY|\bUPS\b|SUPPLY DISTRIBUTION/i,'#6473ce'],
  ['pitch','变桨系统',/变桨|PITCH/i,'#379db1'],

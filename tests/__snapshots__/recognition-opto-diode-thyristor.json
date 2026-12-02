@@ -1,0 +1,136 @@
+{
+ "光耦": [
+  {
+   "type": "optocouplerDiode",
+   "tag": "-U11",
+   "box": {
+    "x": 94,
+    "y": 105,
+    "w": 46,
+    "h": 24
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 100,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 100,
+     "y": 129
+    },
+    {
+     "id": "A2",
+     "label": "A2",
+     "x": 134,
+     "y": 105
+    },
+    {
+     "id": "K2",
+     "label": "K2",
+     "x": 134,
+     "y": 129
+    }
+   ],
+   "evidence": [
+    "generic_optocoupler_led_arrows_photodiode_tag"
+   ],
+   "description": "通用规则识别：发光二极管的两个箭头指向旁边的光敏二极管（光耦）；A/K 为输入、A2/K2 为输出；待核对"
+  },
+  {
+   "type": "optocouplerThyristor",
+   "tag": "-U12",
+   "box": {
+    "x": 244,
+    "y": 105,
+    "w": 54,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 250,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 250,
+     "y": 129
+    },
+    {
+     "id": "A2",
+     "label": "A2",
+     "x": 284,
+     "y": 105
+    },
+    {
+     "id": "K2",
+     "label": "K2",
+     "x": 284,
+     "y": 129
+    },
+    {
+     "id": "G2",
+     "label": "G2",
+     "x": 298,
+     "y": 137
+    }
+   ],
+   "evidence": [
+    "generic_optocoupler_led_arrows_photothyristor_tag"
+   ],
+   "description": "通用规则识别：发光二极管的两个箭头指向旁边的光控晶闸管（光耦）；A/K 为输入、A2/K2、门极 G2 为输出；待核对"
+  },
+  {
+   "type": "optocouplerThyristor",
+   "tag": "光耦（临时）",
+   "box": {
+    "x": 394,
+    "y": 105,
+    "w": 54,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 400,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 400,
+     "y": 129
+    },
+    {
+     "id": "A2",
+     "label": "A2",
+     "x": 434,
+     "y": 105
+    },
+    {
+     "id": "K2",
+     "label": "K2",
+     "x": 434,
+     "y": 129
+    },
+    {
+     "id": "G2",
+     "label": "G2",
+     "x": 448,
+     "y": 137
+    }
+   ],
+   "evidence": [
+    "generic_optocoupler_led_arrows_photothyristor"
+   ],
+   "description": "通用规则识别：发光二极管的两个箭头指向旁边的光控晶闸管（光耦）；A/K 为输入、A2/K2、门极 G2 为输出；待核对"
+  }
+ ]
+}

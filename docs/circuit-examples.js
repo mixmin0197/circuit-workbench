@@ -1,5 +1,5 @@
 // These are newly drawn generic teaching circuits, not extracted customer drawings.
-import {defaultComponent,portPosition} from './symbols.js?v=shaft-sensor-v1';
+import {defaultComponent,portPosition} from './symbols.js?v=public-generic-symbols-v2';
 const project=name=>({schema:'circuit-builder/1',name,components:[],wires:[],notes:[]});
 function add(p,id,type,x,y,options={}){const c={...defaultComponent(type,x,y,p.components),id,tag:options.tag||id,...options};p.components.push(c);return c;}
 function wire(p,a,ap,b,bp,points=[]){p.wires.push({id:crypto.randomUUID(),from:{component:a,port:ap},to:{component:b,port:bp},points:points.map(([x,y])=>({x,y}))});}

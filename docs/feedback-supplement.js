@@ -1,4 +1,4 @@
-import {portPosition} from './symbols.js?v=shaft-sensor-v1';
+import {portPosition} from './symbols.js?v=public-generic-symbols-v2';
 export const FEEDBACK_REVISION='feedback-supplement-1';
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const sameSource=(a,b)=>a.type===b.type&&a.tag===b.tag&&a.sourceGeometry&&b.sourceGeometry&&['x','y','w','h'].every(k=>Math.abs(a.sourceGeometry.box[k]-b.sourceGeometry.box[k])<.25);

@@ -1,0 +1,211 @@
+{
+ "带外壳": [
+  {
+   "type": "immersionHeater",
+   "tag": "OIL SUMP HEATER（临时）",
+   "box": {
+    "x": 100,
+    "y": 167,
+    "w": 56,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 114,
+     "y": 167
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 128,
+     "y": 167
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_heating_element_in_housing",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "type": "heater3",
+   "tag": "-W17·加热器（临时）",
+   "box": {
+    "x": 300,
+    "y": 167,
+    "w": 56,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "U",
+     "label": "U",
+     "x": 314,
+     "y": 167
+    },
+    {
+     "id": "V",
+     "label": "V",
+     "x": 328,
+     "y": 167
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "x": 342,
+     "y": 167
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 328,
+     "y": 195
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_heating_element_in_housing",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "type": "heater3",
+   "tag": "加热器（临时）",
+   "box": {
+    "x": 500,
+    "y": 167,
+    "w": 56,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "U",
+     "label": "U",
+     "x": 514,
+     "y": 167
+    },
+    {
+     "id": "V",
+     "label": "V",
+     "x": 528,
+     "y": 167
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "x": 542,
+     "y": 167
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_heating_element_in_housing",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "type": "heater",
+   "tag": "CABINET HEATER（临时）",
+   "box": {
+    "x": 100,
+    "y": 367,
+    "w": 56,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 118,
+     "y": 367
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 138,
+     "y": 367
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_heating_element_in_housing",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "裸元件": [
+  {
+   "type": "heater",
+   "tag": "-E5",
+   "box": {
+    "x": 489.5,
+    "y": 191.5,
+    "w": 21,
+    "h": 14
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 489.5,
+     "y": 195
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 510.5,
+     "y": 195
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_hatched_box_tag",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "heater",
+   "tag": "加热器（临时）",
+   "box": {
+    "x": 189.5,
+    "y": 191.5,
+    "w": 21,
+    "h": 7
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 189.5,
+     "y": 195
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 210.5,
+     "y": 195
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_heating_element",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import {plcInputPort} from './plc-rules.js?v=plc-rules-v1';
-import {terminalDescriptors} from './project-identity.js?v=shaft-sensor-v1';
-import {defs,node} from './symbols.js?v=shaft-sensor-v1';
+import {terminalDescriptors} from './project-identity.js?v=public-generic-symbols-v2';
+import {defs,node} from './symbols.js?v=public-generic-symbols-v2';
 
 export const wireLabels={
  phase:'火线 L',neutral:'零线 N',pe:'保护地 PE',dcPlus:'直流正极',dcCommon:'直流负极 / 0V',

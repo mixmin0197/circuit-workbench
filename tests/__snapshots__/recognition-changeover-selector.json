@@ -1,0 +1,112 @@
+{
+ "转换开关": [
+  {
+   "type": "selector",
+   "tag": "-S1",
+   "actuator": "turn",
+   "ports": [
+    {
+     "id": "C",
+     "label": "11",
+     "x": 150,
+     "y": 295
+    },
+    {
+     "id": "1",
+     "label": "12",
+     "x": 134,
+     "y": 275
+    },
+    {
+     "id": "2",
+     "label": "14",
+     "x": 150,
+     "y": 275
+    }
+   ],
+   "description": "通用规则识别：转换开关（公共端 11，静止时接 12，转动后接 14）；执行机构为旋转操作（保持型旋钮）；待核对",
+   "evidence": [
+    {
+     "feature": "generic_changeover_terminal_triple_tag",
+     "count": 3
+    },
+    {
+     "feature": "generic_changeover_actuator_turn",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "selector",
+   "tag": "-S2",
+   "actuator": "key",
+   "ports": [
+    {
+     "id": "C",
+     "label": "11",
+     "x": 300,
+     "y": 295
+    },
+    {
+     "id": "1",
+     "label": "12",
+     "x": 284,
+     "y": 275
+    },
+    {
+     "id": "2",
+     "label": "14",
+     "x": 300,
+     "y": 275
+    }
+   ],
+   "description": "通用规则识别：转换开关（公共端 11，静止时接 12，转动后接 14）；执行机构为钥匙操作（保持型）；待核对",
+   "evidence": [
+    {
+     "feature": "generic_changeover_terminal_triple_tag",
+     "count": 3
+    },
+    {
+     "feature": "generic_changeover_actuator_key",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "selector",
+   "tag": "-S3",
+   "actuator": "handwheel",
+   "ports": [
+    {
+     "id": "C",
+     "label": "11",
+     "x": 450,
+     "y": 295
+    },
+    {
+     "id": "1",
+     "label": "12",
+     "x": 434,
+     "y": 275
+    },
+    {
+     "id": "2",
+     "label": "14",
+     "x": 450,
+     "y": 275
+    }
+   ],
+   "description": "通用规则识别：转换开关（公共端 11，静止时接 12，转动后接 14）；执行机构为手轮操作（保持型）；待核对",
+   "evidence": [
+    {
+     "feature": "generic_changeover_terminal_triple_tag",
+     "count": 3
+    },
+    {
+     "feature": "generic_changeover_actuator_handwheel",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

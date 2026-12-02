@@ -1,6 +1,6 @@
 import {plcOutputRequested,plcRuleState} from './plc-rules.js?v=plc-rules-v1';
-import {canForceCoil} from './circuit-solver.js?v=shaft-sensor-v1';
-import {coilTypes,defs,loadTypes,manualTypes,momentaryTypes,referenceTypes} from './symbols.js?v=shaft-sensor-v1';
+import {canForceCoil} from './circuit-solver.js?v=public-generic-symbols-v2';
+import {coilTypes,defs,loadTypes,manualTypes,momentaryTypes,referenceTypes} from './symbols.js?v=public-generic-symbols-v2';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const names=new Intl.Collator('zh-CN',{numeric:true});
@@ -18,6 +18,7 @@ function controls(component,suppressed){
  if(type==='plcDO')return plcControls(component);
  if(momentaryTypes.includes(type))return [['hold','按住操作']];
  if(model?.selectorLR)return [['left','左转'],['center','中位停止'],['right','右转']];
+ if(model?.positionTable)return (component.positions||component.sourceGeometry?.positions||[]).map((t,i)=>['pos-'+i,t+'位']);
  if(model?.twistCam)return [['left','左极限'],['center','恢复正常'],['right','右极限']];
  if(model?.brakingThermal)return [['hot','模拟过温'],['cool','恢复正常']];
  if(breakerTypes.has(type)||model?.breakerOwner)return [['trip','模拟脱扣'],['reset','合闸 / 复位']];
@@ -57,6 +58,10 @@ function status(c,state,result,suppressed){
  if(model?.statusOwner||model?.status)return [c.state?'模拟失效':'正常',c.state?'warn':'idle'];
  if(model?.brakingThermal)return [state.tripped?'已过温':'正常',state.tripped?'warn':'idle'];
  if(type==='estop'||model?.emergencyOwner)return [c.state?'已按下':'已复位',c.state?'warn':'idle'];
+ if(model?.positionTable){
+  const names=c.positions||c.sourceGeometry?.positions||[],t=c.positionTable||c.sourceGeometry?.positionTable||[],p=c.position??0;
+  return [(names[p]??'?')+'位',t.some(r=>r?.[p]===true)?'on':'idle'];
+ }
  if(model?.selectorLR||model?.twistCam){
   const labels=model.selectorLR?['左转','中位停止','右转']:['左极限','正常','右极限'];
   return [labels[(c.position||0)+1],c.position?model.twistCam?'warn':'on':'idle'];

@@ -1,0 +1,136 @@
+{
+ "刀片在轴线上": [
+  {
+   "type": "selectorRotary",
+   "tag": "-S1",
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 300,
+     "y": 295
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 284,
+     "y": 273
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 273
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 316,
+     "y": 273
+    }
+   ],
+   "hiddenPorts": [
+    "4",
+    "5",
+    "6"
+   ],
+   "positions": [
+    "1",
+    "2",
+    "3"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 1,
+   "description": "通用规则识别：单刀3掷转换开关，3个档位（1 / 2 / 3）；公共端 C 每档接一个输出端；静止在刀片所在的 2 位；刀片画在公共端引线的延长线上，铰点取刀片和引线的分笔处；档位名取自输出端子号，待核对",
+   "evidence": [
+    {
+     "feature": "generic_rotary_blade_on_axis",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "单刀三掷": [
+  {
+   "type": "selectorRotary",
+   "tag": "-S1",
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 300,
+     "y": 295
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 284,
+     "y": 273
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 273
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 316,
+     "y": 273
+    }
+   ],
+   "hiddenPorts": [
+    "4",
+    "5",
+    "6"
+   ],
+   "positions": [
+    "1",
+    "2",
+    "3"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 0,
+   "description": "通用规则识别：单刀3掷转换开关，3个档位（1 / 2 / 3）；公共端 C 每档接一个输出端；静止在刀片所在的 1 位；档位名取自输出端子号，待核对",
+   "evidence": [
+    {
+     "feature": "generic_rotary_blade_fan",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}

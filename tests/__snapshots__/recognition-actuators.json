@@ -1,0 +1,60 @@
+{
+ "推动 常开": [
+  {
+   "type": "buttonNO",
+   "tag": "-SA1",
+   "actuator": "push",
+   "ports": [
+    {
+     "id": "13",
+     "label": "13"
+    },
+    {
+     "id": "14",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_selector_code",
+     "count": 1
+    },
+    {
+     "feature": "generic_actuator_push",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "蘑菇头 常闭": [
+  {
+   "type": "estop",
+   "tag": "-S5",
+   "actuator": "mushroom",
+   "ports": [
+    {
+     "id": "11",
+     "label": "11"
+    },
+    {
+     "id": "12",
+     "label": "12"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_nc_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_mushroom",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "接近 常开": [
+  {
+   "type": "limitNO",
+   "tag": "-S1",
+   "actuator": "proximity",
+   "ports": [
+    {
+     "id": "13",
+     "label": "13"
+    },
+    {
+     "id": "14",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_proximity",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "曲柄 常开": [
+  {
+   "type": "switch",
+   "tag": "-S4",
+   "actuator": "crank",
+   "ports": [
+    {
+     "id": "1",
+     "label": "13"
+    },
+    {
+     "id": "2",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_crank",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "杠杆 常开": [
+  {
+   "type": "switch",
+   "tag": "-S3",
+   "actuator": "lever",
+   "ports": [
+    {
+     "id": "1",
+     "label": "13"
+    },
+    {
+     "id": "2",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_lever",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

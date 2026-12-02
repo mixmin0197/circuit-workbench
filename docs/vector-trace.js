@@ -1,5 +1,5 @@
 import {recognizeEncoderInterfaces} from './encoder-recognition.js?v=encoder-harness-v1';
-import {recognizeModuleSupply,recognizeSafetyRelay} from './module-supply.js?v=shaft-sensor-v1';
+import {recognizeModuleSupply,recognizeSafetyRelay} from './module-supply.js?v=public-generic-symbols-v2';
 import {recognizeThreePhaseSPD,recognizeCartridgeFuses} from './threephase-spd-recognition.js?v=document-linkage-v2';
 import {recognizeBrakingResistors,recognizeBrakingThermals} from './braking-resistor-recognition.js?v=document-linkage-v2';
 import {recognizeDeltaRC} from './delta-rc-recognition.js?v=document-linkage-v2';
@@ -27,7 +27,7 @@ import {recognizeNumberedMotors} from './numbered-motor-recognition.js?v=cross-p
 import {recognizeThermalContacts} from './thermal-contact-recognition.js?v=thermal-contacts';
 import {recognizeBrakeLoads} from './brake-load-recognition.js?v=document-linkage-v2';
 import {identifierTokens,mergedIdentifierBlocks,auditDeviceLabels,unmatchedSymbolRegions} from './label-recognition.js?v=generic-release-v1';
-import {recognizePageCircuit} from './page-circuit-recognition.js?v=shaft-sensor-v1';
+import {recognizePageCircuit} from './page-circuit-recognition.js?v=public-generic-symbols-v2';
 import {isCableScreenRail} from './signal-page-recognition.js?v=shielded-cable-v1';
 import {recognizeMotorConnections} from './motor-connection-recognition.js?v=cross-page-repair-v1';
 import {recognizeProtectionDevices} from './symbol-recognition.js';

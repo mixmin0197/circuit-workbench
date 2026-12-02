@@ -1,5 +1,5 @@
 import {terminalNumberConflict} from './terminal-bridges.js?v=document-linkage-v2';
-import {defs,coilTypes,referenceTypes} from './symbols.js?v=shaft-sensor-v1';
+import {defs,coilTypes,referenceTypes} from './symbols.js?v=public-generic-symbols-v2';
 const isRef=c=>!!defs[c.type]?.model?.brakingThermal||c.type==='thermal'||referenceTypes.includes(c.type)||!!defs[c.type]?.model?.linkedBreaker||!!defs[c.type]?.model?.linkedStatus||!!defs[c.type]?.model?.linkedEmergency;
 const norm=s=>String(s??'').normalize('NFKC').trim();
 export function family(c){if(c.type==='brakingResistor'||defs[c.type]?.model?.brakingThermal)return 'braking-resistor';if(c.type==='thermal'||defs[c.type]?.model?.thermalOwner)return 'thermal';if(defs[c.type]?.model?.emergencyOwner||defs[c.type]?.model?.linkedEmergency)return 'emergency';if(defs[c.type]?.model?.statusOwner||defs[c.type]?.model?.linkedStatus)return 'surge';if((defs[c.type]?.model?.breakerOwner||['motorBreaker','breakerAuxNO','breakerAuxNC'].includes(c.type)||c.type.startsWith('breakerAuxChangeover')))return 'breaker';if(coilTypes.includes(c.type)||referenceTypes.includes(c.type))return 'relay';if(c.type==='terminal'||/^terminal(?:Strip)?[2-9]$/.test(c.type))return 'terminal';return null;}

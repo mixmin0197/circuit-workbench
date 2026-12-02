@@ -1,0 +1,62 @@
+{
+ "急停辅助触点": [
+  {
+   "type": "estopAuxNO",
+   "tag": "7S3",
+   "box": {
+    "x": 145,
+    "y": 205,
+    "w": 8,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "3",
+     "label": "13",
+     "x": 150,
+     "y": 205
+    },
+    {
+     "id": "4",
+     "label": "14",
+     "x": 150,
+     "y": 215
+    }
+   ],
+   "signalBox": "-KF4.DI5",
+   "evidence": [
+    "generic_blade_no_terminal_labels_tag",
+    "generic_estop_wired_channel"
+   ]
+  },
+  {
+   "type": "estop",
+   "tag": "7S4",
+   "box": {
+    "x": 397,
+    "y": 205,
+    "w": 8.5,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "11",
+     "label": "21",
+     "x": 400,
+     "y": 205
+    },
+    {
+     "id": "12",
+     "label": "22",
+     "x": 400,
+     "y": 215
+    }
+   ],
+   "signalBox": "-KF4.DI6",
+   "evidence": [
+    "generic_blade_crossing_hook_terminal_labels_tag",
+    "generic_estop_wired_channel"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-import {moduleSupplyPlan} from './module-supply.js?v=shaft-sensor-v1';
-import {analyzeProjectIdentity,confirmIdentityGroup,terminalDescriptors,family,identitySignature} from './project-identity.js?v=shaft-sensor-v1';
-import {defs,coilTypes} from './symbols.js?v=shaft-sensor-v1';
+import {moduleSupplyPlan} from './module-supply.js?v=public-generic-symbols-v2';
+import {analyzeProjectIdentity,confirmIdentityGroup,terminalDescriptors,family,identitySignature} from './project-identity.js?v=public-generic-symbols-v2';
+import {defs,coilTypes} from './symbols.js?v=public-generic-symbols-v2';
 const sheet=s=>String(Number(s)),portKey=e=>e.component+':'+e.port;
 // Any IEC-style designation (letters with a number, optional prefixes); identity still needs a unique owner and a printed cross reference.
 const TAG_LIKE=/^(?=.*[A-Za-z])[-=+]?[A-Za-z0-9_.+=-]{2,20}$/;  // includes plain names ("ppe", "FC_D") used by some drawings

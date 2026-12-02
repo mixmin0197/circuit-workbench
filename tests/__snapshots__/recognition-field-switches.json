@@ -1,0 +1,55 @@
+{
+ "3/4 推动按钮": [
+  {
+   "type": "buttonNO",
+   "tag": "12S3",
+   "actuator": "push",
+   "ports": [
+    {
+     "id": "13",
+     "label": "3"
+    },
+    {
+     "id": "14",
+     "label": "4"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "body_pin_labels_and_independent_leads",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_push",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "液位旁注": [
+  {
+   "type": "limitNO",
+   "tag": "-S2",
+   "ports": [
+    {
+     "id": "13",
+     "label": "1"
+    },
+    {
+     "id": "14",
+     "label": "2"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_caption_level",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

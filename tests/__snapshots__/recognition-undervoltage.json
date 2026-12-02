@@ -1,0 +1,112 @@
+{
+ "欠压脱扣器": [
+  {
+   "type": "undervoltageRelease",
+   "tag": "-3Q6-YU",
+   "box": {
+    "x": 318.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "D2",
+     "label": "D2",
+     "x": 330,
+     "y": 115
+    },
+    {
+     "id": "D1",
+     "label": "D1",
+     "x": 330,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_d1_d2_terminals_tag"
+   ]
+  },
+  {
+   "type": "undervoltageRelease",
+   "tag": "3Q5.YU",
+   "box": {
+    "x": 138.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "D1",
+     "label": "D1",
+     "x": 150,
+     "y": 115
+    },
+    {
+     "id": "D2",
+     "label": "D2",
+     "x": 150,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_d1_d2_terminals_tag"
+   ]
+  },
+  {
+   "type": "shuntRelease",
+   "tag": "3Q7.YO",
+   "box": {
+    "x": 678.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "C1",
+     "label": "C1",
+     "x": 690,
+     "y": 115
+    },
+    {
+     "id": "C2",
+     "label": "C2",
+     "x": 690,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_c1_c2_terminals_tag"
+   ]
+  },
+  {
+   "type": "undervoltageRelease",
+   "tag": "欠压脱扣（临时）",
+   "box": {
+    "x": 498.7,
+    "y": 115,
+    "w": 22.6,
+    "h": 10.6
+   },
+   "ports": [
+    {
+     "id": "D1",
+     "label": "D1",
+     "x": 510,
+     "y": 115
+    },
+    {
+     "id": "D2",
+     "label": "D2",
+     "x": 510,
+     "y": 125.6
+    }
+   ],
+   "evidence": [
+    "generic_box_d1_d2_terminals"
+   ]
+  }
+ ]
+}

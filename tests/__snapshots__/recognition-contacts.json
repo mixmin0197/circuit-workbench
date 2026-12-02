@@ -1,0 +1,141 @@
+{
+ "无位号常闭触点": [
+  {
+   "type": "contactNC",
+   "tag": "7W3·常闭触点（临时）",
+   "box": {
+    "x": 97,
+    "y": 125,
+    "w": 8.5,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 100,
+     "y": 125
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 100,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_crossing_hook"
+   ]
+  },
+  {
+   "type": "contactNC",
+   "tag": "7W3·常闭触点（临时）",
+   "box": {
+    "x": 217,
+    "y": 118,
+    "w": 15,
+    "h": 17
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 220,
+     "y": 125
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 220,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_crossing_hook"
+   ]
+  },
+  {
+   "type": "contactNC",
+   "tag": "常闭触点（临时）",
+   "box": {
+    "x": 697,
+    "y": 125,
+    "w": 8.5,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 700,
+     "y": 125
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 700,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_crossing_hook"
+   ]
+  }
+ ],
+ "设备内部触点": [
+  {
+   "type": "contactNC",
+   "tag": "3U4",
+   "box": {
+    "x": 97,
+    "y": 125,
+    "w": 8.5,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "21",
+     "label": "21",
+     "x": 100,
+     "y": 125
+    },
+    {
+     "id": "22",
+     "label": "22",
+     "x": 100,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_crossing_hook_terminal_labels_tag"
+   ]
+  },
+  {
+   "type": "contactNO",
+   "tag": "5A2",
+   "box": {
+    "x": 295,
+    "y": 125,
+    "w": 8,
+    "h": 10
+   },
+   "ports": [
+    {
+     "id": "13",
+     "label": "13",
+     "x": 300,
+     "y": 125
+    },
+    {
+     "id": "14",
+     "label": "14",
+     "x": 300,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_no_terminal_labels_tag"
+   ]
+  }
+ ]
+}

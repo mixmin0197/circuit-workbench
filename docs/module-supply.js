@@ -1,5 +1,5 @@
 import {configurableDio} from './plc-rules.js?v=plc-rules-v1';
-import {defs,node} from './symbols.js?v=shaft-sensor-v1';
+import {defs,node} from './symbols.js?v=public-generic-symbols-v2';
 const lo=(l,k)=>Math.min(l.a[k],l.b[k]),hi=(l,k)=>Math.max(l.a[k],l.b[k]);
 export function recognizeModuleSupply(g,blocks){const out=[],vertical=(g.primitives||[]).filter(l=>!l.dashed&&Math.abs(l.a.x-l.b.x)<.4);
  for(const box of (g.shapes||[]).filter(b=>b.detected==='rectangle'&&b.w>45&&b.w<120&&b.h>40&&b.h<100)){

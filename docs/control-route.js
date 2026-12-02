@@ -1,6 +1,6 @@
-import {defs,coilTypes,referenceTypes,defaultComponent,node} from './symbols.js?v=shaft-sensor-v1';
-import {analyzeProjectIdentity} from './project-identity.js?v=shaft-sensor-v1';
-import {validateProject} from './circuit-solver.js?v=shaft-sensor-v1';
+import {defs,coilTypes,referenceTypes,defaultComponent,node} from './symbols.js?v=public-generic-symbols-v2';
+import {analyzeProjectIdentity} from './project-identity.js?v=public-generic-symbols-v2';
+import {validateProject} from './circuit-solver.js?v=public-generic-symbols-v2';
 const contactPairs={terminal:[['1','2']],switch:[['1','2']],breaker:[['1','2']],fuse:[['1','2']],buttonNO:[['13','14']],buttonNC:[['21','22']],estop:[['11','12']],thermal:[['95','96'],['97','98']],contactNO:[['13','14']],contactNC:[['21','22']],changeover:[['11','12'],['11','14']],selector:[['C','1'],['C','2']],breaker3:[['1','2'],['3','4'],['5','6']],contactor3:[['1','2'],['3','4'],['5','6']]};
 // Topological discovery may pass through contacts; it never changes their actual state.
 function networks(p,identity,throughContacts){const byId=new Map(p.components.map(c=>[c.id,c])),adj=new Map(),join=(a,b)=>{if(!adj.has(a))adj.set(a,new Set());if(!adj.has(b))adj.set(b,new Set());adj.get(a).add(b);adj.get(b).add(a);};for(const w of p.wires)if(w.confirmed!==false&&w.medium!=='optical'&&![w.from,w.to].some(e=>defs[byId.get(e.component)?.type]?.model?.medium==='optical'))join(w.from.component+':'+w.from.port,w.to.component+':'+w.to.port);for(const [a,b]of identity.aliases)join(a,b);

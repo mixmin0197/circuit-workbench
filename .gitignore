@@ -1,0 +1,3 @@
+node_modules/
+# 真实图纸和核对结果只留在本机，不进公开仓库
+tests/private/

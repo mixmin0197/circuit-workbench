@@ -1,3 +1,16 @@
+import {refineActuators, groupEstopPoles, groupSelectorPoles, adoptLinkedPoles} from './generic-actuators.js?v=public-generic-symbols-v2';
+import {refineHygrostats} from './generic-hygrostat.js?v=public-generic-symbols-v2';
+import {recognizeBoxes} from './generic-boxes.js?v=public-generic-symbols-v2';
+import {recognizeSupplies} from './generic-supplies.js?v=public-generic-symbols-v2';
+import {recognizeHeaters} from './generic-heaters.js?v=public-generic-symbols-v2';
+import {recognizeSurgeProtectors} from './generic-surge.js?v=public-generic-symbols-v2';
+import {recognizePowerDevices} from './generic-power.js?v=public-generic-symbols-v2';
+import {recognizeBoundaryMarks} from './generic-interfaces.js?v=public-generic-symbols-v2';
+import {recognizeTransformers} from './generic-transformers.js?v=public-generic-symbols-v2';
+import {refineOptical} from './generic-optical.js?v=public-generic-symbols-v2';
+import {refineSelectors, recognizeRotarySelectors} from './generic-selector.js?v=public-generic-symbols-v2';
+import {recognizeDeltaRC} from './generic-rc3.js?v=public-generic-symbols-v2';
+import {curvedPaths, filledClosures, gapArcs, polylineHumps, polylineWindingHumps, classifyGapInk, delayMark, recognizeCapacitors, refineGenericTypes, refineByCaption, refineByWiredChannel, pairOptocouplers, pairDampers, GENERIC_PORT_IDS} from './generic-symbols.js?v=public-generic-symbols-v2';
 // Drawing-independent symbol recognition.
 // A symbol sits in a gap of a straight wire run. The gap's ink (blade, box, circle), the terminal
 // numbers at both ends and the letter code of the nearest device tag decide the device type.
@@ -24,7 +37,20 @@ const TAG = /^(?:[=+][A-Z0-9_.]+)*-?\d{0,4}([A-Z]{1,4})\d{1,4}(?:[.-]\d{1,3})?(?
 const lo = (l, k) => Math.min(l.a[k], l.b[k]), hi = (l, k) => Math.max(l.a[k], l.b[k]);
 const len = l => Math.hypot(l.a.x - l.b.x, l.a.y - l.b.y);
 const median = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
+// Two segments cross at a point inside both (touching at an end does not count).
+const properCross = (u, v) => { const d = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  return d(u.a, u.b, v.a) * d(u.a, u.b, v.b) < 0 && d(v.a, v.b, u.a) * d(v.a, v.b, u.b) < 0; };
 const overlaps = (a, b, m = 0) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;
+
+// Resistance printed beside a plain box (IEC 60062 RKM code with R as the decimal sign, or a value with Ω): "120R", "4R7",
+// "4k7", "120Ω", "4.7 kΩ". A bare "1K1" or "2M1" is a relay or motor tag, so capital K and M count only with the Ω sign.
+export function ohmsOf(text) {
+  const t = String(text || '').trim().replace(/\s+/g, '');
+  let m = /^(\d+(?:[.,]\d+)?)([kKM]?)(?:Ω|ohms?|Ohms?|OHMS?)$/.exec(t);
+  if (m) return Number(m[1].replace(',', '.')) * ({k: 1e3, K: 1e3, M: 1e6}[m[2]] || 1);
+  m = /^(\d+)([Rk])(\d*)$/.exec(t);
+  return m ? Number(m[1] + (m[3] ? '.' + m[3] : '')) * (m[2] === 'k' ? 1e3 : 1) : null;
+}
 
 function tagLetter(code) {
   const leaf = String(code || '').split(/[=+]/).at(-1).replace(/^-/, '').split('-').at(-1);
@@ -73,7 +99,7 @@ function circleShapes(g, H) {
   return out;
 }
 
-export function recognizeGeneric(g, blocks, candidates, existing = []) {
+export function recognizeGeneric(g, blocks, candidates, existing = [], options = {}) {
   // Panel layouts and device face drawings: thousands of strokes per text label (schematics run 1–6). No circuit symbols to read there.
   const strokes = (g.primitives || []).length;
   if (strokes > 3000 && strokes > 30 * Math.max(1, blocks.length)) return [];
@@ -94,12 +120,18 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
   const ownTags = blocks.map(b => ({b, t: tagText(b.text)})).filter(({t}) => TAG.test(t) && !TERMINAL_LABEL.test(t))
     .map(({b, t}) => { const q = b.center || {x: b.x + b.w / 2, y: b.y - b.h / 2}; return {code: t, x: q.x, y: q.y, h: b.h, w: b.w || 0}; });
   const tags = [...ownTags, ...candidates.filter(c => tagLetter(c.code) && !TERMINAL_LABEL.test(c.code) && !ownTags.some(o => Math.hypot(o.x - c.x, o.y - c.y) < 3 || (o.code.startsWith(c.code + '-') && Math.abs(o.y - c.y) < 8 && Math.abs(o.x - c.x) < 40)))];  // "A9" read out of "A9-J1"
+  // A printed resistance ("4k7", "120R", "120Ω") is a value, not a tag, even where the text layer reads it as one ("4K7").
+  // "4R7" reads the same as a number-prefixed tag ("3R2" = resistor 2 of section 3), so that form stays a tag.
+  const plainValue = s => ohmsOf(s) !== null && !/^\d+R\d+$/.test(String(s).trim());
+  const valueBlocks = blocks.filter(b => plainValue(b.text));
+  const isValue = t => plainValue(t.code) || valueBlocks.some(b => t.x > b.x - 1 && t.x < b.x + (b.w || 0) + 1 && t.y > b.y - (b.h || 0) - 1 && t.y < b.y + 1);
   // Free-form names ("ppe", "FC_D", "dcy") are common outside IEC letter codes; used only as a fallback.
   const NOT_NAME = /^(?:\d+(?:[.,]\d+)?|\d+-[A-Z]\d+|\/?\d+[./-]\d+)$/;
   const freeNames = blocks.filter(b => /^(?:[A-Za-z][A-Za-z0-9_.\-\/]{1,11}(?: \d{1,3})?|[ABDFGHJKOQ])$/.test(tagText(b.text)) && !TERMINAL_LABEL.test(tagText(b.text)) && !NOT_NAME.test(tagText(b.text)))
     // A fuse tag with its class and rating run together ("F1gg4A", "F2aM10A") keeps the tag and class.
     .map(b => { const q = b.center || {x: b.x + b.w / 2, y: b.y - b.h / 2}; return {code: tagText(b.text), x: q.x, y: q.y, w: b.w || 0, free: true}; });
   const allCircles = circleShapes(g, H);
+  const curves = curvedPaths(g), closures = filledClosures(g);
   const circles = allCircles.filter(s => s.w > 0.6 * H && s.w < 7 * H);
   const out = [], tripBoxes = [];
   const allRuns = [true, false].flatMap(v => axisRuns(lines, v, tol).flatMap(({c, runs}) => runs.map(r => ({...r, vertical: v}))));
@@ -107,8 +139,32 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
     {x: r.vertical ? r.c : r.s, y: r.vertical ? r.s : r.c, far: r.vertical ? {x: r.c, y: r.e} : {x: r.e, y: r.c}, run: r},
     {x: r.vertical ? r.c : r.e, y: r.vertical ? r.e : r.c, far: r.vertical ? {x: r.c, y: r.s} : {x: r.s, y: r.c}, run: r}]);
   const textAt = b => b.center || {x: b.x + b.w / 2, y: b.y - b.h / 2};
+  // A "×" drawn on a wire at the end of a contact gap: four short arms from one point on the wire, or two strokes crossing on it.
+  // dir points from the gap end out along the lead the mark sits on.
+  const crossMark = (c, a0, dir, vertical) => {
+    const A = vertical ? 'y' : 'x', C = vertical ? 'x' : 'y';
+    const arms = lines.filter(l => { const L = len(l), dx = Math.abs(l.a.x - l.b.x), dy = Math.abs(l.a.y - l.b.y);
+      return L > 0.25 * H && L < 1.5 * H && Math.min(dx, dy) > 0.3 * L; });
+    const onLead = q => Math.abs(q[C] - c) < 0.3 && (q[A] - a0) * dir > -0.6 * H && (q[A] - a0) * dir < 2.5 * H;
+    for (const l of arms) for (const q of [l.a, l.b]) {
+      if (!onLead(q)) continue;
+      const quads = new Set(arms.flatMap(m => [[m.a, m.b], [m.b, m.a]].filter(([u]) => Math.hypot(u.x - q.x, u.y - q.y) < 0.3).map(([, v]) => (v.x > q.x ? 1 : 0) + (v.y > q.y ? 2 : 0))));
+      if (quads.size === 4) return true;
+    }
+    for (const l of arms) for (const m of arms) {
+      if (l === m) continue;
+      const ml = {x: (l.a.x + l.b.x) / 2, y: (l.a.y + l.b.y) / 2}, mm = {x: (m.a.x + m.b.x) / 2, y: (m.a.y + m.b.y) / 2};
+      const sl = (l.b.x - l.a.x) * (l.b.y - l.a.y), sm = (m.b.x - m.a.x) * (m.b.y - m.a.y);
+      if (Math.hypot(ml.x - mm.x, ml.y - mm.y) < 0.3 && sl * sm < 0 && onLead(ml)) return true;
+    }
+    return false;
+  };
   out.push(...recognizeMotors(allCircles, blocks, tags, freeNames, runEnds, taken, H));
   out.push(...recognizeSensors(g, blocks, tags, freeNames, runEnds, taken.concat(out.map(m => m.box)), H));
+  out.push(...recognizeTransformers({curves: curves.concat(polylineWindingHumps(lines, H)), circles: allCircles, blocks, tags, freeNames, runEnds, taken: taken.concat(out.map(m => m.box)), H, tagLetter, overlaps, lines}));
+  // Surge protectors: an F-tagged outline around varistors or discharge tubes. Read before the wire-gap scan, which would
+  // otherwise take one protective branch inside the outline for a fuse.
+  out.push(...recognizeSurgeProtectors({g, lines, circles: allCircles, blocks, tags, taken: taken.concat(out.map(m => m.box)), H, tol, tagLetter}));
   for (const m of out) taken.push(m.box);
 
   // Pre-pass: where every plausible symbol sits, so a tag can go to the symbol it is really closest to.
@@ -148,7 +204,9 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
           if ([l.a, l.b].some(q => Math.hypot(q.x - p.x, q.y - p.y) < 0.8 * H)) return true;
           return Math.abs(l.a[A] - l.b[A]) < tol && Math.abs(l.a[A] - p[A]) < tol && lo(l, C) - tol <= p[C] && hi(l, C) + tol >= p[C];
         }) || circles.some(s => Math.hypot(s.x + s.w / 2 - p.x, s.y + s.h / 2 - p.y) < s.w / 2 + 0.8 * H);
-        if (!anchored(farA, r1) && !anchored(farB, r2)) { dbg && dbg('floating'); continue; }
+        // A lead broken by a plug or terminal gap still leads on: another run picks up on the same line just past the break.
+        const continues = (run, before) => allAxisRuns.some(r => r !== run && r.e - r.s >= 0.8 * H && (before ? r.e < run.s && run.s - r.e <= 1.5 * H : r.s > run.e && r.s - run.e <= 1.5 * H));
+        if (!anchored(farA, r1) && !anchored(farB, r2) && !continues(r1, true) && !continues(r2, false)) { dbg && dbg('floating'); continue; }
         const w = 3 * H;
         const corridor = vertical ? {x: c - w, y: r1.e, w: 2 * w, h: gap} : {x: r1.e, y: c - w, w: gap, h: 2 * w};
         const endA = vertical ? {x: c, y: r1.e} : {x: r1.e, y: c}, endB = vertical ? {x: c, y: r2.s} : {x: r2.s, y: c};
@@ -157,8 +215,24 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
         const inside = p => p[A] >= r1.e - 0.5 * H && p[A] <= r2.s + 0.5 * H && Math.abs(p[C] - c) <= w + H;
         const ink = lines.filter(l => inside(l.a) && inside(l.b) && len(l) < 3 * gap + 2 * H &&
           !(Math.abs(l.a[C] - c) < tol && Math.abs(l.b[C] - c) < tol && (hi(l, A) <= r1.e + tol || lo(l, A) >= r2.s - tol)));
+        // A break contact's fixed side ends in a short hook across the axis (IEC 60617 S00229); the blade, hinged on the other
+        // wire end, crosses that hook and may reach well past it. Such a blade overshoots the gap and is kept with its ink.
+        const runEnd = q => Math.abs(q[C] - c) < 0.3 * H && (Math.abs(q[A] - r1.e) < 0.3 * H ? 1 : Math.abs(q[A] - r2.s) < 0.3 * H ? 2 : 0);
+        // A dash of a mechanical linkage (a row of short collinear strokes) is not a hook.
+        const dashed = h => lines.some(m => m !== h && Math.abs(m.a[A] - m.b[A]) < tol && Math.abs(m.a[A] - h.a[A]) < tol &&
+          Math.max(lo(m, C), lo(h, C)) - Math.min(hi(m, C), hi(h, C)) < 1.5 * H);
+        const hooks = ink.filter(l => Math.abs(l.a[A] - l.b[A]) < tol && len(l) < 3 * H && (runEnd(l.a) || runEnd(l.b)) && !dashed(l));
+        const crossesHook = l => { const at = runEnd(l.a) || runEnd(l.b);
+          return at && hooks.some(h => (runEnd(h.a) || runEnd(h.b)) !== at && properCross(l, h)); };
+        const overshoot = lines.filter(l => !ink.includes(l) && len(l) < gap + 2 * H && Math.min(Math.abs(l.a.x - l.b.x), Math.abs(l.a.y - l.b.y)) > Math.max(tol, 0.12 * len(l)) &&
+          [l.a, l.b].every(q => q[A] > r1.e - 1.5 * H && q[A] < r2.s + 1.5 * H && Math.abs(q[C] - c) <= w) && crossesHook(l));
+        ink.push(...overshoot);
         const rings = circles.filter(s => inside({x: s.x + s.w / 2, y: s.y + s.h / 2}) && Math.abs((vertical ? s.x + s.w / 2 : s.y + s.h / 2) - c) < s.w);
-        if (!ink.length && !rings.length) { dbg && dbg('no-ink'); continue; }
+        const arcs = gapArcs(curves, inside, c, vertical, H);  // humps of an inductor are curves, not lines
+        // ... unless the export broke each hump into short strokes: three such humps, all to one side, count as arcs and leave the ink.
+        const bumps = polylineHumps(ink, c, vertical, H);
+        if (bumps.arcs.length >= 3 && bumps.arcs.every(b => b.side === bumps.arcs[0].side)) { arcs.push(...bumps.arcs); for (const l of bumps.used) ink.splice(ink.indexOf(l), 1); }
+        if (!ink.length && !rings.length && !arcs.length) { dbg && dbg('no-ink'); continue; }
         const slanted = ink.filter(l => Math.min(Math.abs(l.a.x - l.b.x), Math.abs(l.a.y - l.b.y)) > Math.max(tol, 0.12 * len(l)));
         // A contact blade is hinged at one wire end and spans most of the gap; loose diagonals are not blades.
         const hinged = l => [l.a, l.b].some(q => Math.abs(q[C] - c) < 0.6 * H && q[A] > r1.e - 0.6 * H && q[A] < r2.s + 0.6 * H);
@@ -182,12 +256,16 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
         const mid = {x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2};
         const xs = ink.flatMap(l => [l.a[C], l.b[C]]).concat(rings.flatMap(s => vertical ? [s.x, s.x + s.w] : [s.y, s.y + s.h]), [c - 0.5 * H, c + 0.5 * H]);
         const cMin = Math.min(...xs), cMax = Math.max(...xs);
-        const box = vertical ? {x: cMin, y: r1.e, w: cMax - cMin, h: gap} : {x: r1.e, y: cMin, w: gap, h: cMax - cMin};
+        // The hook and an overshooting blade belong to the symbol, so the box reaches over them; otherwise they are left as wire stubs.
+        const reach = [...hooks, ...overshoot].flatMap(l => [l.a[A], l.b[A]]), a0 = Math.min(r1.e, ...reach), a1 = Math.max(r2.s, ...reach);
+        let box = vertical ? {x: cMin, y: a0, w: cMax - cMin, h: a1 - a0} : {x: a0, y: cMin, w: a1 - a0, h: cMax - cMin};
         const boxIn = perp.filter(l => lo(l, C) < c - 0.3 * H && hi(l, C) > c + 0.3 * H).length >= 2 && para.length >= 2;
         const coilHint = boxIn && [L1, L2].some(t => /^A[12]$/.test(t || ''));
-        const tag = pick(tags.filter(t => Math.abs(t[C] - c) < 12 * H && Math.abs(t[A] - mid[A]) < gap / 2 + 5 * H && !(diags.length && /^[XW]/.test(tagLetter(t.code)))), mid, box, coilHint ? /^(?:K|Q|Y)/ : null);
-        const free = tag ? null : pick(freeNames.filter(t => Math.abs(t[C] - c) - (vertical && !/[\d-]/.test(t.code) ? (t.w || 0) / 2 : 0) < 7 * H && Math.abs(t[A] - mid[A]) < gap / 2 + 3 * H), mid, box);
-        const code = tag?.code || free?.code || '', letter = tag ? tagLetter(code) : '';
+        const tag = pick(tags.filter(t => !isValue(t) && Math.abs(t[C] - c) < 12 * H && Math.abs(t[A] - mid[A]) < gap / 2 + 5 * H && !(diags.length && /^[XW]/.test(tagLetter(t.code)))), mid, box, coilHint ? /^(?:K|Q|Y)/ : null);
+        const free = tag ? null : pick(freeNames.filter(t => !isValue(t) && Math.abs(t[C] - c) - (vertical && !/[\d-]/.test(t.code) ? (t.w || 0) / 2 : 0) < 7 * H && Math.abs(t[A] - mid[A]) < gap / 2 + 3 * H), mid, box);
+        let code = tag?.code || free?.code || '';
+        const letter = tag ? tagLetter(code) : '';
+        let ohms = null, ohmsText = '';
 
         // Two-digit numbers (11/12, 13/14, 21/22...) carry contact function in the last digit;
         // single digits (1/2, 3/4, 5/6) are main-circuit pole numbers and say nothing about NO/NC.
@@ -195,36 +273,133 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
         const poleNum = /^[1-6]$/.test(L1 || '') && /^[1-6]$/.test(L2 || '');
         const coilLabels = /^A[12]$/.test(L1 || '') || /^A[12]$/.test(L2 || '');
 
-        let type = null, why = '', bladeNC = null, geoNC = null, heaterBars = false;
+        // Diode, zigzag resistor, inductor: shapes the box / blade / ring rules below never claim.
+        // Circles too large to count among the rings (a transistor's envelope round the whole gap).
+        const envelopes = allCircles.filter(s => s.w >= 7 * H && s.w <= 12 * H && inside({x: s.x + s.w / 2, y: s.y + s.h / 2}));
+        const shape = classifyGapInk({slanted: slanted.concat(closures.filter(l => inside(l.a) && inside(l.b))), perp, para, rings, arcs, c, A, C, s: r1.e, e: r2.s, gap, H, letter, all: lines, envelopes});
+        if (shape) {
+          // The halves of an optocoupler often share one tag between them; they wait for their partner below.
+          if (!code && shape.type !== 'lamp' && !shape.emitting && !shape.light) continue;
+          // A gate lead and the flags of a zener bar leave the gap; the box reaches over them so they are not read as wire stubs.
+          const own = ink.concat(shape.extra || []);
+          // A transistor's envelope circle belongs to the symbol too.
+          const env = shape.envelope ? [{a: {x: shape.envelope.x, y: shape.envelope.y}, b: {x: shape.envelope.x + shape.envelope.w, y: shape.envelope.y + shape.envelope.h}}] : [];
+          const xs3 = own.concat(env).flatMap(l => [l.a[C], l.b[C]]).concat(arcs.flatMap(s => vertical ? [s.x, s.x + s.w] : [s.y, s.y + s.h]), [c - 0.5 * H, c + 0.5 * H]);
+          const as3 = (shape.extra || []).concat(env).flatMap(l => [l.a[A], l.b[A]]), sa0 = Math.min(r1.e, ...as3), sa1 = Math.max(r2.s, ...as3);
+          const sbox = vertical ? {x: Math.min(...xs3), y: sa0, w: Math.max(...xs3) - Math.min(...xs3), h: sa1 - sa0} : {x: sa0, y: Math.min(...xs3), w: sa1 - sa0, h: Math.max(...xs3) - Math.min(...xs3)};
+          const ak = shape.anodeAtStart ? ['A', 'K'] : ['K', 'A'];
+          const sids = shape.ends || (/^(?:diode|zener|thyristor|gto|photodiode|photothyristor)$/.test(shape.type) ? ak : shape.type === 'igbt' ? (shape.collectorAtStart ? ['C', 'E'] : ['E', 'C'])
+            : shape.type === 'lamp' ? ['1', '2'] : GENERIC_PORT_IDS[shape.type]);
+          const ports = [{id: sids[0], label: L1 || sids[0], x: p1.x, y: p1.y}, {id: sids[1], label: L2 || sids[1], x: p2.x, y: p2.y}];
+          if (shape.gate) {
+            // The gate's (base's) printed name (G, G1, B...) sits by the end of its lead.
+            const gid = shape.gateId || 'G', g = shape.gate, lg = blocks.map(b => ({t: b.text.trim(), q: b.center || {x: b.x + b.w / 2, y: b.y - b.h / 2}}))
+              .filter(({t, q}) => new RegExp('^' + gid + '\\d?$').test(t) && Math.hypot(q.x - g.x, q.y - g.y) < 3 * H).sort((u, v) => Math.hypot(u.q.x - g.x, u.q.y - g.y) - Math.hypot(v.q.x - g.x, v.q.y - g.y))[0]?.t;
+            ports.push({id: gid, label: lg || gid, x: g.x, y: g.y});
+          }
+          out.push({type: shape.type, tag: code, box: sbox, maskBoxes: [sbox], generic: true, vertical, axis: c, span: [r1.e, r2.s], printedLabels: [L1 || '', L2 || ''],
+            ...(shape.emitting ? {emitting: shape.emitting} : {}), ...(shape.light ? {light: shape.light} : {}), ...(shape.polarity ? {polarity: shape.polarity} : {}),
+            ...(shape.hidden ? {hiddenPorts: shape.hidden} : {}), ...(shape.stages ? {stages: shape.stages} : {}), ...(shape.envelope && /Damper$/.test(shape.type) ? {envelope: shape.envelope} : {}),
+            ports,
+            displayName: '通用识别 · ' + shape.type, description: '通用规则识别：导线断口内的' + (shape.desc || {diode: '三角形加横杠（二极管）', lamp: '三角形加横杠（发光二极管指示）', resistor: '锯齿线（电阻）', reactor: '连续半圆弧（电感 / 电抗器）',
+              zener: '三角形加两端带折边的横杠（稳压二极管）', thyristor: '三角形加横杠、阴极旁引出门极（晶闸管）', gto: '三角形加横杠、阴极旁引出门极，门极线上加一道短横（门极可关断晶闸管 GTO，画法按推测）', igbt: '两条斜线接沟道横杠、旁边隔开的门极板和发射极箭头（IGBT）',
+              npn: '两条斜线接基极横杠、基极引线和朝外的发射极箭头（NPN 三极管）', pnp: '两条斜线接基极横杠、基极引线和朝里的发射极箭头（PNP 三极管）',
+              nmos: '漏极、源极引线接沟道、旁边隔开的栅极板和朝沟道的衬底箭头（N 沟道 MOSFET）', pmos: '漏极、源极引线接沟道、旁边隔开的栅极板和朝外的衬底箭头（P 沟道 MOSFET）',
+              npnDarlington: '两只 NPN 三极管，前一只的发射极接后一只的基极、集电极接在一起（NPN 达林顿管）', pnpDarlington: '两只 PNP 三极管，前一只的发射极接后一只的基极、集电极接在一起（PNP 达林顿管）',
+              phototransistor: '两条斜线接横杠、没有基极线，两个箭头指向横杠（光敏三极管）', photodiode: '三角形加横杠，两个箭头指向它（光敏二极管）',
+              photothyristor: '三角形加横杠、阴极旁引出门极，两个箭头指向它（光控晶闸管）',
+              diac: '两道横杠间两个方向相反、分在导线两侧的三角形，没有门极（双向触发二极管 DIAC），T1/T2 按画的先后定',
+              triac: '两道横杠间两个方向相反、分在导线两侧的三角形，横杠旁引出门极（双向晶闸管）',
+              phototriac: '两道横杠间两个方向相反、分在导线两侧的三角形，两个箭头指向它（光控双向晶闸管）' + (shape.gate ? '' : '；没画门极，T1/T2 按画的先后定')}[shape.type])
+              .replace(/^两只/, shape.stages ? ['', '', '两', '三', '四', '五'][shape.stages] + '只' : '两只') + (shape.envelope && !shape.desc ? '，外面画一个圆圈' : '') + '；待核对',
+            evidence: [{feature: 'generic_' + shape.why + (L1 || L2 ? '_terminal_labels' : '') + (code ? '_tag' : ''), count: 2}]});
+          continue;
+        }
+
+        let type = null, why = '', bladeNC = null, geoNC = null, fieldNC = false, heaterBars = false, innerInk = 0, enters = false, rcEnds = null, release = null;
         // A lamp is a ring filling the wire gap, tagged as a signal device (H / P / E) or not tagged with a letter code at all.
         const lampX = rings.length && diags.length >= 2 && rings.some(s => Math.max(s.w, s.h) >= 0.6 * gap) && (!letter || /^[HPE]/.test(letter));
-        if (rings.length && letter === 'Y') { type = 'solenoid'; why = 'valve_ring'; }
-        else if (lampX || (rings.length && letter === 'H')) { type = 'lamp'; why = 'circle_with_cross'; }
-        else if (rings.length && letter === 'M') { type = 'motor'; why = 'circle_motor'; }
+        if (rings.length && /^Y/.test(letter)) { type = 'solenoid'; why = 'valve_ring'; }
+        else if (lampX || (rings.length && /^H/.test(letter))) { type = 'lamp'; why = 'circle_with_cross'; }
+        else if (rings.length && /^M/.test(letter)) { type = 'motor'; why = 'circle_motor'; }
         else if (diags.length >= 2 && rings.some(s => Math.max(s.w, s.h) >= 0.6 * gap || s.w >= 1.6 * H)) { dbg && dbg('ring-not-lamp'); continue; }  // a crossed ring that is not a lamp is no blade either
         // Breaker with its trip units drawn in the same gap: a short blade hinged on one wire end, boxes filling the rest.
         else if (rectLike && !diags.length && /^[QF]/.test(letter) && !/^FU/.test(letter) &&
           slanted.some(l => hinged(l) && Math.abs(l.a[A] - l.b[A]) > 0.8 * H && Math.abs(l.a[A] - l.b[A]) < 0.45 * gap)) { type = 'breaker'; why = 'blade_with_trip_boxes'; }
         else if (rectLike && !diags.length) {
+          // Ink inside the outline (the conductor drawn through the box, a step or a loop) marks a release, not an empty coil box.
+          { const caps = perp.filter(crossesAxis), oLo = Math.min(...caps.map(l => lo(l, C))), oHi = Math.max(...caps.map(l => hi(l, C)));
+            const oA0 = Math.min(...caps.map(l => l.a[A])), oA1 = Math.max(...caps.map(l => l.a[A]));
+            const within = q => q[C] > oLo + tol && q[C] < oHi - tol && q[A] > oA0 + tol && q[A] < oA1 - tol;
+            innerInk = ink.filter(l => !caps.includes(l) && (within(l.a) || within(l.b))).length;
+            // The wire runs on past an end of the outline into the box: a coil's leads stop at its edges.
+            enters = caps.some(l => (l.a[A] < r1.e - tol && l.a[A] > r1.s) || (l.a[A] > r2.s + tol && l.a[A] < r2.e)); }
           // Three or more bars across the box inside it: heating element (IEC 60617), whatever the tag letter.
           // Bars match the box's end caps in extent, and the box is long along the wire.
           const caps = perp.filter(l => crossesAxis(l) && (Math.abs(l.a[A] - r1.e) < 0.3 * H || Math.abs(l.a[A] - r2.s) < 0.3 * H));
           const cap = caps[0], capLen = cap ? len(cap) : 0;
           const bars = cap && gap > 1.5 * capLen ? perp.filter(l => crossesAxis(l) && l.a[A] > r1.e + 0.3 * H && l.a[A] < r2.s - 0.3 * H &&
             Math.abs(lo(l, C) - lo(cap, C)) < 0.2 * capLen && Math.abs(hi(l, C) - hi(cap, C)) < 0.2 * capLen).length : 0;
-          if (bars >= 3 && !/^(?:K|Q|Y|A)/.test(letter)) { type = 'heater'; why = 'hatched_box'; heaterBars = true; }
-          else if (letter === 'Y') type = 'solenoid';
+          // A resistor box and two capacitor plates in series on the wire (IEC 60617 S00555 and S00567): an RC suppressor, wired
+          // across a coil or a contact and often drawn inside a module outline. Plates: two strokes across the wire, of equal
+          // length and close together, outside the resistor's two end caps.
+          const across = perp.filter(crossesAxis);
+          const plates = across.filter(l => across.some(m => m !== l && Math.abs(m.a[A] - l.a[A]) > 0.1 * H && Math.abs(m.a[A] - l.a[A]) < 0.6 * H &&
+            Math.abs(len(m) - len(l)) < 0.2 * len(l)));
+          const rEnds = perp.filter(l => !plates.includes(l) && lo(l, C) <= c + tol && hi(l, C) >= c - tol).sort((u, v) => u.a[A] - v.a[A]);
+          const rLo = rEnds.length ? rEnds[0].a[A] : 0, rHi = rEnds.length ? rEnds[rEnds.length - 1].a[A] : 0;
+          const rSides = para.filter(l => lo(l, A) > rLo - tol && hi(l, A) < rHi + tol);
+          const rcSeries = plates.length === 2 && rEnds.length === 2 && rHi - rLo >= H &&
+            rSides.some(l => l.a[C] < c) && rSides.some(l => l.a[C] > c) && plates.every(l => l.a[A] > rHi + 0.2 * H || l.a[A] < rLo - 0.2 * H);
+          // Shunt release (IEC 60947-2): a coil box whose two terminals are printed C1 and C2; undervoltage release: D1 and D2.
+          const printed = p => blocks.map(b => ({t: String(b.text).trim(), q: textAt(b)})).filter(({t, q}) => /^[CD][12]$/.test(t) &&
+            Math.abs(q[C] - c) < 3.5 * H && Math.abs(q[A] - p[A]) < 4 * H).sort((u, v) => Math.hypot(u.q.x - p.x, u.q.y - p.y) - Math.hypot(v.q.x - p.x, v.q.y - p.y))[0]?.t;
+          const C1 = printed(p1), C2 = printed(p2);
+          if (rcSeries) {
+            type = 'rcSnubber'; why = 'resistor_box_and_capacitor_plates';
+            // A module outline round both: its edges across the wire, just beyond the gap, are the two terminals.
+            const pl = len(plates[0]), edge = (from, to) => lines.filter(l => Math.abs(l.a[A] - l.b[A]) < tol && crossesAxis(l) && len(l) > 1.2 * pl && len(l) < 4 * pl &&
+              l.a[A] >= Math.min(from, to) - tol && l.a[A] <= Math.max(from, to) + tol).sort((u, v) => Math.abs(u.a[A] - from) - Math.abs(v.a[A] - from))[0];
+            const top = edge(r1.e, r1.e - 2 * H), bottom = edge(r2.s, r2.s + 2 * H);
+            if (top && bottom) {
+              const e0 = top.a[A], e1 = bottom.a[A], c0 = Math.min(lo(top, C), lo(bottom, C)), c1 = Math.max(hi(top, C), hi(bottom, C));
+              box = vertical ? {x: c0, y: e0, w: c1 - c0, h: e1 - e0} : {x: e0, y: c0, w: e1 - e0, h: c1 - c0};
+              rcEnds = [vertical ? {x: c, y: e0} : {x: e0, y: c}, vertical ? {x: c, y: e1} : {x: e1, y: c}];
+            }
+          } else if (C1 && C2 && C1 !== C2 && C1[0] === C2[0]) {
+            const uv = C1[0] === 'D';
+            type = uv ? 'undervoltageRelease' : 'shuntRelease'; why = uv ? 'box_d1_d2_terminals' : 'box_c1_c2_terminals'; release = [C1, C2];
+            // Named as a part of its breaker ("-Q2.YO", "=A1-Q3-YU"); a printed C1 / C2 / D1 / D2 is a terminal, never the tag.
+            const own = blocks.map(b => ({t: tagText(b.text), q: textAt(b)})).filter(({t, q}) => {
+              const m = t.match(/^(.+?)[.\-:]Y[A-Z]{0,2}\d{0,2}$/);
+              return m && TAG.test(m[1]) && /^[QF]/.test(tagLetter(m[1])) && Math.abs(q[C] - c) < 12 * H && Math.abs(q[A] - mid[A]) < gap / 2 + 5 * H;
+            }).sort((u, v) => Math.hypot(u.q.x - mid.x, u.q.y - mid.y) - Math.hypot(v.q.x - mid.x, v.q.y - mid.y))[0];
+            code = own ? own.t : /^[CD][12]$/.test(code) ? '' : code;
+          }
+          else if (bars >= 3 && !/^(?:K|Q|Y|A)/.test(letter)) { type = 'heater'; why = 'hatched_box'; heaterBars = true; }
+          else if (/^Y/.test(letter)) type = 'solenoid';
           else if (/^K/.test(letter) || coilLabels) type = /^(?:KM|Q)/.test(letter) || (!letter && /^(?:KM|Q)/i.test(code)) ? 'contactorCoil' : 'coil';
-          else if (letter === 'H') type = 'lamp';
-          else if (/^[ER]/.test(letter)) type = 'heater';
+          else if (/^H/.test(letter)) type = 'lamp';
+          else if (/^RC/.test(letter)) type = 'snubber';
+          else if (/^R/.test(letter)) type = 'resistor';  // IEC 60617 resistor; E / EH stay heaters
+          else if (/^E/.test(letter)) type = 'heater';
           else if (/^Q/.test(letter) || (!letter && code)) type = /^(?:KM|Q)/i.test(code.replace(/^[-\d]+/, '')) ? 'contactorCoil' : 'coil';  // QM/QA contactors (IEC 81346) and free-named coils
-          else if (letter === 'F' && !/^(?:A[12]|PE)$/.test(L1 || '') && !/^(?:A[12]|PE)$/.test(L2 || '')) type = 'fuse';
-          if (!heaterBars) why = 'box_in_wire_gap';
+          else if (/^F(?:U)?$/.test(letter) && !/^(?:A[12]|PE)$/.test(L1 || '') && !/^(?:A[12]|PE)$/.test(L2 || '')) type = 'fuse';
+          // No tag, but a resistance printed beside the box: a resistor; 120 Ω across a line is the standard CAN / RS-485 bus termination.
+          else if (!letter && !code) {
+            const val = blocks.map(b => ({b, q: textAt(b), v: ohmsOf(b.text)})).filter(({q, v}) => v !== null && Math.abs(q[C] - c) < 3.5 * H && q[A] > r1.e - H && q[A] < r2.s + H)
+              .sort((u, v) => Math.abs(u.q[C] - c) - Math.abs(v.q[C] - c))[0];
+            if (val) { type = val.v === 120 ? 'busTerminator' : 'resistor'; ohms = val.v; ohmsText = String(val.b.text).trim(); }
+          }
+          if (!heaterBars && !rcSeries && !release) why = 'box_in_wire_gap';
+          // A box the wire runs into, with a step or loop drawn inside, is a breaker's release (thermal / magnetic), not a coil;
+          // nearby text then is the breaker's accessory model (e.g. an auxiliary block's type), not a coil name. Printed A1/A2 still wins.
+          if (['coil', 'contactorCoil'].includes(type) && innerInk && enters && !coilLabels) { type = null; why = ''; }
         } else if (diags.length && !rings.length && diags.every(l => hi(l, C) - lo(l, C) > 0.9 * gap + H)) { dbg && dbg('too-flat-for-blade'); continue;  // long flat diagonals: device outlines in layout views
         } else if (diags.length) {
           let nc = null;
           { const blade = diags.slice().sort((u, v) => len(v) - len(u))[0], ends = [blade.a, blade.b];
-            geoNC = perp.some(l => len(l) < 2 * H && ends.some(e => [l.a, l.b].some(q => Math.hypot(q.x - e.x, q.y - e.y) < 0.6 * H) ||
+            geoNC = crossesHook(blade) || perp.some(l => len(l) < 2 * H && ends.some(e => [l.a, l.b].some(q => Math.hypot(q.x - e.x, q.y - e.y) < 0.6 * H) ||
               (Math.abs(l.a[A] - e[A]) < 0.6 * H && lo(l, C) - 0.3 * H < e[C] && hi(l, C) + 0.3 * H > e[C]))); }
           if (pairNum === '12' || /^(?:95|96)$/.test(L1 || '') || /^(?:95|96)$/.test(L2 || '')) nc = true;
           else if (pairNum === '34' || /^(?:97|98)$/.test(L1 || '')) nc = false;
@@ -232,7 +407,7 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
           else {
             const blade = diags.sort((u, v) => len(v) - len(u))[0];
             const ends = [blade.a, blade.b];
-            nc = perp.some(l => len(l) < 2 * H && ends.some(e => [l.a, l.b].some(q => Math.hypot(q.x - e.x, q.y - e.y) < 0.6 * H) ||
+            nc = crossesHook(blade) || perp.some(l => len(l) < 2 * H && ends.some(e => [l.a, l.b].some(q => Math.hypot(q.x - e.x, q.y - e.y) < 0.6 * H) ||
               (Math.abs(l.a[A] - e[A]) < 0.6 * H && lo(l, C) - 0.3 * H < e[C] && hi(l, C) + 0.3 * H > e[C])));
           }
           // A small closed body lying along the blade is a fuse link (fuse switch-disconnector).
@@ -242,32 +417,62 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
           const fuseBody = (g.shapes || []).some(sh => !sh.curved && Math.max(sh.w, sh.h) < 3.5 * H && Math.max(sh.w, sh.h) > 0.8 * H &&
             inside({x: sh.x + sh.w / 2, y: sh.y + sh.h / 2}) && onBlade({x: sh.x + sh.w / 2, y: sh.y + sh.h / 2}));
           const thermalPair = [L1, L2].filter(t => /^(?:95|96|97|98)$/.test(t || '')).length === 2;
-          if (fuseBody) { type = 'fuse'; why = 'fuse_on_blade'; }
+          // A "×" on the lead of the fixed contact (IEC 60617 draws it for the breaker function) on a single contact that is
+          // not a protective device (Q/F): these drawings use it for a snap-action microswitch, drawn open. The blade's free end
+          // stops short of the fixed contact's bar; a blade crossing that bar would be a closed contact and is left as read.
+          const hingeAt = q => Math.abs(q[C] - c) < 0.6 * H;
+          const fixedA = [blade0.a, blade0.b].some(q => hingeAt(q) && Math.abs(q[A] - r2.s) < 0.6 * H) ? r1.e : [blade0.a, blade0.b].some(q => hingeAt(q) && Math.abs(q[A] - r1.e) < 0.6 * H) ? r2.s : null;
+          const xMark = fixedA !== null && !/^[QF]/.test(letter) && crossMark(c, fixedA, fixedA === r1.e ? -1 : 1, vertical);
+          const meets = l => { const d = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+            return d(blade0.a, blade0.b, l.a) * d(blade0.a, blade0.b, l.b) <= 0 && d(l.a, l.b, blade0.a) * d(l.a, l.b, blade0.b) <= 0; };
+          const microswitch = xMark && !fuseBody && !thermalPair && !perp.some(meets);
+          if (microswitch) { type = 'microswitch'; why = 'blade_x_mark'; nc = false; }
+          else if (fuseBody) { type = 'fuse'; why = 'fuse_on_blade'; }
           else if (thermalPair) type = 'thermal';  // overload auxiliary contact: follows its protective device, not a coil
           else if (!code && !nc) type = 'contactNO';  // provisional untagged pole; kept only if it joins a tagged multi-pole group
+          // No tag, but unmistakably a break contact: the blade crosses the hook on the fixed side. Field contacts (sensor,
+          // feedback, brush-wear detection) are drawn this way at the end of a cable with no device tag of their own.
+          else if (!code && nc && crossesHook(blade0)) { type = 'contactNC'; fieldNC = true; }
           else if (letter === 'S' || (!letter && code)) type = nc ? 'buttonNC' : 'buttonNO';
+          else if (/^B/.test(letter) || /^S[LPQRT]/.test(letter)) type = nc ? 'limitNC' : 'limitNO';  // IEC 81346 B-class sensor contacts, GB/T 7159 SQ/SP/SL/SR/ST
+          else if (/^S/.test(letter)) type = nc ? 'buttonNC' : 'buttonNO';  // SB, SA, SE ...: refined by letter code at the end
           else if (/^[QF]/.test(letter) && pairNum && !/^(?:95|96|97|98)$/.test(L1 || '')) type = nc ? 'breakerAuxNC' : 'breakerAuxNO';  // two-digit numbers on a protective device: auxiliary contact
           else if (/^[QF]/.test(letter) && (!nc || poleNum)) type = 'breaker';
           else if (/^K/.test(letter) || letter === 'F') type = nc ? 'contactNC' : 'contactNO';
+          // A contact inside a unit (IEC 81346 A / U / G: a braking-resistor unit's thermostat, a supply's status relay):
+          // a break contact by its crossed hook, or a make contact with both terminals printed.
+          else if (/^[AUG]/.test(letter) && (nc || (L1 && L2))) type = nc ? 'contactNC' : 'contactNO';
           bladeNC = nc;
-          if (!fuseBody) why = nc ? 'blade_nc' : 'blade_no';
-        } else if (rings.length && (letter === 'X' || !code) && rings.every(s => s.w < 1.6 * H)) { type = 'terminal'; why = 'terminal_ring'; }
+          if (!fuseBody && !microswitch) why = nc ? (crossesHook(blade0) ? 'blade_crossing_hook' : 'blade_nc') : 'blade_no';
+        } else if (rings.length && (/^X/.test(letter) || !code) && rings.every(s => s.w < 1.6 * H)) { type = 'terminal'; why = 'terminal_ring'; }
         dbg && dbg('classify', {L1, L2, code, letter, ink: ink.length, diags: diags.length, perp: perp.length, para: para.length, rings: rings.length, rectLike, type});
         if (!type && rectLike && !diags.length) tripBoxes.push({vertical, axis: c, span: [r1.e, r2.s], ports: [{x: p1.x, y: p1.y}, {x: p2.x, y: p2.y}], box, tag: code});
         // W = cable or conductor marking, never a component; a heater on a cable keeps the cable name as a provisional tag.
         let tagNote = null;
         let provisional = '';
+        if (fieldNC) {
+          // Named after the nearest cable (W) mark, the usual way a field contact is identified on the drawing.
+          const cable = tags.filter(t => tagLetter(t.code) === 'W' && Math.hypot(t.x - mid.x, t.y - mid.y) < 20 * H)
+            .sort((u, v) => Math.hypot(u.x - mid.x, u.y - mid.y) - Math.hypot(v.x - mid.x, v.y - mid.y))[0];
+          provisional = (cable ? cable.code + '·' : '') + '常闭触点（临时）'; tagNote = 'provisional';
+        }
+        if (ohms !== null && ['resistor', 'busTerminator'].includes(type)) { provisional = (type === 'busTerminator' ? '总线终端电阻' : '电阻') + ' ' + ohmsText + '（临时）'; tagNote = 'provisional'; }
+        if (type === 'rcSnubber' && !/^R/.test(letter)) { provisional = 'RC支路（临时）'; tagNote = 'provisional'; }
+        if (type === 'shuntRelease' && !code) { provisional = '分励脱扣（临时）'; tagNote = 'provisional'; }
+        if (type === 'undervoltageRelease' && !code) { provisional = '欠压脱扣（临时）'; tagNote = 'provisional'; }
         if (heaterBars && !/^[ER]/.test(letter)) {
           // No heater tag printed: name it after the cable feeding it (or the nearest code), clearly provisional.
           const cable = pick(tags.filter(t => tagLetter(t.code) === 'W' && Math.abs(t[C] - c) < 12 * H && Math.abs(t[A] - mid[A]) < gap / 2 + 10 * H), mid, box);
           provisional = (cable?.code || code || '加热器') + '·加热器（临时）'; tagNote = 'provisional';
         } else if (letter === 'W') type = null;
         if (!type) continue;
-        if (!code && !['terminal', 'lamp', 'fuse'].includes(type) && !(type === 'contactNO' && bladeNC === false)) continue;  // untagged NO blades wait for pole grouping; nothing else stays untagged
+        const delay = ['coil', 'contactorCoil'].includes(type) ? delayMark({g, ink, inside, c, C, H}) : null;
+        if (!code && ohms === null && !fieldNC && !['terminal', 'lamp', 'fuse', 'rcSnubber', 'shuntRelease', 'undervoltageRelease'].includes(type) && !(type === 'contactNO' && bladeNC === false)) continue;  // untagged NO blades wait for pole grouping; nothing else stays untagged
 
         // Changeover: a common (x1) and one of x2/x4 on the axis, the third terminal printed beside the far end.
         let changeover = null;
-        if (['contactNO', 'contactNC', 'buttonNO', 'buttonNC'].includes(type) && /^\d{2}$/.test(L1 || '') && /^\d{2}$/.test(L2 || '') && L1[0] === L2[0]) {
+        // A protective device's auxiliary (Q/F with two-digit numbers) is drawn the same way and keeps its breaker linkage.
+        if (['contactNO', 'contactNC', 'buttonNO', 'buttonNC', 'breakerAuxNO', 'breakerAuxNC'].includes(type) && /^\d{2}$/.test(L1 || '') && /^\d{2}$/.test(L2 || '') && L1[0] === L2[0]) {
           const tens = L1[0], d1 = L1[1], d2 = L2[1];
           const common = d1 === '1' ? 1 : d2 === '1' ? 2 : 0, other = common === 1 ? d2 : d1;
           if (common && (other === '2' || other === '4')) {
@@ -275,7 +480,9 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
             const lab = labelBlocks.filter(b => String(b.text).trim() === want).map(textAt)
               .filter(q => Math.abs(q[A] - far[A]) < 2 * H && Math.abs(q[C] - c) > 0.5 * H && Math.abs(q[C] - c) < 5 * H)
               .sort((u, v) => Math.hypot(u.x - far.x, u.y - far.y) - Math.hypot(v.x - far.x, v.y - far.y))[0];
+            // The third lead lies beside the axis and is a real lead, not the dot or tick that ends the far terminal.
             const end = lab && runEnds.filter(e => Math.hypot(e.x - lab.x, e.y - lab.y) < 3 * H && Math.hypot(e.x - far.x, e.y - far.y) > 0.8 * H &&
+              Math.abs(e[C] - c) > 0.5 * H && e.run.e - e.run.s >= 0.8 * H &&
               Math.abs(e[A] - far[A]) < 1.5 * H && Math.hypot(e.far.x - near.x, e.far.y - near.y) > Math.hypot(e.x - near.x, e.y - near.y))
               .sort((u, v) => Math.hypot(u.x - lab.x, u.y - lab.y) - Math.hypot(v.x - lab.x, v.y - lab.y))[0];
             if (end) changeover = {common: near, nc: other === '2' ? far : {x: end.x, y: end.y}, no: other === '4' ? far : {x: end.x, y: end.y},
@@ -301,10 +508,14 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
         if (changeover) {
           const xs2 = [box.x, box.x + box.w, changeover.third.x], ys2 = [box.y, box.y + box.h, changeover.third.y];
           const cbox = {x: Math.min(...xs2), y: Math.min(...ys2), w: Math.max(...xs2) - Math.min(...xs2), h: Math.max(...ys2) - Math.min(...ys2)};
-          out.push({type: 'changeover', tag: code, ref: code, box: cbox, maskBoxes: [cbox], generic: true, vertical, axis: c, span: [r1.e, r2.s],
-            ports: [{id: '11', label: changeover.labels.c, ...changeover.common}, {id: '12', label: changeover.labels.nc, ...changeover.nc}, {id: '14', label: changeover.labels.no, ...changeover.no}],
-            contactPair: '11/12/14', displayName: '通用识别 · changeover', description: '通用规则识别：转换触点（公共端、常闭、常开三端）；待核对',
-            evidence: [{feature: 'generic_changeover_terminal_triple' + (code ? '_tag' : ''), count: 3}]});
+          // Breaker auxiliary changeovers keep the printed 11/12/14 or 21/22/24 as their own terminals so the breaker drives them.
+          const aux = /^breakerAux/.test(type), tens = changeover.labels.c[0], auxType = aux && (tens === '1' ? 'breakerAuxChangeover' : tens === '2' ? 'breakerAuxChangeover2' : null);
+          const ids = auxType ? [changeover.labels.c, changeover.labels.nc, changeover.labels.no] : ['11', '12', '14'], kind = auxType || 'changeover';
+          out.push({type: kind, tag: code, ref: code, box: cbox, maskBoxes: [cbox], generic: true, vertical, axis: c, span: [r1.e, r2.s],
+            ports: [{id: ids[0], label: changeover.labels.c, ...changeover.common}, {id: ids[1], label: changeover.labels.nc, ...changeover.nc}, {id: ids[2], label: changeover.labels.no, ...changeover.no}],
+            contactPair: ids.join('/'), displayName: '通用识别 · ' + kind,
+            description: auxType ? '通用规则识别：保护器件转换辅助触点（公共端、常闭、常开三端，随同位号断路器动作）；待核对' : '通用规则识别：转换触点（公共端、常闭、常开三端）；待核对',
+            evidence: [{feature: 'generic_changeover_terminal_triple' + (code ? '_tag' : ''), count: 3}, ...(aux ? [{feature: 'generic_protective_aux_letter', count: 1}] : [])]});
           continue;
         }
         if (type === 'thermal') {
@@ -315,18 +526,62 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
             evidence: [{feature: 'generic_overload_contact_terminal_labels' + (code ? '_tag' : ''), count: 2}]});
           continue;
         }
-        const ids = {coil: ['A1', 'A2'], contactorCoil: ['A1', 'A2'], solenoid: ['A1', 'A2'], contactNO: ['13', '14'], contactNC: ['21', '22'],
-          buttonNO: ['13', '14'], buttonNC: ['21', '22'], breakerAuxNO: ['13', '14'], breakerAuxNC: ['21', '22'], breaker: ['1', '2'], lamp: ['1', '2'], heater: ['1', '2'], motor: ['1', '2'], terminal: ['1', '2'], fuse: ['1', '2']}[type];
+        if (type === 'lamp') {
+          // A lighting fixture is drawn like a signal lamp (a crossed ring), but its leads carry the supply names L and N, and a
+          // third lead may leave the ring sideways to PE. It is a load on the mains, so it gets L / N / PE terminals.
+          const supplyAt = (p, other) => blocks.map(b => ({t: String(b.text).trim(), q: textAt(b)})).filter(({t, q}) => /^(?:L[123]?|N)$/.test(t) &&
+            Math.abs(q[C] - c) < 2 * H && Math.abs(q[A] - p[A]) < 4 * H && Math.abs(q[A] - p[A]) <= Math.abs(q[A] - other[A]))
+            .sort((u, v) => Math.hypot(u.q.x - p.x, u.q.y - p.y) - Math.hypot(v.q.x - p.x, v.q.y - p.y))[0];
+          const s1 = supplyAt(p1, p2), s2 = supplyAt(p2, p1), S1 = s1?.t, S2 = s2?.t, live = t => /^L/.test(t || '');
+          if ((live(S1) && S2 === 'N') || (S1 === 'N' && live(S2))) {
+            const ring = [...rings].sort((u, v) => v.w * v.h - u.w * u.h)[0], o = {x: ring.x + ring.w / 2, y: ring.y + ring.h / 2}, rad = (ring.w + ring.h) / 4;
+            const segDist = (q, r) => { const a = r.vertical ? {x: r.c, y: r.s} : {x: r.s, y: r.c}, b = r.vertical ? {x: r.c, y: r.e} : {x: r.e, y: r.c};
+              const t = Math.max(0, Math.min(1, ((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / ((b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1)));
+              return Math.hypot(q.x - a.x - t * (b.x - a.x), q.y - a.y - t * (b.y - a.y)); };
+            const peText = blocks.filter(b => String(b.text).trim() === 'PE').map(textAt);
+            // The PE lead runs square to the supply axis, starts at the ring and is labelled PE somewhere along it.
+            const pe = runEnds.filter(e => e.run.vertical !== vertical && Math.abs(Math.hypot(e.x - o.x, e.y - o.y) - rad) < 0.6 * H &&
+              Math.hypot(e.far.x - o.x, e.far.y - o.y) > Math.hypot(e.x - o.x, e.y - o.y) && e.run.e - e.run.s >= 0.5 * H &&
+              peText.some(q => segDist(q, e.run) < 2 * H))
+              .sort((u, v) => Math.hypot(u.x - o.x, u.y - o.y) - Math.hypot(v.x - o.x, v.y - o.y))[0];
+            const at = (t, q) => ({id: live(t) ? 'L' : 'N', label: t, x: q.x, y: q.y});
+            const lports = [at(S1, p1), at(S2, p2), ...(pe ? [{id: 'PE', label: 'PE', x: pe.x, y: pe.y}] : [])];
+            // Only the ring is masked across the supply axis, so the PE lead stays a wire from the ring to wherever it is earthed.
+            const mask = vertical ? {x: ring.x, y: box.y, w: ring.w, h: box.h} : {x: box.x, y: ring.y, w: box.w, h: ring.h};
+            const xs3 = [mask.x, mask.x + mask.w, ...lports.map(q => q.x)], ys3 = [mask.y, mask.y + mask.h, ...lports.map(q => q.y)];
+            const lbox = {x: Math.min(...xs3), y: Math.min(...ys3), w: Math.max(...xs3) - Math.min(...xs3), h: Math.max(...ys3) - Math.min(...ys3)};
+            out.push({type: 'lighting', tag: code || '照明灯（临时）', ...(code ? {} : {temporaryTag: true}), box: lbox, maskBoxes: [mask], ports: lports, hiddenPorts: pe ? [] : ['PE'],
+              generic: true, vertical, axis: c, span: [r1.e, r2.s], printedLabels: [S1, S2], displayName: '通用识别 · 照明灯',
+              supplyFit: Math.hypot(s1.q.x - p1.x, s1.q.y - p1.y) + Math.hypot(s2.q.x - p2.x, s2.q.y - p2.y),
+              description: '通用规则识别：画法同指示灯（圆里打叉），但两端引线印着电源 L、N' + (pe ? '，侧面引线印 PE' : '') + '，按 L/N 照明灯（负载）处理；待核对',
+              evidence: [{feature: 'generic_circle_with_cross_supply_labels' + (pe ? '_pe' : '') + (code ? '_tag' : ''), count: lports.length}]});
+            continue;
+          }
+        }
+        const ids = {...GENERIC_PORT_IDS, microswitch: ['1', '2'], coil: ['A1', 'A2'], contactorCoil: ['A1', 'A2'], solenoid: ['A1', 'A2'], contactNO: ['13', '14'], contactNC: ['21', '22'],
+          buttonNO: ['13', '14'], buttonNC: ['21', '22'], breakerAuxNO: ['13', '14'], breakerAuxNC: ['21', '22'], breaker: ['1', '2'], lamp: ['1', '2'], heater: ['1', '2'], motor: ['1', '2'], terminal: ['1', '2'], fuse: ['1', '2'], busTerminator: ['1', '2'], rcSnubber: ['1', '2'], shuntRelease: ['C1', 'C2'], undervoltageRelease: ['D1', 'D2'], ...(fieldNC ? {contactNC: ['1', '2']} : {})}[type];
         let ports = [{id: ids[0], label: L1 || ids[0], x: p1.x, y: p1.y}, {id: ids[1], label: L2 || ids[1], x: p2.x, y: p2.y}];
         if (ids[0] === 'A1' && L1 === 'A2' && L2 === 'A1') ports = [{...ports[0], id: 'A2'}, {...ports[1], id: 'A1'}];
+        if (release) ports = ports.map((p, k) => ({...p, id: release[k], label: release[k]}));
+        if (rcEnds) ports = ports.map((p, k) => ({...p, ...rcEnds[k]}));
+        if (type === 'rcSnubber') ports = ports.map(p => /^A[12]$/.test(p.label) ? {...p, label: p.id} : p);  // A1 / A2 name the coil it is wired across
         const reference = ['contactNO', 'contactNC', 'breakerAuxNO', 'breakerAuxNC'].includes(type);
-        out.push({type, tag: tagNote ? provisional : code, ...(tagNote ? {temporaryTag: true} : {}), ...(reference ? {ref: code} : {}), box, maskBoxes: [box], ports, generic: true, vertical, axis: c, span: [r1.e, r2.s], printedLabels: [L1 || '', L2 || ''],
-          ...(why === 'fuse_on_blade' ? {bladeFuse: true} : {}), ...(geoNC !== null ? {geoNC} : {}), displayName: '通用识别 · ' + type, description: '通用规则识别：导线断口内符号、两端端子号和位号字母；待核对',
-          evidence: [{feature: 'generic_' + why + (L1 || L2 ? '_terminal_labels' : '') + (code ? '_tag' : ''), count: 2}]});
+        out.push({type, tag: tagNote ? provisional : code, ...(tagNote ? {temporaryTag: true} : {}), ...(reference ? {ref: code} : {}), ...(tag && code === tag.code ? {tagDist: Math.hypot(tag.x - mid.x, tag.y - mid.y)} : {}), box, maskBoxes: [box], ports, generic: true, vertical, axis: c, span: [r1.e, r2.s], printedLabels: [L1 || '', L2 || ''], ...(delay ? {delayMark: delay} : {}),
+          ...(why === 'fuse_on_blade' ? {bladeFuse: true} : {}), ...(geoNC !== null ? {geoNC} : {}), displayName: '通用识别 · ' + (type === 'microswitch' ? '微动开关' : type),
+          ...(ohms !== null ? {resistance: ohms} : {}),
+          description: type === 'rcSnubber' ? '通用规则识别：同一根导线上串着电阻方框和电容两块极板（RC 抑制支路）' + (rcEnds ? '，画在模块外框里，端子取外框两边' : '') + '；不当作导通，不计算阻容；待核对' :
+            type === 'shuntRelease' ? '通用规则识别：线圈方框两端印 C1、C2（IEC 60947-2 分励脱扣器端子）' + (tagNote ? '' : '，位号带断路器前缀') + '；待核对' :
+            type === 'undervoltageRelease' ? '通用规则识别：线圈方框两端印 D1、D2（IEC 60947-2 欠压脱扣器端子），失电时断路器脱扣' + (tagNote ? '' : '，位号带断路器前缀') + '；待核对' :
+            type === 'busTerminator' ? '通用规则识别：无位号方框旁印 120 Ω（CAN / RS-485 总线终端电阻的标准阻值），按总线终端电阻处理；待核对' :
+            ohms !== null ? '通用规则识别：无位号方框旁印阻值，按电阻处理；待核对' :
+            fieldNC ? '通用规则识别：没有位号、刀片越过固定端横钩的常闭触点（IEC 60617），按现场常闭触点处理，名字取最近的电缆号；待核对' :
+            type === 'microswitch' ? '通用规则识别：固定端引线上画着 × 的单个触点，位号不是保护器件（Q/F），按微动开关（图示断开）处理；待核对' : '通用规则识别：导线断口内符号、两端端子号和位号字母；待核对',
+          evidence: [{feature: 'generic_' + why + (L1 || L2 ? '_terminal_labels' : '') + (code ? '_tag' : '') + (ohms !== null ? '_printed_resistance' : ''), count: 2}]});
       }
     }
   }
   out.push(...recognizeThreadedFuses(lines, tags, pick, taken.concat(out.map(d => d.box)), labelBlocks, H, tol));
+  out.push(...recognizeCapacitors({lines, curves, tags, pick, taken: taken.concat(out.map(d => d.box)), labelBlocks, blocks, H, tol, axisRuns, tagLetter, overlaps}));
   out.push(...recognizeStubChangeovers(lines, tags, pick, taken.concat(out.map(d => d.box)), labelBlocks, H, tol));
   const coilNames = new Set(out.filter(d => ['coil', 'contactorCoil', 'solenoid'].includes(d.type)).map(d => d.tag));
   // Multi-pole devices often carry one tag to the left of the operating mechanism, far from the poles.
@@ -373,9 +628,11 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
   }
   for (let i = out.length - 1; i >= 0; i--) {
     const d = out[i];
-    if (!['coil', 'contactorCoil'].includes(d.type) || (d.printedLabels || []).some(t => /^A[12]$/.test(t))) continue;
+    // A box read as a fuse carrying the blade's own tag is that protective switch's trip element too (thermal step plus magnetic release).
+    const ownFuse = d.type === 'fuse' && d.tag && d.span;
+    if ((!['coil', 'contactorCoil'].includes(d.type) && !ownFuse) || (d.printedLabels || []).some(t => /^A[12]$/.test(t))) continue;
     const blade = out.find(e => BLADES.includes(e.type) && e.vertical === d.vertical && Math.abs(e.axis - d.axis) < 0.5 * H &&
-      (Math.abs(e.span[1] - d.span[0]) < 2.5 * H || Math.abs(d.span[1] - e.span[0]) < 2.5 * H) && (!e.tag || !d.tag || e.tag === d.tag));
+      (Math.abs(e.span[1] - d.span[0]) < 2.5 * H || Math.abs(d.span[1] - e.span[0]) < 2.5 * H) && (ownFuse ? e.tag === d.tag : (!e.tag || !d.tag || e.tag === d.tag)));
     if (!blade) continue;
     out.splice(i, 1);
     if (blade.type !== 'breaker') { blade.type = 'breaker'; blade.ports = [{...blade.ports[0], id: '1'}, {...blade.ports[1], id: '2'}]; delete blade.ref; blade.displayName = '通用识别 · breaker'; }
@@ -395,20 +652,89 @@ export function recognizeGeneric(g, blocks, candidates, existing = []) {
   }
   // Stable ids per page: label audits and documents look devices up by id. Untagged single blades never stand alone.
 
+  // A ring read along both of its axes: the reading with L / N supply leads (lighting) wins over the plain lamp, and of two
+  // lighting readings the one whose L / N marks sit right at the lead ends is the real one.
+  const lit = out.filter(d => d.type === 'lighting');
+  const kept = out.filter(d => d.type === 'lamp' ? !lit.some(l => overlaps(l.maskBoxes[0], d.box, 0)) :
+    d.type !== 'lighting' || !lit.some(l => l !== d && overlaps(l.maskBoxes[0], d.maskBoxes[0], 0) && l.supplyFit < d.supplyFit));
+  for (const d of lit) delete d.supplyFit;
   // One symbol can be reached from two scans (both axes of a box); keep it once.
   const unique = [];
-  for (const d of groupPoles(out, H, groupTag)) if ((d.tag || ['terminal', 'lamp', 'motor', 'motor3'].includes(d.type)) && !unique.some(u => u.type === d.type && u.tag === d.tag && overlaps(u.box, d.box, H))) unique.push(d);
+  kept.splice(0, kept.length, ...pairOptocouplers(kept, H));
+  kept.splice(0, kept.length, ...pairDampers(kept, lines, H));
+  // Two contacts on parallel wires are two poles even when their gap ink (a linkage shared through both blades) makes
+  // their boxes overlap. Protective switches keep the old reading: their trip elements are merged per pole above.
+  const POLE = /^(?:button|contact|limit)(?:NO|NC)$/;
+  const otherPole = (u, d) => POLE.test(u.type) && POLE.test(d.type) && u.span && d.span && u.vertical === d.vertical && Math.abs(u.axis - d.axis) > 0.5 * H;
+  adoptLinkedPoles(kept, {prims: g.primitives || [], H, tagLetter});
+  for (const d of out) delete d.tagDist;
+  for (const d of groupPoles(kept, H, groupTag)) if ((d.tag || ['terminal', 'lamp', 'motor', 'motor3'].includes(d.type)) && !unique.some(u => u.type === d.type && u.tag === d.tag && overlaps(u.box, d.box, H) && !otherPole(u, d))) unique.push(d);
   // A single pole named like a multi-pole protective switch on this page is that switch's auxiliary contact.
   const ownerTags = new Set([...unique.filter(d => d.type === 'breaker3').map(d => d.tag),
     ...existing.filter(d => d.tag && (d.type === 'motorBreaker' || /^thermalBreaker[2-4]$|^motorBreakerMain3$/.test(d.type))).map(d => d.tag)]);
   for (const d of unique) if (d.type === 'breaker' && ownerTags.has(d.tag)) asBreakerAux(d);
+  // An 11/12/14 changeover named like a surge protector on this page is that protector's remote-signal contact.
+  const surgeTags = new Set([...unique, ...existing].filter(d => d.tag && /^(?:spd[A-Z]|signalSPD|canSurge)/.test(d.type) && d.type !== 'spdAuxChangeover').map(d => d.tag));
+  for (const d of unique) if (/^(?:breakerAuxChangeover|changeover)$/.test(d.type) && surgeTags.has(d.tag) && d.ports.map(p => p.label).join('/') === '11/12/14') {
+    d.type = 'spdAuxChangeover'; d.ref = d.tag; d.ports = d.ports.map(p => ({...p, id: p.label})); d.contactPair = '11/12/14';
+    d.displayName = '通用识别 · 防雷器状态触点';
+    d.description = '通用规则识别：与同页防雷器同位号的 11/12/14 转换触点，是防雷器的遥信反馈，随防雷器动作；待核对';
+    d.evidence = [...(d.evidence || []).filter(e => e.feature !== 'generic_protective_aux_letter'), {feature: 'generic_surge_status_same_tag', count: 1}];
+  }
   // GB/T 7159 two-letter codes: FU is a fuse, whatever the blade looks like.
   for (const d of unique) if ((d.type === 'breaker' || d.type === 'breaker3') && /^FU/.test(tagLetter(d.tag))) { d.type = 'fuse'; d.displayName = '通用识别 · fuse'; d.ports = d.ports.slice(0, 2).map((p, k) => ({...p, id: String(k + 1)})); }
   // Protective switches enter the simulator as breaker owners, so their auxiliary contacts can follow them across pages.
   for (const d of unique) if (d.type === 'breaker' || d.type === 'breaker3') {
     d.type = d.type === 'breaker' ? 'thermalBreaker1' : 'thermalBreaker3'; d.displayName = '通用识别 · ' + (d.type === 'thermalBreaker1' ? '一极保护开关' : '三极保护开关');
   }
-  return unique.map((d, i) => ({...d, id: `generic-${i + 1}-${d.type}`}));
+  refineGenericTypes(unique, {blocks, H, tagLetter});
+  // A contact beside an RH mark is a humidity switch; its RH box is not a hand actuator.
+  refineHygrostats(unique, {g, blocks, H});
+  refineActuators(unique, {g, curves, circles: allCircles, blocks, H, tagLetter});
+  refineByCaption(unique, {blocks, H});
+  groupEstopPoles(unique, H);
+  groupSelectorPoles(unique, {blocks, H});
+  // Multi-position selectors: a position diagram, a position table or a position legend says which contact each position closes.
+  unique.push(...refineSelectors(unique, {g, lines, blocks, tags, H, tagLetter, taken: taken.concat(existing.flatMap(d => d.box ? [d.box] : []))}));
+  // Selectors with three or more positions drawn as one blade fanned over three or more fixed contacts (or two, with an off position between).
+  unique.push(...recognizeRotarySelectors(unique, {lines, runEnds, blocks, tags, H, tagLetter, taken: taken.concat(existing.flatMap(d => d.box ? [d.box] : []))}));
+  // Specialist recognizers read a 3/4 hand contact by its printed terminals alone; its actuator glyph still says whether it springs back.
+  refineActuators(existing.filter(d => d.type === 'switch34'), {g, curves, circles: allCircles, blocks, H, tagLetter});
+  // Overload relays, brakes, AC/DC supplies and plug-in connectors: conductors drawn into a box or a socket, which the wire-gap scan cannot read.
+  unique.push(...recognizePowerDevices({g, lines, blocks, tags, taken: taken.concat(unique.flatMap(d => d.maskBoxes || [d.box]), existing.flatMap(d => d.box ? [d.box] : [])), H, tol, tagLetter}));
+  // Earth marks, unwired PE terminals and socket outlets: boundary symbols with no wire gap or box of their own.
+  unique.push(...recognizeBoundaryMarks({g, lines, blocks, tags, taken: taken.concat(unique.flatMap(d => d.maskBoxes || [d.box]), existing.flatMap(d => d.box ? [d.box] : [])),
+    existing: existing.concat(unique), circles: allCircles, H, tol, tagLetter}));
+  // Heating elements (a box split by bars into narrow cells) the wire-gap scan did not read: housed loads and untagged elements.
+  unique.push(...recognizeHeaters({g, lines, blocks, tags, taken: taken.concat(unique.map(d => d.box), existing.flatMap(d => d.box ? [d.box] : [])), H, tol, tagLetter}));
+  // Interface boxes last: a box any other rule already read (a coil, a trip box, a specialist's module) stays theirs.
+  // A box read as a whole simulator type takes in the contacts already read inside it: they are its own drawn insides.
+  const inBoxes = recognizeBoxes({g, lines, allRuns, blocks, tags, taken: taken.concat(unique.flatMap(d => d.maskBoxes || [d.box]), existing.flatMap(d => d.box ? [d.box] : [])), ports: existing.flatMap(d => d.ports || []), generic: unique, H, tol, tagLetter});
+  for (const d of inBoxes.filter(d => d.absorbs)) {
+    const r = d.box;
+    for (let i = unique.length - 1; i >= 0; i--) {
+      const b = unique[i].box, c = {x: b.x + b.w / 2, y: b.y + b.h / 2};
+      if (c.x > r.x && c.x < r.x + r.w && c.y > r.y && c.y < r.y + r.h) unique.splice(i, 1);
+    }
+    delete d.absorbs;
+  }
+  unique.push(...inBoxes);
+  // Boxes marked with a fibre connector family are optical couplers and ports, not electrical interfaces.
+  refineOptical(unique, {g, blocks, H, tol});
+  // A hand contact wired straight into a one-channel box that says emergency stop is that stop button's contact.
+  refineByWiredChannel(unique, {runs: allRuns, others: existing, tol});
+  // Incoming cross-sheet arrows that carry a supply's potentials become that page's supply boundary.
+  unique.push(...recognizeSupplies({g, blocks, existing, H, options}));
+  // Three RC branches joined end to end into a triangle, or meeting at one star point: one three-phase RC snubber.
+  unique.push(...recognizeDeltaRC(unique, {g, tags, H, tagLetter, taken: taken.concat(existing.flatMap(d => d.box ? [d.box] : []))}));
+  // A fibre port's runs to its coupler are its connections: they name the coupler by its final id.
+  const ids = new Map(unique.map((d, i) => [d, `generic-${i + 1}-${d.type}`]));
+  return unique.map(d => {
+    const {fibreRuns, ...rest} = d, id = ids.get(d);
+    if (!fibreRuns) return {...rest, id};
+    return {...rest, id, opticalRoutes: fibreRuns.filter(f => ids.has(f.peer)).map((f, k) => ({id: id + '-fibre-' + (k + 1), from: {deviceId: id, port: f.port},
+      to: {deviceId: ids.get(f.peer), port: f.peerPort}, points: f.points, medium: 'optical', evidence: 'generic_optical_run', confirmed: false, review: true}))};
+  });
 }
 
 // Two or three identical contacts side by side over the same span form one multi-pole device.
@@ -440,6 +766,8 @@ function groupPoles(devs, H, groupTag = () => '') {
       if (t) { row.forEach(([e]) => { e.tag = t; }); rowTags = new Set([t]); }
     }
     if (row.length !== 3 || rowTags.size !== 1 || Math.abs(pitch[0] - pitch[1]) > 0.2 * Math.max(...pitch)) { out.push(d); continue; }  // poles of one device share one tag
+    // A hand switch (letter S) with three poles is a selector or a three-pole switch, never contactor main contacts.
+    if (/^S/.test(tagLetter([...rowTags][0]))) { out.push(d); continue; }
     row.forEach(([, j]) => used.add(j));
     const tag = row.map(([e]) => e.tag).find(Boolean) || '';
     const type = row.some(([e]) => e.type === 'breaker' || e.trip) ? 'breaker3' : 'contactor3';  // trip elements make it a protective switch  // three ganged NO poles: contactor main contacts unless drawn as breakers

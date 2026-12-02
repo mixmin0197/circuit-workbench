@@ -56,6 +56,7 @@ export const drawingSymbols=[
  external('nt255Supply','PLC供电模块（+/−/GND）','A',['1','2','3'],[],'NT255','端子定义为1=＋、2=−、3=GND；本模块接受外部24V，不作为新的电源。'),
  external('mc212Network','PLC CPU通信接口','A',['COM1','COM2'],['ETH1','ETH2'],'MC212'),
  box('shuntRelease','断路器分励脱扣线圈（C1/C2）',protection,'YO',[terminal('C1',36,0),terminal('C2',36,100)],'显示C1/C2是否得电。模拟主断路器脱扣时使用主器件的脱扣操作。',{width:82,height:100,model:{drawingArt:'release',loadPorts:['C1','C2']}}),
+ box('undervoltageRelease','断路器欠压脱扣线圈（D1/D2）',protection,'YU',[terminal('D1',36,0),terminal('D2',36,100)],'显示D1/D2是否得电。欠压脱扣器失电时主断路器脱扣、得电后才能合闸；模拟主断路器脱扣时使用主器件的脱扣操作。',{width:82,height:100,model:{drawingArt:'release',loadPorts:['D1','D2']}}),
  box('psuACDC4','单相AC/DC开关电源（2+/2−）','电源转换','G',[terminal('L',30,0),terminal('N',65,0),terminal('PE',100,0),...['P','P2','M','M2'].map((id,i)=>terminal(id,160,35+i*23,i<2?'+':'−')),...['11','14','12'].map((id,i)=>terminal(id,40+i*34,142))],'L/N供电后产生独立理想直流输出，两组正极、两组负极各自贯通；PE独立，11/12/14反映供电状态。',{width:175,height:142,model:{drawingArt:'psu4',supply:['L','N','P','M','dc'],supplyFeedback:true,pairs:[['P','P2'],['M','M2']]}}),
  box('estop2NC1NO','急停按钮总成（2NC＋1NO）',protection,'S',[...powerPorts([['1A','2A'],['1B','2B'],['3','4']]),].map(([id,x,y])=>[id,x,y,id.endsWith('A')||id.endsWith('B')?id[0]+'·'+id[1]:id]),'按下锁定时，两组常闭断开、3–4反馈闭合。复位后反向切换；三组电气隔离。',{width:160,height:122,model:{drawingArt:'emergency',emergencyOwner:true,switch:true,pairs:[['3','4']],nc:[['1A','2A'],['1B','2B']]}}),
  external('mccbMotorOperator','断路器电动操作端','Q',['1','ON','OFF'],[],'电动操作','保留电动操作装置的1、ON、OFF接口；主断路器仍可独立手动操作，未推断驱动内部逻辑。'),
@@ -90,7 +91,7 @@ export function drawingArt(c,s,d){
   return art;
  }
  if(mode==='dataSPD')return rect(18,24,w-28,93)+path('M0 72H18')+seq(4,i=>{const [x]=p.get('E'+i);return path('M'+x+' 0V49 C'+(x+15)+' 49 '+(x+15)+' 67 '+x+' 67 C'+(x+15)+' 67 '+(x+15)+' 85 '+x+' 85 V142');}).join('');
- if(mode==='release')return rect(17,38,38,24)+path('M36 0V38 M36 62V100')+label(36,53,'YO');
+ if(mode==='release')return rect(17,38,38,24)+path('M36 0V38 M36 62V100')+label(36,53,c.type==='undervoltageRelease'?'U<':'YO');
  if(mode==='emergency')return contacts(m.nc,()=>!c.state)+contacts(m.pairs,()=>!!c.state)+'<path class="mechanical" d="M12 65H144 M12 65V43"/>'+path('M3 43Q12 26 21 43');
  if(mode==='psu4')return rect(14,15,124,106)+path('M14 121L138 15 M30 0V15 M65 0V15 M100 0V15 M138 35H160 M138 58H160 M138 81H160 M138 104H160 M40 142V113L'+(s.closed?74:108)+' 120 M74 142V120 M108 142V120 M87 85H112 M87 91H93 M97 91H102 M106 91H112')+label(48,62,'~');
  if(mode==='heaterPE')return rect(8,26,120,61)+rect(44,48,40,18)+path('M32 0V57H44 M68 0V39H96V57H84 M104 0V78H95 M93 82H101 M96 86H99')+seq(4,i=>path('M'+(44+i*8)+' 48V66')).join('');

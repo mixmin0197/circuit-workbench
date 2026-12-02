@@ -1,9 +1,9 @@
 import {plcInputPort,plcOutputRequested} from './plc-rules.js?v=plc-rules-v1';
 import {restoreDocumentSections} from './document-sections.js?v=page-sections-v1';
-import {moduleSupplyPlan} from './module-supply.js?v=shaft-sensor-v1';
-import {documentSupplyPlan} from './document-linkage.js?v=shaft-sensor-v1';
-import {analyzeProjectIdentity,thermalTripped} from './project-identity.js?v=shaft-sensor-v1';
-import {defs,node,coilTypes,loadTypes,referenceTypes} from './symbols.js?v=shaft-sensor-v1';
+import {moduleSupplyPlan} from './module-supply.js?v=public-generic-symbols-v2';
+import {documentSupplyPlan} from './document-linkage.js?v=public-generic-symbols-v2';
+import {analyzeProjectIdentity,thermalTripped} from './project-identity.js?v=public-generic-symbols-v2';
+import {defs,node,coilTypes,loadTypes,referenceTypes} from './symbols.js?v=public-generic-symbols-v2';
 const pair=(c,a,b)=>[node(c,a),node(c,b)];
 export function canForceCoil(c){
  return !!c&&!c.referenceOnly&&!c.simulationBlocked&&coilTypes.includes(c.type)&&
@@ -16,7 +16,7 @@ export function evaluateCircuit(project,previous={},now=0,{forcedCoilIds=[]}={})
  const identity=analyzeProjectIdentity(project),key=(c,ref=false)=>identity.key(c,ref);
  const moduleSupply=moduleSupplyPlan(project,identity);
  const components=project.components,byId=Object.fromEntries(components.map(c=>[c.id,c]));
- const coils=components.filter(c=>coilTypes.includes(c.type)),modules=components.filter(c=>(['transformer','plcDO'].includes(c.type)||defs[c.type].model?.supply||defs[c.type].model?.sensor||defs[c.type].model?.poweredSwitch));
+ const coils=components.filter(c=>coilTypes.includes(c.type)),modules=components.filter(c=>(['transformer','plcDO'].includes(c.type)||defs[c.type].model?.supply||defs[c.type].model?.sensor||defs[c.type].model?.poweredSwitch||defs[c.type].model?.coupled));
  const rules=modules.filter(c=>c.type==='plcDO'&&c.plcRule?.enabled).map(output=>{
   const input=byId[output.plcRule.inputId];
   return {output,input,port:plcInputPort(input)};
@@ -47,10 +47,13 @@ export function evaluateCircuit(project,previous={},now=0,{forcedCoilIds=[]}={})
  for(const c of components){const on=(c.type==='thermal'||defs[c.type]?.model?.brakingThermal)?thermalTripped(project,c,identity):!!c.state,ref=!!contactState[key(c,true)],m=defs[c.type].model;
  if(m){let enabled=m.threshold?(m.threshold==='below'?Number(c.value)<Number(c.setpoint):Number(c.value)>=Number(c.setpoint)):m.switch?(m.invert?!on:on):true;
  if(m.poweredSwitch)enabled=enabled&&moduleState[c.id];
+ if(m.coupled)enabled=!!moduleState[c.id];
  if(m.linkedEmergency){const owner=components.find(q=>defs[q.type]?.model?.emergencyOwner&&key(q)===key(c,true));if(owner)enabled=!!owner.state;}
  if(m.linkedBreaker){const owner=components.find(q=>(q.type==='motorBreaker'||defs[q.type]?.model?.breakerOwner)&&key(q)===key(c,true));enabled=!!owner&&(m.linkedBreaker==='NC'?!owner.state:!!owner.state);}
  if(m.twistCam){edge(c,'11','12',(c.position??0)!==-1);edge(c,'21','22',(c.position??0)!==1);}
+ if(m.estopPoles){const k=c.poleKinds||c.sourceGeometry?.poleKinds||['NC','NC','NC'];for(let i=1;i<=6;i++)if(k[i-1])edge(c,i+'A',i+'B',k[i-1]==='NO'?on:!on);}
  if(m.selectorLR){edge(c,'3A','4A',c.position===-1);edge(c,'4B','3B',c.position===1);}
+ if(m.positionTable){const t=c.positionTable||c.sourceGeometry?.positionTable||[],p=c.position??0;if(m.changeoverPoles)for(let k=1;k<=6;k++){edge(c,k+'C',k+'NC',t[2*k-2]?.[p]===true);edge(c,k+'C',k+'NO',t[2*k-1]?.[p]===true);}else for(let k=1;k<=6;k++)m.rotary?edge(c,'C',String(k),t[k-1]?.[p]===true):edge(c,k+'A',k+'B',t[k-1]?.[p]===true);}
  if(m.changeover){const owner=components.find(q=>(q.type==='motorBreaker'||defs[q.type]?.model?.breakerOwner)&&key(q)===key(c,true));if(owner)edge(c,m.changeover[0],m.changeover[owner.state?2:1]);}
  for(const [a,b]of m.alwaysPairs||[])edge(c,a,b);for(const [a,b]of m.resistorPairs||[])edge(c,a,b,!skipResistors);for(const [a,b]of m.pairs||[])edge(c,a,b,enabled);for(const [a,b]of m.nc||[])edge(c,a,b,m.poweredSwitch?!enabled:!on);
  if(m.relay)for(let i=1;i<=m.relay;i++)edge(c,i+'1',i+(contactState[key(c)]?'4':'2'));
@@ -84,7 +87,7 @@ export function evaluateCircuit(project,previous={},now=0,{forcedCoilIds=[]}={})
  }}
  activeSources=[];for(const c of components){if(suppressedSources.has(c.id))continue;if((c.type==='dc'||c.type==='ac')&&c.state)activeSources.push({id:c.id,positive:node(c,'P'),negative:node(c,'N'),kind:c.type});
  if(c.type==='threephase'&&c.state){for(const phase of ['L1','L2','L3'])activeSources.push({id:c.id,positive:node(c,phase),negative:node(c,'N'),phase,kind:'threephase'});for(const [a,b]of [['L1','L2'],['L2','L3'],['L3','L1']])activeSources.push({id:c.id,positive:node(c,a),negative:node(c,b),kind:'phasepair'});}
- if(defs[c.type].model?.supply&&moduleState[c.id]){const a=defs[c.type].model.supply;activeSources.push({id:c.id,positive:node(c,a[2]),negative:node(c,a[3]),kind:a[4]});}
+ if(defs[c.type].model?.supply&&moduleState[c.id]){const a=defs[c.type].model.supply;activeSources.push({id:c.id,positive:node(c,a[2]),negative:node(c,a[3]),kind:a[4]});for(const o of defs[c.type].model.extraOutputs||[])activeSources.push({id:c.id,positive:node(c,o[0]),negative:node(c,o[1]),kind:o[2]});}
  if(defs[c.type].model?.storage&&c.state)activeSources.push({id:c.id,positive:node(c,'P'),negative:node(c,'N'),kind:'dc'});
  if(c.type==='transformer'&&moduleState[c.id])activeSources.push({id:c.id,positive:node(c,'S1'),negative:node(c,'S2'),kind:'ac'});
  } sourceRoots=new Set(activeSources.flatMap(s=>[s.positive,s.negative]));pathTrees=new Map();reversePaths=null;
@@ -127,7 +130,7 @@ export function evaluateCircuit(project,previous={},now=0,{forcedCoilIds=[]}={})
    if(m.window){const v=Number(c.value);if(v<Number(c.low)){best='欠压';continue;}if(v>Number(c.high)){best='过压';continue;}}
    return '正常';}
   return best;}
- function moduleInputs(){return Object.fromEntries(modules.map(c=>{if(defs[c.type].model?.phaseMonitor){const r=phaseCheck(c);phaseStates[c.id]=r;return [c.id,r==='正常'];}const inputs=defs[c.type].model?.inputPorts||defs[c.type].model?.supply?.slice(0,2)||(c.type==='transformer'?['P1','P2']:['P','M']);return [c.id,!!drive(...pair(c,...inputs),c.type==='plcDO'||!!defs[c.type].model?.sensor||!!defs[c.type].model?.poweredSwitch)];}));}
+ function moduleInputs(){return Object.fromEntries(modules.map(c=>{if(defs[c.type].model?.phaseMonitor){const r=phaseCheck(c);phaseStates[c.id]=r;return [c.id,r==='正常'];}const inputs=defs[c.type].model?.inputPorts||defs[c.type].model?.supply?.slice(0,2)||(c.type==='transformer'?['P1','P2']:['P','M']);if(defs[c.type].model?.inputPairs)return [c.id,defs[c.type].model.inputPairs.some(q=>!!drive(...pair(c,...q)))];return [c.id,!!drive(...pair(c,...inputs),c.type==='plcDO'||!!defs[c.type].model?.sensor||!!defs[c.type].model?.poweredSwitch||!!defs[c.type].model?.coupled)];}));}
  // Prove converted supplies from external roots before updating relay memory.
  // Otherwise the temporary bootstrap-off state would incorrectly release a valid self-hold coil.
  if(modules.length){const bootHistory=new Set();let ready=false;for(let i=0;i<modules.length+3;i++){contactState=timerContacts();build();detectConflicts();const next=moduleInputs();if(modules.every(c=>next[c.id]===moduleState[c.id])){moduleState=next;ready=true;break;}const signature=JSON.stringify(next);if(bootHistory.has(signature))break;bootHistory.add(signature);moduleState=next;}if(!ready){unstable=true;warnings.push('电源转换回路无法稳定建立外部供电，已停止求解');}}
@@ -159,9 +162,11 @@ export function evaluateCircuit(project,previous={},now=0,{forcedCoilIds=[]}={})
  else if(defs[c.type].model?.loadPorts)d=drive(...pair(c,...defs[c.type].model.loadPorts));
  else if(coilTypes.includes(c.type))d=drive(...pair(c,'A1','A2'));
  else if(loadTypes.includes(c.type))d=drive(...pair(c,c.type==='solenoid'?'A1':c.type==='plcDI'?'I':'1',c.type==='solenoid'?'A2':c.type==='plcDI'?'M':'2'),c.type==='plcDI');
+ else if(defs[c.type].model?.inputPairs){for(const q of defs[c.type].model.inputPairs)if(d=drive(...pair(c,...q)))break;}
  else if(defs[c.type].model?.supply)d=drive(...pair(c,...defs[c.type].model.supply.slice(0,2)));
  else if(defs[c.type].model?.phaseMonitor){if(moduleState[c.id])energized.add(c.id);}
  else if(defs[c.type].model?.poweredSwitch&&c.state)d=drive(...pair(c,...defs[c.type].model.inputPorts),true);
+ else if(defs[c.type].model?.coupled)d=drive(...pair(c,...defs[c.type].model.inputPorts),true);
  else if(defs[c.type].model?.sensor)d=drive(...pair(c,'P','M'),true);
  else if(c.type==='transformer')d=drive(...pair(c,'P1','P2'));
  else if(c.type==='plcDO')d=drive(...pair(c,'P','M'),true);
@@ -211,4 +216,4 @@ export function validateProject(p){
 
  if(p?.pageBackgrounds&&(!Array.isArray(p.pageBackgrounds)||p.pageBackgrounds.length>(whole?256:100)))throw Error('图页底图列表无效');for(const b of [p?.background,...p?.pageBackgrounds||[]].filter(Boolean)){if(typeof b.data!=='string'||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(b.data)||b.data.length>8000000||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.width<=0||b.height<=0||b.width>40000||b.height>40000||b.opacity!==undefined&&(!Number.isFinite(b.opacity)||b.opacity<0||b.opacity>1))throw Error('原图底图数据无效');}
  if(p?.traceDraft){const t=p.traceDraft;if(!Array.isArray(t.lines)||t.lines.length>5000||!Array.isArray(t.candidates)||t.candidates.length>2000||t.lines.some(l=>typeof l.id!=='string'||![l.a?.x,l.a?.y,l.b?.x,l.b?.y].every(Number.isFinite))||t.candidates.some(c=>typeof c.id!=='string'||typeof c.code!=='string'||typeof c.kind!=='string'||![c.x,c.y].every(Number.isFinite)))throw Error('识别草稿数据无效');}
-if(p?.schema!=='circuit-builder/1'||!Array.isArray(p.components)||!Array.isArray(p.wires)||p.components.length>(whole?6000:1000)||p.wires.length>(whole?24000:4000))throw Error('不是有效电路工程或超过大小限制');const ids=new Set();for(const c of p.components){if(!defs[c.type]||typeof c.id!=='string'||!c.id||ids.has(c.id)||!Number.isFinite(c.x)||!Number.isFinite(c.y)||!Number.isFinite(c.rotation||0)||typeof c.tag!=='string'||!Number.isFinite(Number(c.delay??2))||['value','setpoint'].some(k=>c[k]!==undefined&&!Number.isFinite(Number(c[k]))))throw Error('元件数据无效');if(defs[c.type].model?.selectorLR&&c.position!==undefined&&![-1,0,1].includes(c.position))throw Error('选择开关档位无效');if(defs[c.type].model?.numberedMotor&&c.powerPair!==undefined&&!['','1-2','1-3','2-3'].includes(c.powerPair))throw Error('电机供电端配置无效');if(defs[c.type].model?.fusePairs&&(!Number.isInteger(c.blownPoles??0)||(c.blownPoles??0)<0||(c.blownPoles??0)>=2**defs[c.type].model.fusePairs.length))throw Error('熔断器状态无效');ids.add(c.id);}const wireIds=new Set();for(const w of p.wires){if(w.confirmed!==undefined&&typeof w.confirmed!=='boolean')throw Error('导线确认状态无效');if(typeof w.id!=='string'||!w.id||wireIds.has(w.id))throw Error('导线标识重复或无效');wireIds.add(w.id);for(const end of [w.from,w.to]){const c=p.components.find(c=>c.id===end?.component);if(!c||!defs[c.type].ports.some(port=>port[0]===end.port))throw Error('导线端子不存在');}if(w.points&&!w.points.every(pt=>Number.isFinite(pt.x)&&Number.isFinite(pt.y)))throw Error('导线坐标无效');}if(p.notes!==undefined&&(!Array.isArray(p.notes)||!p.notes.every(n=>Number.isFinite(n.x)&&Number.isFinite(n.y)&&typeof n.text==='string')))throw Error('说明文字数据无效');return true;}
+if(p?.schema!=='circuit-builder/1'||!Array.isArray(p.components)||!Array.isArray(p.wires)||p.components.length>(whole?6000:1000)||p.wires.length>(whole?24000:4000))throw Error('不是有效电路工程或超过大小限制');const ids=new Set();for(const c of p.components){if(!defs[c.type]||typeof c.id!=='string'||!c.id||ids.has(c.id)||!Number.isFinite(c.x)||!Number.isFinite(c.y)||!Number.isFinite(c.rotation||0)||typeof c.tag!=='string'||!Number.isFinite(Number(c.delay??2))||['value','setpoint'].some(k=>c[k]!==undefined&&!Number.isFinite(Number(c[k]))))throw Error('元件数据无效');if(defs[c.type].model?.selectorLR&&c.position!==undefined&&![-1,0,1].includes(c.position))throw Error('选择开关档位无效');if(defs[c.type].model?.positionTable){const names=c.positions||c.sourceGeometry?.positions,t=c.positionTable||c.sourceGeometry?.positionTable;if(names!==undefined&&(!Array.isArray(names)||names.length<2||names.length>8||names.some(n=>typeof n!=='string'||n.length>20))||t!==undefined&&(!Array.isArray(t)||t.length>(defs[c.type].model.changeoverPoles?12:6)||t.some(r=>!Array.isArray(r)||r.length!==(names?.length??r.length)||r.some(v=>typeof v!=='boolean')))||c.position!==undefined&&!(Number.isInteger(c.position)&&c.position>=0&&c.position<(names?.length??8)))throw Error('多位置选择开关的位置表无效');}if(defs[c.type].model?.estopPoles){const k=c.poleKinds??c.sourceGeometry?.poleKinds;if(k!==undefined&&(!Array.isArray(k)||k.length<1||k.length>6||k.some(t=>t!=='NC'&&t!=='NO')))throw Error('急停触点组设置无效');}if(defs[c.type].model?.numberedMotor&&c.powerPair!==undefined&&!['','1-2','1-3','2-3'].includes(c.powerPair))throw Error('电机供电端配置无效');if(defs[c.type].model?.fusePairs&&(!Number.isInteger(c.blownPoles??0)||(c.blownPoles??0)<0||(c.blownPoles??0)>=2**defs[c.type].model.fusePairs.length))throw Error('熔断器状态无效');ids.add(c.id);}const wireIds=new Set();for(const w of p.wires){if(w.confirmed!==undefined&&typeof w.confirmed!=='boolean')throw Error('导线确认状态无效');if(typeof w.id!=='string'||!w.id||wireIds.has(w.id))throw Error('导线标识重复或无效');wireIds.add(w.id);for(const end of [w.from,w.to]){const c=p.components.find(c=>c.id===end?.component);if(!c||!defs[c.type].ports.some(port=>port[0]===end.port))throw Error('导线端子不存在');}if(w.points&&!w.points.every(pt=>Number.isFinite(pt.x)&&Number.isFinite(pt.y)))throw Error('导线坐标无效');}if(p.notes!==undefined&&(!Array.isArray(p.notes)||!p.notes.every(n=>Number.isFinite(n.x)&&Number.isFinite(n.y)&&typeof n.text==='string')))throw Error('说明文字数据无效');return true;}

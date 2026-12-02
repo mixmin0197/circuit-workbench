@@ -1,6 +1,6 @@
-import {coilControlRoute,outputControlTargets} from './control-route.js?v=shaft-sensor-v1';
-import {family} from './project-identity.js?v=shaft-sensor-v1';
-import {coilTypes,defs,referenceTypes} from './symbols.js?v=shaft-sensor-v1';
+import {coilControlRoute,outputControlTargets} from './control-route.js?v=public-generic-symbols-v2';
+import {family} from './project-identity.js?v=public-generic-symbols-v2';
+import {coilTypes,defs,referenceTypes} from './symbols.js?v=public-generic-symbols-v2';
 
 const endpointKey=({component,port})=>JSON.stringify([component,port]);
 

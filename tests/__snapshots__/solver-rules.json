@@ -1,0 +1,67 @@
+{
+ "常开常闭 得电": {
+  "coils": {
+   "K1": true
+  },
+  "contacts": {
+   "K1": true
+  },
+  "energized": [
+   "H1",
+   "K1"
+  ],
+  "closed": {
+   "K1a": true,
+   "K1b": false,
+   "S1": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "强制线圈": {
+  "coils": {
+   "K1": false
+  },
+  "contacts": {
+   "K1": true
+  },
+  "energized": [
+   "H1"
+  ],
+  "closed": {
+   "K1a": true,
+   "S1": false
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [],
+  "warnings": []
+ },
+ "短路后负载": {
+  "coils": {
+   "K1": false
+  },
+  "contacts": {
+   "K1": false
+  },
+  "energized": [],
+  "closed": {
+   "K1a": false,
+   "S1": true,
+   "S2": true
+  },
+  "remaining": {},
+  "inrush": {},
+  "unstable": false,
+  "shorts": [
+   "G1"
+  ],
+  "warnings": [
+   "电源短接或相间短接：已停止相关电源的负载得电判定"
+  ]
+ }
+}

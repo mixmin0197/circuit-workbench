@@ -1,0 +1,704 @@
+{
+ "T 形接入": {
+  "nets": 2,
+  "joins": [
+   {
+    "x": 300,
+    "y": 195,
+    "reason": "T形接入，待核对",
+    "review": true
+   }
+  ],
+  "crossings": [
+   {
+    "x": 400,
+    "y": 195,
+    "reason": "无连接点交叉：保持分离"
+   }
+  ]
+ },
+ "控制支路 常开": {
+  "counts": {
+   "segments": 8,
+   "nets": 3,
+   "candidates": 5,
+   "devices": 3,
+   "cables": 0,
+   "unmatchedSymbols": 0
+  },
+  "devices": [
+   {
+    "id": "generic-1-contactNO",
+    "type": "contactNO",
+    "tag": "-K2",
+    "ref": "-K2",
+    "box": {
+     "x": 292,
+     "y": 235,
+     "w": 11,
+     "h": 25
+    },
+    "ports": [
+     {
+      "id": "13",
+      "label": "13",
+      "x": 300,
+      "y": 235
+     },
+     {
+      "id": "14",
+      "label": "14",
+      "x": 300,
+      "y": 260
+     }
+    ],
+    "evidence": [
+     {
+      "feature": "generic_blade_no_terminal_labels_tag",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "id": "generic-2-coil",
+    "type": "coil",
+    "tag": "-K1",
+    "box": {
+     "x": 290,
+     "y": 325,
+     "w": 20,
+     "h": 20
+    },
+    "ports": [
+     {
+      "id": "A1",
+      "label": "A1",
+      "x": 300,
+      "y": 325
+     },
+     {
+      "id": "A2",
+      "label": "A2",
+      "x": 300,
+      "y": 345
+     }
+    ],
+    "evidence": [
+     {
+      "feature": "generic_box_in_wire_gap_terminal_labels_tag",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "id": "generic-3-lamp",
+    "type": "lamp",
+    "tag": "-H1",
+    "box": {
+     "x": 445,
+     "y": 295,
+     "w": 10,
+     "h": 20
+    },
+    "ports": [
+     {
+      "id": "1",
+      "label": "X1",
+      "x": 450,
+      "y": 295
+     },
+     {
+      "id": "2",
+      "label": "X2",
+      "x": 450,
+      "y": 315
+     }
+    ],
+    "evidence": [
+     {
+      "feature": "generic_box_in_wire_gap_terminal_labels_tag",
+      "count": 2
+     }
+    ]
+   }
+  ],
+  "candidates": [
+   {
+    "code": "-K2",
+    "kind": "触点或交叉引用候选",
+    "x": 270,
+    "y": 250
+   },
+   {
+    "code": "-K1",
+    "kind": "线圈候选",
+    "x": 270,
+    "y": 337
+   },
+   {
+    "code": "-H1",
+    "kind": "位号候选，类型待确认",
+    "x": 460,
+    "y": 307
+   },
+   {
+    "code": "X1",
+    "kind": "端子排候选",
+    "x": 458,
+    "y": 293
+   },
+   {
+    "code": "X2",
+    "kind": "端子排候选",
+    "x": 458,
+    "y": 321
+   }
+  ],
+  "circuit": {
+   "partial": true,
+   "connections": [
+    {
+     "from": {
+      "deviceId": "generic-1-contactNO",
+      "port": "13"
+     },
+     "to": {
+      "junction": "J2",
+      "x": 300,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-1-contactNO",
+      "port": "14"
+     },
+     "to": {
+      "deviceId": "generic-2-coil",
+      "port": "A1"
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-2-coil",
+      "port": "A2"
+     },
+     "to": {
+      "junction": "J6",
+      "x": 300,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-3-lamp",
+      "port": "1"
+     },
+     "to": {
+      "junction": "J3",
+      "x": 450,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-3-lamp",
+      "port": "2"
+     },
+     "to": {
+      "junction": "J7",
+      "x": 450,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J2",
+      "x": 300,
+      "y": 145
+     },
+     "to": {
+      "junction": "J0",
+      "x": 200,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J2",
+      "x": 300,
+      "y": 145
+     },
+     "to": {
+      "junction": "J3",
+      "x": 450,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J3",
+      "x": 450,
+      "y": 145
+     },
+     "to": {
+      "junction": "J1",
+      "x": 600,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J6",
+      "x": 300,
+      "y": 445
+     },
+     "to": {
+      "junction": "J4",
+      "x": 200,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J6",
+      "x": 300,
+      "y": 445
+     },
+     "to": {
+      "junction": "J7",
+      "x": 450,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J7",
+      "x": 450,
+      "y": 445
+     },
+     "to": {
+      "junction": "J5",
+      "x": 600,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    }
+   ]
+  },
+  "labelAudit": [
+   {
+    "deviceId": "generic-1-contactNO",
+    "type": "contactNO",
+    "tag": "-K2",
+    "status": "associated",
+    "candidates": [
+     "-K2"
+    ],
+    "parameters": [],
+    "reason": "通用识别：位号取自文字层，按双向最近归属；仍待人工核对"
+   },
+   {
+    "deviceId": "generic-2-coil",
+    "type": "coil",
+    "tag": "-K1",
+    "status": "associated",
+    "candidates": [
+     "-K1"
+    ],
+    "parameters": [],
+    "reason": "通用识别：位号取自文字层，按双向最近归属；仍待人工核对"
+   },
+   {
+    "deviceId": "generic-3-lamp",
+    "type": "lamp",
+    "tag": "-H1",
+    "status": "associated",
+    "candidates": [
+     "-H1"
+    ],
+    "parameters": [],
+    "reason": "通用识别：位号取自文字层，按双向最近归属；仍待人工核对"
+   }
+  ],
+  "warnings": [
+   "所有追线分组均为几何候选，尚未确认电气连接。",
+   "不跨越触点间隙、端子圆圈、电缆虚线；未识别的符号可能导致分段或误连。",
+   "当前符号模板尚未覆盖整页，完整端子连接仍需核对。"
+  ]
+ },
+ "控制支路 常闭": {
+  "counts": {
+   "segments": 9,
+   "nets": 2,
+   "candidates": 5,
+   "devices": 3,
+   "cables": 0,
+   "unmatchedSymbols": 0
+  },
+  "devices": [
+   {
+    "id": "generic-1-contactNC",
+    "type": "contactNC",
+    "tag": "-K2",
+    "ref": "-K2",
+    "box": {
+     "x": 297,
+     "y": 235,
+     "w": 13,
+     "h": 25
+    },
+    "ports": [
+     {
+      "id": "21",
+      "label": "21",
+      "x": 300,
+      "y": 235
+     },
+     {
+      "id": "22",
+      "label": "22",
+      "x": 300,
+      "y": 260
+     }
+    ],
+    "evidence": [
+     {
+      "feature": "generic_blade_nc_terminal_labels_tag",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "id": "generic-2-coil",
+    "type": "coil",
+    "tag": "-K1",
+    "box": {
+     "x": 290,
+     "y": 325,
+     "w": 20,
+     "h": 20
+    },
+    "ports": [
+     {
+      "id": "A1",
+      "label": "A1",
+      "x": 300,
+      "y": 325
+     },
+     {
+      "id": "A2",
+      "label": "A2",
+      "x": 300,
+      "y": 345
+     }
+    ],
+    "evidence": [
+     {
+      "feature": "generic_box_in_wire_gap_terminal_labels_tag",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "id": "generic-3-lamp",
+    "type": "lamp",
+    "tag": "-H1",
+    "box": {
+     "x": 445,
+     "y": 295,
+     "w": 10,
+     "h": 20
+    },
+    "ports": [
+     {
+      "id": "1",
+      "label": "X1",
+      "x": 450,
+      "y": 295
+     },
+     {
+      "id": "2",
+      "label": "X2",
+      "x": 450,
+      "y": 315
+     }
+    ],
+    "evidence": [
+     {
+      "feature": "generic_box_in_wire_gap_terminal_labels_tag",
+      "count": 2
+     }
+    ]
+   }
+  ],
+  "candidates": [
+   {
+    "code": "-K2",
+    "kind": "触点或交叉引用候选",
+    "x": 270,
+    "y": 250
+   },
+   {
+    "code": "-K1",
+    "kind": "线圈候选",
+    "x": 270,
+    "y": 337
+   },
+   {
+    "code": "-H1",
+    "kind": "位号候选，类型待确认",
+    "x": 460,
+    "y": 307
+   },
+   {
+    "code": "X1",
+    "kind": "端子排候选",
+    "x": 458,
+    "y": 293
+   },
+   {
+    "code": "X2",
+    "kind": "端子排候选",
+    "x": 458,
+    "y": 321
+   }
+  ],
+  "circuit": {
+   "partial": true,
+   "connections": [
+    {
+     "from": {
+      "deviceId": "generic-1-contactNC",
+      "port": "21"
+     },
+     "to": {
+      "junction": "J2",
+      "x": 300,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-1-contactNC",
+      "port": "22"
+     },
+     "to": {
+      "deviceId": "generic-2-coil",
+      "port": "A1"
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-2-coil",
+      "port": "A2"
+     },
+     "to": {
+      "junction": "J6",
+      "x": 300,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-3-lamp",
+      "port": "1"
+     },
+     "to": {
+      "junction": "J3",
+      "x": 450,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "deviceId": "generic-3-lamp",
+      "port": "2"
+     },
+     "to": {
+      "junction": "J7",
+      "x": 450,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J2",
+      "x": 300,
+      "y": 145
+     },
+     "to": {
+      "junction": "J0",
+      "x": 200,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J2",
+      "x": 300,
+      "y": 145
+     },
+     "to": {
+      "junction": "J3",
+      "x": 450,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J3",
+      "x": 450,
+      "y": 145
+     },
+     "to": {
+      "junction": "J1",
+      "x": 600,
+      "y": 145
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J6",
+      "x": 300,
+      "y": 445
+     },
+     "to": {
+      "junction": "J4",
+      "x": 200,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J6",
+      "x": 300,
+      "y": 445
+     },
+     "to": {
+      "junction": "J7",
+      "x": 450,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    },
+    {
+     "from": {
+      "junction": "J7",
+      "x": 450,
+      "y": 445
+     },
+     "to": {
+      "junction": "J5",
+      "x": 600,
+      "y": 445
+     },
+     "confirmed": false,
+     "evidence": "continuous_vector_wire"
+    }
+   ]
+  },
+  "labelAudit": [
+   {
+    "deviceId": "generic-1-contactNC",
+    "type": "contactNC",
+    "tag": "-K2",
+    "status": "associated",
+    "candidates": [
+     "-K2"
+    ],
+    "parameters": [],
+    "reason": "通用识别：位号取自文字层，按双向最近归属；仍待人工核对"
+   },
+   {
+    "deviceId": "generic-2-coil",
+    "type": "coil",
+    "tag": "-K1",
+    "status": "associated",
+    "candidates": [
+     "-K1"
+    ],
+    "parameters": [],
+    "reason": "通用识别：位号取自文字层，按双向最近归属；仍待人工核对"
+   },
+   {
+    "deviceId": "generic-3-lamp",
+    "type": "lamp",
+    "tag": "-H1",
+    "status": "associated",
+    "candidates": [
+     "-H1"
+    ],
+    "parameters": [],
+    "reason": "通用识别：位号取自文字层，按双向最近归属；仍待人工核对"
+   }
+  ],
+  "warnings": [
+   "所有追线分组均为几何候选，尚未确认电气连接。",
+   "不跨越触点间隙、端子圆圈、电缆虚线；未识别的符号可能导致分段或误连。",
+   "当前符号模板尚未覆盖整页，完整端子连接仍需核对。"
+  ]
+ },
+ "空图框": {
+  "counts": {
+   "segments": 0,
+   "nets": 0,
+   "candidates": 0,
+   "devices": 0,
+   "cables": 0,
+   "unmatchedSymbols": 0
+  },
+  "devices": [],
+  "candidates": [],
+  "circuit": {
+   "partial": true,
+   "connections": []
+  },
+  "labelAudit": [],
+  "warnings": [
+   "所有追线分组均为几何候选，尚未确认电气连接。",
+   "不跨越触点间隙、端子圆圈、电缆虚线；未识别的符号可能导致分段或误连。",
+   "当前符号模板尚未覆盖整页，完整端子连接仍需核对。"
+  ]
+ }
+}

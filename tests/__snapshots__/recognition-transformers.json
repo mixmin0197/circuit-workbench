@@ -1,0 +1,134 @@
+{
+ "双圆 电压互感器": [
+  {
+   "type": "voltageTV",
+   "tag": "-TV1",
+   "box": {
+    "x": 292,
+    "y": 265,
+    "w": 16,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 296,
+     "y": 293
+    },
+    {
+     "id": "X",
+     "label": "X",
+     "x": 304,
+     "y": 293
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "x": 296,
+     "y": 265
+    },
+    {
+     "id": "x",
+     "label": "x",
+     "x": 304,
+     "y": 265
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_two_circles_terminal_marks_tag",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "穿心电流互感器": [
+  {
+   "type": "currentTA",
+   "tag": "-TA1",
+   "box": {
+    "x": 294,
+    "y": 289,
+    "w": 12,
+    "h": 12
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 300,
+     "y": 289
+    },
+    {
+     "id": "P2",
+     "label": "P2",
+     "x": 300,
+     "y": 301
+    },
+    {
+     "id": "S1",
+     "label": "S1",
+     "x": 306,
+     "y": 292
+    },
+    {
+     "id": "S2",
+     "label": "S2",
+     "x": 306,
+     "y": 298
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_threaded_ring_threaded_ring_tag",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "绕组 端子号": [
+  {
+   "type": "transformer",
+   "tag": "-T1",
+   "box": {
+    "x": 290,
+    "y": 265,
+    "w": 20,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "1",
+     "x": 290,
+     "y": 265
+    },
+    {
+     "id": "P2",
+     "label": "2",
+     "x": 290,
+     "y": 297
+    },
+    {
+     "id": "S1",
+     "label": "3",
+     "x": 310,
+     "y": 265
+    },
+    {
+     "id": "S2",
+     "label": "4",
+     "x": 310,
+     "y": 297
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_facing_windings_terminal_numbers_tag",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

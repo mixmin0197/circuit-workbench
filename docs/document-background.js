@@ -1,6 +1,6 @@
-import {sheetArrowText} from './sheet-arrow-index.js?v=shaft-sensor-v1';
+import {sheetArrowText} from './sheet-arrow-index.js?v=public-generic-symbols-v2';
 import {allDocumentPages,pageTextInfo,classifyDocumentPages} from './document-sections.js?v=page-sections-v1';
-import {drawingTitle} from './circuit-overview.js?v=shaft-sensor-v1';
+import {drawingTitle} from './circuit-overview.js?v=public-generic-symbols-v2';
 import * as pdfjs from './vendor/pdf.min.mjs';
 import {getDocument} from './storage.js?v=workflow-v1';
 import {openPdf} from './recognition.js?v=generic-release-v1';
@@ -28,7 +28,7 @@ export async function originalFeedbackRecord(project,page){
  const pdf=await originalPdf(project);if(!pdf||!page?.source?.page)return null;
  const source=await pdf.getPage(page.source.page),text=(await source.getTextContent()).items.map(t=>t.str).join('');
  if(!/消防|感温.*缆/.test(text)||!/反.*馈/.test(text))return null;
- const {tracePage}=await import('./vector-trace.js?v=shaft-sensor-v1'),{pageRecord}=await import('./document-network.js?v=shaft-sensor-v1');
+ const {tracePage}=await import('./vector-trace.js?v=public-generic-symbols-v2'),{pageRecord}=await import('./document-network.js?v=public-generic-symbols-v2');
  return pageRecord(await tracePage(source,pdfjs.OPS,{whole:true}),page.source.page,'原PDF反馈补全');
 }
 

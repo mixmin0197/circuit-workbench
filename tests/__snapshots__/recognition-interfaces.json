@@ -1,0 +1,271 @@
+{
+ "三相五线插座": [
+  {
+   "type": "powerInterface5",
+   "tag": "-U91",
+   "box": {
+    "x": 95.5,
+    "y": 290.5,
+    "w": 65,
+    "h": 4.5
+   },
+   "ports": [
+    {
+     "id": "L1",
+     "label": "L1",
+     "x": 100,
+     "y": 290.5
+    },
+    {
+     "id": "L2",
+     "label": "L2",
+     "x": 114,
+     "y": 290.5
+    },
+    {
+     "id": "L3",
+     "label": "L3",
+     "x": 128,
+     "y": 290.5
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 142,
+     "y": 290.5
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 156,
+     "y": 290.5
+    }
+   ],
+   "evidence": [
+    "generic_socket_domes_five_wire_labels"
+   ]
+  }
+ ],
+ "接地符号": [
+  {
+   "type": "pe",
+   "tag": "PE",
+   "box": {
+    "x": 95.4,
+    "y": 214.4,
+    "w": 9.2,
+    "h": 5.6
+   },
+   "ports": [
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 100,
+     "y": 215
+    }
+   ],
+   "evidence": [
+    "generic_earth_three_descending_bars_pe_label"
+   ]
+  },
+  {
+   "type": "pe",
+   "tag": "接地（临时）",
+   "box": {
+    "x": 195.4,
+    "y": 214.4,
+    "w": 9.2,
+    "h": 5.6
+   },
+   "ports": [
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 200,
+     "y": 215
+    }
+   ],
+   "evidence": [
+    "generic_earth_three_descending_bars"
+   ]
+  }
+ ],
+ "未接线PE端子": [
+  {
+   "type": "pe",
+   "tag": "PE·未接线端子（临时）",
+   "box": {
+    "x": 97,
+    "y": 292,
+    "w": 6,
+    "h": 6
+   },
+   "ports": [
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 100,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    "generic_unwired_terminal_circle_pe_label"
+   ]
+  },
+  {
+   "type": "pe",
+   "tag": "PE·未接线端子（临时）",
+   "box": {
+    "x": 196.8,
+    "y": 291.8,
+    "w": 6.4,
+    "h": 6.4
+   },
+   "ports": [
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 200,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    "generic_unwired_terminal_circle_pe_label"
+   ]
+  }
+ ],
+ "电阻": [
+  {
+   "type": "resistor",
+   "tag": "4R7",
+   "box": {
+    "x": 296.5,
+    "y": 195,
+    "w": 7,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 300,
+     "y": 195
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 223
+    }
+   ],
+   "evidence": [
+    "generic_box_in_wire_gap_terminal_labels_tag"
+   ]
+  },
+  {
+   "type": "busTerminator",
+   "tag": "总线终端电阻 120R（临时）",
+   "box": {
+    "x": 96.5,
+    "y": 195,
+    "w": 7,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 100,
+     "y": 195
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 100,
+     "y": 223
+    }
+   ],
+   "resistance": 120,
+   "evidence": [
+    "generic_box_in_wire_gap_terminal_labels_printed_resistance"
+   ]
+  },
+  {
+   "type": "resistor",
+   "tag": "电阻 4k7（临时）",
+   "box": {
+    "x": 196.5,
+    "y": 195,
+    "w": 7,
+    "h": 28
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 200,
+     "y": 195
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 200,
+     "y": 223
+    }
+   ],
+   "resistance": 4700,
+   "evidence": [
+    "generic_box_in_wire_gap_terminal_labels_printed_resistance"
+   ]
+  }
+ ],
+ "端子表方框": [
+  {
+   "type": "fieldDevice10",
+   "tag": "-BT5",
+   "box": {
+    "x": 300,
+    "y": 245,
+    "w": 120,
+    "h": 50
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1 · 24V",
+     "x": 322,
+     "y": 245
+    },
+    {
+     "id": "2",
+     "label": "2 · GND",
+     "x": 347,
+     "y": 245
+    },
+    {
+     "id": "3",
+     "label": "3 · A",
+     "x": 372,
+     "y": 245
+    },
+    {
+     "id": "4",
+     "label": "4 · B",
+     "x": 397,
+     "y": 245
+    }
+   ],
+   "hiddenPorts": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "evidence": [
+    "generic_box_leads_pins"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "单线图 无电压": [
+  {
+   "type": "autoTransformer",
+   "tag": "-T1",
+   "box": {
+    "x": 291.131,
+    "y": 258.376,
+    "w": 17.738,
+    "h": 24.624
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 300,
+     "y": 283
+    },
+    {
+     "id": "S1",
+     "label": "S1",
+     "x": 300,
+     "y": 258.376
+    }
+   ],
+   "hiddenPorts": [
+    "N",
+    "S2",
+    "S3"
+   ],
+   "singleLine": true,
+   "evidence": [
+    {
+     "feature": "generic_transformer_circle_arc_position_tag",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：自耦变压器（一个圆和从圆上伸出的一段等半径圆弧）；不计算变比；输入输出按圆圈一侧为输入推定（降压接法），请确认；单线图画法，公共端 N 需在多线图上补全；待核对"
+  }
+ ],
+ "斜着画 斜引线": [
+  {
+   "type": "autoTransformer",
+   "tag": "-T6",
+   "box": {
+    "x": 292,
+    "y": 261.035,
+    "w": 21.965,
+    "h": 21.965
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "400",
+     "x": 300,
+     "y": 283
+    },
+    {
+     "id": "S1",
+     "label": "230",
+     "x": 313.965,
+     "y": 263.686
+    }
+   ],
+   "hiddenPorts": [
+    "N",
+    "S2",
+    "S3"
+   ],
+   "singleLine": true,
+   "evidence": [
+    {
+     "feature": "generic_transformer_circle_arc_voltages_tag",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：自耦变压器（一个圆和从圆上伸出的一段等半径圆弧）；不计算变比；单线图画法，公共端 N 需在多线图上补全；待核对"
+  }
+ ]
+}

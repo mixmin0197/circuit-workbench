@@ -1,6 +1,6 @@
-import {defs,defaultComponent,node} from './symbols.js?v=shaft-sensor-v1';
-import {analyzeProjectIdentity} from './project-identity.js?v=shaft-sensor-v1';
-import {evaluateCircuit,validateProject} from './circuit-solver.js?v=shaft-sensor-v1';
+import {defs,defaultComponent,node} from './symbols.js?v=public-generic-symbols-v2';
+import {analyzeProjectIdentity} from './project-identity.js?v=public-generic-symbols-v2';
+import {evaluateCircuit,validateProject} from './circuit-solver.js?v=public-generic-symbols-v2';
 function passiveNetworks(p,potential=false){
  const blocked=new Set(p.components.filter(c=>c.simulationBlocked).map(c=>c.id)),byId=new Map(p.components.map(c=>[c.id,c])),adj=new Map(),join=(a,b)=>{if(!adj.has(a))adj.set(a,new Set());if(!adj.has(b))adj.set(b,new Set());adj.get(a).add(b);adj.get(b).add(a);};
  for(const w of p.wires)if(w.confirmed!==false&&w.medium!=='optical'&&!w.documentPowerId&&![w.from,w.to].some(e=>blocked.has(e.component)||defs[byId.get(e.component)?.type]?.model?.medium==='optical'))join(w.from.component+':'+w.from.port,w.to.component+':'+w.to.port);

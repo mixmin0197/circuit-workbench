@@ -1,13 +1,13 @@
 import {recognizeEarthSymbols} from './earth-symbol-recognition.js?v=earth-terminal-v1';
 import {recoverOffsetHeaterCores} from './offset-cable-core.js?v=offset-core-v1';
 import {isProximityCoreStroke,proximityCableLeads} from './proximity-recognition.js?v=shaft-sensor-v1';
-import {recognizeGeneric} from './generic-recognition.js?v=generic-release-v1';
+import {recognizeGeneric} from './generic-recognition.js?v=public-generic-symbols-v2';
 import {encoderHarnessRoutes} from './segmented-signal-routes.js?v=encoder-harness-v1';
 import {recognizeFieldContacts} from './field-contact-recognition.js?v=field-feedback-v1';
 import {recognizeTerminalBridges} from './terminal-bridges.js?v=document-linkage-v2';
 import {sixMotorCableBends} from './six-terminal-motor-recognition.js?v=cross-page-repair-v1';
 import {psuNeutralInlet} from './psu-recognition.js?v=document-linkage-v2';
-import {referenceDevices} from './document-network.js?v=shaft-sensor-v1';
+import {referenceDevices} from './document-network.js?v=public-generic-symbols-v2';
 import {signalPageSymbols,screenCableRows,compactCableScreens,isCableScreenRail} from './signal-page-recognition.js?v=continuous-shield-v1';
 // Geometry + terminal semantics. No page number, fixed coordinates or document ID rules.
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),min=(l,k)=>Math.min(l.a[k],l.b[k]),max=(l,k)=>Math.max(l.a[k],l.b[k]);
@@ -211,9 +211,12 @@ export function recognizePageCircuit(g,blocks,candidates,initial,cables,options=
  const harness=encoderHarnessRoutes(g,devices);
  if(harness?.runs){const inScope=p=>p.x>=harness.box.x-1&&p.x<=harness.box.right+1&&p.y>=harness.box.y-1&&p.y<=harness.box.bottom+1;g={...g,primitives:[...g.primitives.filter(l=>!((Math.abs(l.a.x-l.b.x)<.25||Math.abs(l.a.y-l.b.y)<.25)&&inScope(l.a)&&inScope(l.b))),...harness.runs]};for(const cable of cables)cable.cores=cable.cores.filter(c=>!([c.a,c.b].every(p=>p.x>=harness.box.x&&p.x<=harness.box.right&&p.y>=harness.box.y&&p.y<=harness.box.bottom)));}
  for(const earth of recognizeEarthSymbols(g,blocks,devices))add(earth);
- devices.push(...recognizeGeneric(g,blocks,candidates,devices));const connections=extractPortConnections(g,devices,cables);
+ devices.push(...recognizeGeneric(g,blocks,candidates,devices,options));const connections=extractPortConnections(g,devices,cables);
  // Replace fragmentary optical geometry with independently proved, end-to-end fiber routes.
- const opticalIds=new Set(devices.filter(d=>d.medium==='optical').map(d=>d.id));if(opticalIds.size){connections.links=connections.links.filter(l=>!opticalIds.has(l.from.deviceId)&&!opticalIds.has(l.to.deviceId));connections.links.push(...options.opticalRoutes||[]);const onFiber=p=>(options.opticalRoutes||[]).some(l=>Math.abs(p.x-l.points[0].x)<.65&&p.y>=Math.min(...l.points.map(q=>q.y))-.65&&p.y<=Math.max(...l.points.map(q=>q.y))+.65);connections.unresolved=connections.unresolved.filter(u=>!u.points.every(onFiber));connections.unconnectedPorts=connections.unconnectedPorts.filter(p=>!opticalIds.has(p.deviceId));for(const d of devices.filter(d=>opticalIds.has(d.id)))for(const p of d.ports)if(!connections.links.some(l=>[l.from,l.to].some(e=>e.deviceId===d.id&&e.port===p.id)))connections.unconnectedPorts.push({deviceId:d.id,port:p.id,x:p.x,y:p.y});}
+ const opticalIds=new Set(devices.filter(d=>d.medium==='optical').map(d=>d.id));
+ // Generic fibre ports carry their own runs to the coupler; a route counts only when both of its devices are on the page.
+ const fibreRoutes=[...(options.opticalRoutes||[]),...devices.flatMap(d=>d.opticalRoutes||[])].filter(l=>opticalIds.has(l.from.deviceId)&&opticalIds.has(l.to.deviceId));
+ if(opticalIds.size){connections.links=connections.links.filter(l=>!opticalIds.has(l.from.deviceId)&&!opticalIds.has(l.to.deviceId));connections.links.push(...fibreRoutes);const onFiber=p=>fibreRoutes.some(l=>Math.abs(p.x-l.points[0].x)<.65&&p.y>=Math.min(...l.points.map(q=>q.y))-.65&&p.y<=Math.max(...l.points.map(q=>q.y))+.65);connections.unresolved=connections.unresolved.filter(u=>!u.points.every(onFiber));connections.unconnectedPorts=connections.unconnectedPorts.filter(p=>!opticalIds.has(p.deviceId));for(const d of devices.filter(d=>opticalIds.has(d.id)))for(const p of d.ports)if(!connections.links.some(l=>[l.from,l.to].some(e=>e.deviceId===d.id&&e.port===p.id)))connections.unconnectedPorts.push({deviceId:d.id,port:p.id,x:p.x,y:p.y});}
 for(const cable of cables)for(const core of cable.cores){const l=connections.links.find(l=>l.from.deviceId===cable.bankId&&l.from.port===core.slot+'B'&&l.to.deviceId||l.to.deviceId===cable.bankId&&l.to.port===core.slot+'B'&&l.from.deviceId);if(l){const e=l.from.deviceId===cable.bankId?l.to:l.from,d=devices.find(d=>d.id===e.deviceId);core.target={deviceId:e.deviceId,port:e.port,label:d?.ports.find(p=>p.id===e.port)?.label||e.port,evidence:'terminal_and_continuous_geometry'};}}
  const nonElectricalGeometry=connections.unresolved.filter(u=>(g.cableScreens||[]).some(b=>u.points.every(p=>p.x>b.left-20&&p.x<b.left&&Math.abs(p.y-(b.top+b.bottom)/2)<2))||cables.some(c=>{const xs=c.cores.map(q=>q.a.x),ys=c.cores.flatMap(q=>[q.a.y,q.b.y]);return Math.max(...u.points.map(p=>p.y))-Math.min(...u.points.map(p=>p.y))<1&&u.points.every(p=>p.y>Math.min(...ys)&&p.y<Math.max(...ys)&&p.x>Math.min(...xs)-15&&p.x<Math.max(...xs)+15);}));connections.unresolved=connections.unresolved.filter(u=>!nonElectricalGeometry.includes(u));const coverage={symbols:devices.length,connectedSymbols:devices.filter(d=>!d.referenceOnly).length,referenceSymbols:devices.filter(d=>d.referenceOnly).length,connections:connections.links.length,unconnectedPorts:connections.unconnectedPorts};
  return {partial,devices,boundaries,annotations,cableScreens:g.cableScreens,nonElectricalGeometry,connections:connections.links,wireSegments:connections.lines,unresolved:connections.unresolved,coverage,complete:powerPage&&connections.unresolved.length===0,mode:partial?'partial-wiring':signalPage&&!powerPage?'signal-wiring':'power-control',scope:partial?'局部端子接线识别；未识别的元件与悬空线路保留待核对，不推断完整系统':signalPage&&!powerPage?'信号接线识别：通道内部功能、传感器内部电路及模拟量数值未推断':'本页符号与导线几何识别；跨页外部回路和PLC内部供电不在本页中'};

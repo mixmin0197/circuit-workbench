@@ -1,5 +1,5 @@
-import {drawingSymbols,drawingArt} from './drawing-symbols.js?v=pdf-library-v2';
-import {extraCatalog,extraArt} from './symbol-extensions.js?v=cross-page-repair-v1';
+import {drawingSymbols,drawingArt} from './drawing-symbols.js?v=public-generic-symbols-v2';
+import {extraCatalog,extraArt} from './symbol-extensions.js?v=public-generic-symbols-v2';
 // Simplified IEC-style control-circuit symbols. Ports are explicit electrical nodes.
 export const catalog=[
  {type:'dc',name:'直流电源',group:'电源与接线',prefix:'G',behavior:'独立直流供电，正负端必须构成闭合回路',ports:[['P',50,0,'+'],['N',50,100,'−']]},

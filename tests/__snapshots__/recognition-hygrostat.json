@@ -1,0 +1,74 @@
+{
+ "三端湿度开关": [
+  {
+   "type": "hygrostat3",
+   "tag": "3B1",
+   "box": {
+    "x": 187.1,
+    "y": 115,
+    "w": 26.9,
+    "h": 21.3
+   },
+   "setpoint": 60,
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 200,
+     "y": 115
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 200,
+     "y": 129.2
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 214,
+     "y": 127.7
+    }
+   ],
+   "evidence": [
+    "generic_blade_nc_terminal_labels_tag",
+    "generic_humidity_text_changeover"
+   ]
+  },
+  {
+   "type": "hygrostat3",
+   "tag": "3B2",
+   "box": {
+    "x": 433.23,
+    "y": 115,
+    "w": 34.97,
+    "h": 27.69
+   },
+   "setpoint": 55,
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 450,
+     "y": 115
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 450,
+     "y": 133.46
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 468.2,
+     "y": 131.51
+    }
+   ],
+   "evidence": [
+    "generic_blade_no_terminal_labels_tag",
+    "generic_humidity_text_changeover"
+   ]
+  }
+ ]
+}

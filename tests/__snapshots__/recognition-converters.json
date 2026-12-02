@@ -1,0 +1,355 @@
+{
+ "变换器": [
+  {
+   "type": "dcdc",
+   "tag": "-G71",
+   "box": {
+    "x": 60,
+    "y": 143,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "INP",
+     "label": "+",
+     "x": 72,
+     "y": 143
+    },
+    {
+     "id": "INM",
+     "label": "−",
+     "x": 86,
+     "y": 143
+    },
+    {
+     "id": "P",
+     "label": "+",
+     "x": 120,
+     "y": 153
+    },
+    {
+     "id": "M",
+     "label": "−",
+     "x": 120,
+     "y": 163
+    }
+   ],
+   "hiddenPorts": [
+    "PE",
+    "11",
+    "12",
+    "14"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_converter_position",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "type": "inverter",
+   "tag": "-G72",
+   "box": {
+    "x": 250,
+    "y": 143,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "P",
+     "label": "+",
+     "x": 262,
+     "y": 143
+    },
+    {
+     "id": "M",
+     "label": "−",
+     "x": 276,
+     "y": 143
+    },
+    {
+     "id": "L",
+     "label": "L",
+     "x": 310,
+     "y": 153
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 310,
+     "y": 163
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 290,
+     "y": 143
+    },
+    {
+     "id": "11",
+     "label": "11",
+     "x": 265,
+     "y": 215
+    },
+    {
+     "id": "14",
+     "label": "14",
+     "x": 275,
+     "y": 215
+    }
+   ],
+   "hiddenPorts": [
+    "12"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_converter_position",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "type": "acConverter",
+   "tag": "-G73",
+   "box": {
+    "x": 440,
+    "y": 143,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 452,
+     "y": 143
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 466,
+     "y": 143
+    },
+    {
+     "id": "LO",
+     "label": "L",
+     "x": 500,
+     "y": 153
+    },
+    {
+     "id": "NO",
+     "label": "N",
+     "x": 500,
+     "y": 163
+    }
+   ],
+   "hiddenPorts": [
+    "PE",
+    "11",
+    "12",
+    "14"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_converter_position",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "type": "vfd",
+   "tag": "-U74",
+   "box": {
+    "x": 60,
+    "y": 373,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "L1",
+     "label": "L1",
+     "x": 72,
+     "y": 373
+    },
+    {
+     "id": "L2",
+     "label": "L2",
+     "x": 86,
+     "y": 373
+    },
+    {
+     "id": "L3",
+     "label": "L3",
+     "x": 100,
+     "y": 373
+    },
+    {
+     "id": "U",
+     "label": "U",
+     "x": 120,
+     "y": 383
+    },
+    {
+     "id": "V",
+     "label": "V",
+     "x": 120,
+     "y": 393
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "x": 120,
+     "y": 403
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 120,
+     "y": 413
+    }
+   ],
+   "hiddenPorts": [
+    "DC+",
+    "DC−",
+    "PB",
+    "RUN",
+    "COM",
+    "FAULT",
+    "ETH"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_converter_labels",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "type": "vfd",
+   "tag": "-U75",
+   "box": {
+    "x": 250,
+    "y": 373,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "DC+",
+     "label": "+",
+     "x": 262,
+     "y": 373
+    },
+    {
+     "id": "DC−",
+     "label": "−",
+     "x": 276,
+     "y": 373
+    },
+    {
+     "id": "U",
+     "label": "U",
+     "x": 310,
+     "y": 383
+    },
+    {
+     "id": "V",
+     "label": "V",
+     "x": 310,
+     "y": 393
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "x": 310,
+     "y": 403
+    }
+   ],
+   "hiddenPorts": [
+    "L1",
+    "L2",
+    "L3",
+    "PE",
+    "PB",
+    "RUN",
+    "COM",
+    "FAULT",
+    "ETH"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_converter_labels",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "type": "vfd",
+   "tag": "-U76",
+   "box": {
+    "x": 440,
+    "y": 373,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "L1",
+     "label": "L1",
+     "x": 500,
+     "y": 383
+    },
+    {
+     "id": "L2",
+     "label": "L2",
+     "x": 500,
+     "y": 393
+    },
+    {
+     "id": "L3",
+     "label": "L3",
+     "x": 500,
+     "y": 403
+    },
+    {
+     "id": "U",
+     "label": "U",
+     "x": 452,
+     "y": 373
+    },
+    {
+     "id": "V",
+     "label": "V",
+     "x": 466,
+     "y": 373
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "x": 480,
+     "y": 373
+    }
+   ],
+   "hiddenPorts": [
+    "PE",
+    "DC+",
+    "DC−",
+    "PB",
+    "RUN",
+    "COM",
+    "FAULT",
+    "ETH"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_converter_labels",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}

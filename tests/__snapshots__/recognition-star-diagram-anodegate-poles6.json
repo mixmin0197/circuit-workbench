@@ -1,0 +1,692 @@
+{
+ "位置图": [
+  {
+   "tag": "-S21",
+   "box": {
+    "x": 128,
+    "y": 275,
+    "w": 83.336,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "1C",
+     "label": "11 · 触点1",
+     "x": 150,
+     "y": 295
+    },
+    {
+     "id": "1NC",
+     "label": "12 · 触点1",
+     "x": 134,
+     "y": 275
+    },
+    {
+     "id": "1NO",
+     "label": "14 · 触点1",
+     "x": 150,
+     "y": 275
+    },
+    {
+     "id": "2C",
+     "label": "21 · 触点2",
+     "x": 200,
+     "y": 295
+    },
+    {
+     "id": "2NC",
+     "label": "22 · 触点2",
+     "x": 184,
+     "y": 275
+    },
+    {
+     "id": "2NO",
+     "label": "24 · 触点2",
+     "x": 200,
+     "y": 275
+    }
+   ],
+   "hiddenPorts": [
+    "3C",
+    "3NC",
+    "3NO",
+    "4C",
+    "4NC",
+    "4NO",
+    "5C",
+    "5NC",
+    "5NO",
+    "6C",
+    "6NC",
+    "6NO"
+   ],
+   "positions": [
+    "II",
+    "0",
+    "I"
+   ],
+   "positionTable": [
+    [
+     true,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ],
+    [
+     false,
+     true,
+     true
+    ],
+    [
+     true,
+     false,
+     false
+    ]
+   ],
+   "position": 1,
+   "description": "通用规则识别：多位置选择开关，2组转换触点（公共端、常闭端、常开端）、3个档位（II / 0 / I）；II位触点1接12、触点2接24，0位触点1接12、触点2接22，I位触点1接14、触点2接22；位置图：每档一根虚线横穿各转换触点，点在常开端一列的触点在该档拨到常开端，没打点的接常闭端；待核对",
+   "evidence": [
+    {
+     "feature": "generic_changeover_position_diagram_dots",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "tag": "-S22",
+   "box": {
+    "x": 128,
+    "y": 275,
+    "w": 133.336,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "1C",
+     "label": "11 · 触点1",
+     "x": 150,
+     "y": 295
+    },
+    {
+     "id": "1NC",
+     "label": "12 · 触点1",
+     "x": 134,
+     "y": 275
+    },
+    {
+     "id": "1NO",
+     "label": "14 · 触点1",
+     "x": 150,
+     "y": 275
+    },
+    {
+     "id": "2C",
+     "label": "21 · 触点2",
+     "x": 200,
+     "y": 295
+    },
+    {
+     "id": "2NC",
+     "label": "22 · 触点2",
+     "x": 184,
+     "y": 275
+    },
+    {
+     "id": "2NO",
+     "label": "24 · 触点2",
+     "x": 200,
+     "y": 275
+    },
+    {
+     "id": "3C",
+     "label": "31 · 触点3",
+     "x": 250,
+     "y": 295
+    },
+    {
+     "id": "3NC",
+     "label": "32 · 触点3",
+     "x": 234,
+     "y": 275
+    },
+    {
+     "id": "3NO",
+     "label": "34 · 触点3",
+     "x": 250,
+     "y": 275
+    }
+   ],
+   "hiddenPorts": [
+    "4C",
+    "4NC",
+    "4NO",
+    "5C",
+    "5NC",
+    "5NO",
+    "6C",
+    "6NC",
+    "6NO"
+   ],
+   "positions": [
+    "3",
+    "2",
+    "1",
+    "0"
+   ],
+   "positionTable": [
+    [
+     true,
+     true,
+     false,
+     true
+    ],
+    [
+     false,
+     false,
+     true,
+     false
+    ],
+    [
+     true,
+     false,
+     true,
+     true
+    ],
+    [
+     false,
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     false,
+     false,
+     false
+    ]
+   ],
+   "position": 3,
+   "description": "通用规则识别：多位置选择开关，3组转换触点（公共端、常闭端、常开端）、4个档位（3 / 2 / 1 / 0）；3位触点1接12、触点2接22、触点3接34，2位触点1接12、触点2接24、触点3接32，1位触点1接14、触点2接22、触点3接32，0位触点1接12、触点2接22、触点3接32；位置图：每档一根虚线横穿各转换触点，点在常开端一列的触点在该档拨到常开端，没打点的接常闭端；待核对",
+   "evidence": [
+    {
+     "feature": "generic_changeover_position_diagram_dots",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "六组": [
+  {
+   "tag": "-S31",
+   "box": {
+    "x": 80,
+    "y": 275,
+    "w": 273,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "1C",
+     "label": "11 · 触点1",
+     "x": 100,
+     "y": 295
+    },
+    {
+     "id": "1NC",
+     "label": "12 · 触点1",
+     "x": 84,
+     "y": 275
+    },
+    {
+     "id": "1NO",
+     "label": "14 · 触点1",
+     "x": 100,
+     "y": 275
+    },
+    {
+     "id": "2C",
+     "label": "21 · 触点2",
+     "x": 150,
+     "y": 295
+    },
+    {
+     "id": "2NC",
+     "label": "22 · 触点2",
+     "x": 134,
+     "y": 275
+    },
+    {
+     "id": "2NO",
+     "label": "24 · 触点2",
+     "x": 150,
+     "y": 275
+    },
+    {
+     "id": "3C",
+     "label": "31 · 触点3",
+     "x": 200,
+     "y": 295
+    },
+    {
+     "id": "3NC",
+     "label": "32 · 触点3",
+     "x": 184,
+     "y": 275
+    },
+    {
+     "id": "3NO",
+     "label": "34 · 触点3",
+     "x": 200,
+     "y": 275
+    },
+    {
+     "id": "4C",
+     "label": "41 · 触点4",
+     "x": 250,
+     "y": 295
+    },
+    {
+     "id": "4NC",
+     "label": "42 · 触点4",
+     "x": 234,
+     "y": 275
+    },
+    {
+     "id": "4NO",
+     "label": "44 · 触点4",
+     "x": 250,
+     "y": 275
+    },
+    {
+     "id": "5C",
+     "label": "51 · 触点5",
+     "x": 300,
+     "y": 295
+    },
+    {
+     "id": "5NC",
+     "label": "52 · 触点5",
+     "x": 284,
+     "y": 275
+    },
+    {
+     "id": "5NO",
+     "label": "54 · 触点5",
+     "x": 300,
+     "y": 275
+    },
+    {
+     "id": "6C",
+     "label": "61 · 触点6",
+     "x": 350,
+     "y": 295
+    },
+    {
+     "id": "6NC",
+     "label": "62 · 触点6",
+     "x": 334,
+     "y": 275
+    },
+    {
+     "id": "6NO",
+     "label": "64 · 触点6",
+     "x": 350,
+     "y": 275
+    }
+   ],
+   "hiddenPorts": [],
+   "positions": [
+    "1",
+    "0",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "positionTable": [
+    [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    [
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 1,
+   "actuator": "turn",
+   "description": "通用规则识别：多位置选择开关，6组转换触点（公共端、常闭端、常开端）、7个档位（1 / 0 / 2 / 3 / 4 / 5 / 6）；1位触点1接14、触点2接22、触点3接32、触点4接42、触点5接52、触点6接62，0位触点1接12、触点2接22、触点3接32、触点4接42、触点5接52、触点6接62，2位触点1接12、触点2接24、触点3接32、触点4接42、触点5接52、触点6接62，3位触点1接12、触点2接22、触点3接34、触点4接42、触点5接52、触点6接62，4位触点1接12、触点2接22、触点3接32、触点4接44、触点5接52、触点6接62，5位触点1接12、触点2接22、触点3接32、触点4接42、触点5接54、触点6接62，6位触点1接12、触点2接22、触点3接32、触点4接42、触点5接52、触点6接64；图上只写了档位：零位时各公共端接常闭端，零位以外每档把一个转换触点拨到常开端，先写的档位配离旋钮近的触点，是按图示排列推断的；待核对",
+   "evidence": [
+    {
+     "feature": "generic_changeover_turn_poles_position_legend",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "星形RC": [
+  {
+   "tag": "-RC1",
+   "box": {
+    "x": 139.38,
+    "y": 125,
+    "w": 121.24,
+    "h": 105
+   },
+   "ports": [
+    {
+     "id": "X1",
+     "label": "X1",
+     "x": 139.38,
+     "y": 230
+    },
+    {
+     "id": "X2",
+     "label": "X2",
+     "x": 200,
+     "y": 125
+    },
+    {
+     "id": "X3",
+     "label": "X3",
+     "x": 260.62,
+     "y": 230
+    }
+   ],
+   "hiddenPorts": [
+    "N"
+   ],
+   "description": "通用规则识别：三相星形 RC 吸收器，三个串联 RC 支路（电阻方框加电容两块极板）一端接在一起成星点，另一端按从左到右为 X1/X2/X3，星点没有引出线；不读阻容值和额定电压；待核对",
+   "evidence": [
+    {
+     "feature": "generic_three_rc_branches_star",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "tag": "-RC3",
+   "box": {
+    "x": 430,
+    "y": 195,
+    "w": 140,
+    "h": 70
+   },
+   "ports": [
+    {
+     "id": "X1",
+     "label": "X1",
+     "x": 430,
+     "y": 195
+    },
+    {
+     "id": "X2",
+     "label": "X2",
+     "x": 500,
+     "y": 265
+    },
+    {
+     "id": "X3",
+     "label": "X3",
+     "x": 570,
+     "y": 195
+    }
+   ],
+   "hiddenPorts": [
+    "N"
+   ],
+   "description": "通用规则识别：三相星形 RC 吸收器，三个串联 RC 支路（电阻方框加电容两块极板）一端接在一起成星点，另一端按从左到右为 X1/X2/X3，星点没有引出线；不读阻容值和额定电压；待核对",
+   "evidence": [
+    {
+     "feature": "generic_three_rc_branches_star",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "tag": "-RC2",
+   "box": {
+    "x": 139.38,
+    "y": 125,
+    "w": 121.24,
+    "h": 105
+   },
+   "ports": [
+    {
+     "id": "X1",
+     "label": "X1",
+     "x": 139.38,
+     "y": 230
+    },
+    {
+     "id": "X2",
+     "label": "X2",
+     "x": 200,
+     "y": 125
+    },
+    {
+     "id": "X3",
+     "label": "X3",
+     "x": 260.62,
+     "y": 230
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 200,
+     "y": 230
+    }
+   ],
+   "description": "通用规则识别：三相星形 RC 吸收器，三个串联 RC 支路（电阻方框加电容两块极板）一端接在一起成星点，另一端按从左到右为 X1/X2/X3，星点引出线为 N；不读阻容值和额定电压；待核对",
+   "evidence": [
+    {
+     "feature": "generic_three_rc_branches_star_neutral",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "阳极门极": [
+  {
+   "tag": "-9V1",
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 100,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 100,
+     "y": 129
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 114,
+     "y": 97
+    }
+   ],
+   "description": "通用规则识别：导线断口内的三角形加横杠、阳极一侧的三角形底边旁引出门极（阳极侧门极晶闸管，N 门极）；待核对",
+   "evidence": [
+    {
+     "feature": "generic_thyristor_triangle_bar_anode_gate_tag",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "tag": "-9V2",
+   "ports": [
+    {
+     "id": "K",
+     "label": "K",
+     "x": 200,
+     "y": 105
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 200,
+     "y": 129
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 214,
+     "y": 137
+    }
+   ],
+   "description": "通用规则识别：导线断口内的三角形加横杠、阳极一侧的三角形底边旁引出门极（阳极侧门极晶闸管，N 门极）；待核对",
+   "evidence": [
+    {
+     "feature": "generic_thyristor_triangle_bar_anode_gate_tag",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "tag": "-9V5",
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 300,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 300,
+     "y": 129
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 314,
+     "y": 108
+    }
+   ],
+   "description": "通用规则识别：导线断口内的三角形加横杠、阳极一侧的三角形底边旁引出门极（阳极侧门极晶闸管，N 门极）；待核对",
+   "evidence": [
+    {
+     "feature": "generic_thyristor_triangle_bar_anode_gate_tag",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

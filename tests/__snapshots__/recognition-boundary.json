@@ -1,0 +1,295 @@
+{
+ "接近开关": [
+  {
+   "type": "proximity4Boundary",
+   "tag": "8B2",
+   "box": {
+    "x": 100,
+    "y": 280,
+    "w": 30,
+    "h": 15
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1 +",
+     "x": 108,
+     "y": 280
+    },
+    {
+     "id": "4",
+     "label": "4 −",
+     "x": 122,
+     "y": 280
+    },
+    {
+     "id": "2",
+     "label": "2 信号1",
+     "x": 108,
+     "y": 295
+    },
+    {
+     "id": "3",
+     "label": "3 信号2",
+     "x": 122,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    "generic_box_plus_minus_contact_pins_1_4"
+   ]
+  },
+  {
+   "type": "proximity4Boundary",
+   "tag": "接近开关（临时）",
+   "box": {
+    "x": 300,
+    "y": 280,
+    "w": 30,
+    "h": 15
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1 +",
+     "x": 308,
+     "y": 280
+    },
+    {
+     "id": "4",
+     "label": "4 −",
+     "x": 322,
+     "y": 280
+    },
+    {
+     "id": "2",
+     "label": "2 信号1",
+     "x": 308,
+     "y": 295
+    },
+    {
+     "id": "3",
+     "label": "3 信号2",
+     "x": 322,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    "generic_box_plus_minus_contact_pins_1_4"
+   ]
+  }
+ ],
+ "电缆芯线进框": [
+  {
+   "type": "fieldSignal3",
+   "tag": "6W4外部接口",
+   "box": {
+    "x": 100,
+    "y": 235,
+    "w": 100,
+    "h": 60
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "芯1",
+     "x": 120,
+     "y": 235
+    },
+    {
+     "id": "2",
+     "label": "芯2",
+     "x": 140,
+     "y": 235
+    },
+    {
+     "id": "3",
+     "label": "PE",
+     "x": 160,
+     "y": 235
+    }
+   ],
+   "evidence": [
+    "generic_box_cable_cores"
+   ]
+  },
+  {
+   "type": "fieldSignal2",
+   "tag": "6W5外部接口",
+   "box": {
+    "x": 400,
+    "y": 235,
+    "w": 260,
+    "h": 60
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "芯1",
+     "x": 420,
+     "y": 235
+    },
+    {
+     "id": "2",
+     "label": "芯2",
+     "x": 440,
+     "y": 235
+    }
+   ],
+   "evidence": [
+    "generic_box_cable_cores"
+   ]
+  },
+  {
+   "type": "fieldCable5",
+   "tag": "6W6外部接口",
+   "box": {
+    "x": 400,
+    "y": 235,
+    "w": 260,
+    "h": 60
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "芯1",
+     "x": 520,
+     "y": 235
+    },
+    {
+     "id": "2",
+     "label": "芯2",
+     "x": 540,
+     "y": 235
+    },
+    {
+     "id": "3",
+     "label": "芯3",
+     "x": 560,
+     "y": 235
+    },
+    {
+     "id": "4",
+     "label": "芯4",
+     "x": 580,
+     "y": 235
+    },
+    {
+     "id": "5",
+     "label": "PE",
+     "x": 600,
+     "y": 235
+    }
+   ],
+   "evidence": [
+    "generic_box_cable_cores"
+   ]
+  }
+ ],
+ "端子名匹配": [
+  {
+   "type": "overspeedRelay",
+   "tag": "3KS5",
+   "box": {
+    "x": 100,
+    "y": 235,
+    "w": 160,
+    "h": 60
+   },
+   "ports": [
+    {
+     "id": "A1",
+     "label": "A1",
+     "x": 115,
+     "y": 235
+    },
+    {
+     "id": "A2",
+     "label": "A2",
+     "x": 115,
+     "y": 295
+    },
+    {
+     "id": "S1",
+     "label": "S1",
+     "x": 155,
+     "y": 235
+    },
+    {
+     "id": "S2",
+     "label": "S2",
+     "x": 155,
+     "y": 295
+    },
+    {
+     "id": "13",
+     "label": "13",
+     "x": 195,
+     "y": 235
+    },
+    {
+     "id": "14",
+     "label": "14",
+     "x": 195,
+     "y": 295
+    },
+    {
+     "id": "21",
+     "label": "21",
+     "x": 235,
+     "y": 235
+    },
+    {
+     "id": "22",
+     "label": "22",
+     "x": 235,
+     "y": 295
+    }
+   ],
+   "evidence": [
+    "generic_box_terminal_names_match_type"
+   ]
+  }
+ ],
+ "维护面板": [
+  {
+   "type": "maintenancePanel",
+   "tag": "5X9",
+   "box": {
+    "x": 300,
+    "y": 265,
+    "w": 80,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 310,
+     "y": 265
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 324,
+     "y": 265
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 338,
+     "y": 265
+    },
+    {
+     "id": "DATA",
+     "label": "独立接口",
+     "x": 360,
+     "y": 265
+    }
+   ],
+   "evidence": [
+    "generic_socket_domes_L_N_PE_with_connector_in_frame"
+   ]
+  }
+ ]
+}

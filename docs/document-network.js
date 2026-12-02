@@ -1,10 +1,10 @@
 import {pageTextInfo,classifyDocumentPages,partitionDocument} from './document-sections.js?v=page-sections-v1';
-import {drawingTitle} from './circuit-overview.js?v=shaft-sensor-v1';
+import {drawingTitle} from './circuit-overview.js?v=public-generic-symbols-v2';
 import {terminalNumberConflict} from './terminal-bridges.js?v=document-linkage-v2';
-import {establishDocumentLinkage} from './document-linkage.js?v=shaft-sensor-v1';
-import {traceProject} from './trace-transfer.js?v=shaft-sensor-v1';
-import {defs} from './symbols.js?v=shaft-sensor-v1';
-import {terminalDescriptors,analyzeProjectIdentity} from './project-identity.js?v=shaft-sensor-v1';
+import {establishDocumentLinkage} from './document-linkage.js?v=public-generic-symbols-v2';
+import {traceProject} from './trace-transfer.js?v=public-generic-symbols-v2';
+import {defs} from './symbols.js?v=public-generic-symbols-v2';
+import {terminalDescriptors,analyzeProjectIdentity} from './project-identity.js?v=public-generic-symbols-v2';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),norm=s=>String(s||'').normalize('NFKC').trim();
 export const DOCUMENT_ENGINE='whole-document-1';
 export const RECOGNITION_REVISION='cross-page-repair-1';

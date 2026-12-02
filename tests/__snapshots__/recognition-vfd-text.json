@@ -1,0 +1,290 @@
+{
+ "端子名": [
+  {
+   "tag": "-U81",
+   "box": {
+    "x": 60,
+    "y": 145,
+    "w": 60,
+    "h": 50
+   },
+   "ports": [
+    {
+     "id": "L1",
+     "label": "L1",
+     "x": 72,
+     "y": 145
+    },
+    {
+     "id": "L2",
+     "label": "L2",
+     "x": 86,
+     "y": 145
+    },
+    {
+     "id": "L3",
+     "label": "L3",
+     "x": 100,
+     "y": 145
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 120,
+     "y": 155
+    },
+    {
+     "id": "U",
+     "label": "U",
+     "x": 72,
+     "y": 195
+    },
+    {
+     "id": "V",
+     "label": "V",
+     "x": 86,
+     "y": 195
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "x": 100,
+     "y": 195
+    }
+   ],
+   "hiddenPorts": [
+    "DC+",
+    "DC−",
+    "PB",
+    "RUN",
+    "COM",
+    "FAULT",
+    "ETH"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_drive_text_labels",
+     "count": 7
+    }
+   ],
+   "description": "方框里只写了“VFD”，没有画符号；通用规则认成变频器；电源输入和电机输出按端子名定；不读额定功率和控制端子，待核对"
+  },
+  {
+   "tag": "-U82",
+   "box": {
+    "x": 250,
+    "y": 145,
+    "w": 60,
+    "h": 50
+   },
+   "ports": [
+    {
+     "id": "L1",
+     "label": "R",
+     "x": 262,
+     "y": 145
+    },
+    {
+     "id": "L2",
+     "label": "S",
+     "x": 276,
+     "y": 145
+    },
+    {
+     "id": "L3",
+     "label": "T",
+     "x": 290,
+     "y": 145
+    },
+    {
+     "id": "DC+",
+     "label": "DC+",
+     "x": 310,
+     "y": 155
+    },
+    {
+     "id": "DC−",
+     "label": "DC-",
+     "x": 310,
+     "y": 165
+    },
+    {
+     "id": "U",
+     "label": "T1",
+     "x": 262,
+     "y": 195
+    },
+    {
+     "id": "V",
+     "label": "T2",
+     "x": 276,
+     "y": 195
+    },
+    {
+     "id": "W",
+     "label": "T3",
+     "x": 290,
+     "y": 195
+    }
+   ],
+   "hiddenPorts": [
+    "PE",
+    "PB",
+    "RUN",
+    "COM",
+    "FAULT",
+    "ETH"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_drive_text_labels",
+     "count": 8
+    }
+   ],
+   "description": "方框里只写了“frequency converter”，没有画符号；通用规则认成变频器；电源输入和电机输出按端子名定；不读额定功率和控制端子，待核对"
+  },
+  {
+   "tag": "-U83",
+   "box": {
+    "x": 440,
+    "y": 145,
+    "w": 60,
+    "h": 50
+   },
+   "ports": [
+    {
+     "id": "L1",
+     "label": "U1",
+     "x": 452,
+     "y": 145
+    },
+    {
+     "id": "L2",
+     "label": "V1",
+     "x": 466,
+     "y": 145
+    },
+    {
+     "id": "L3",
+     "label": "W1",
+     "x": 480,
+     "y": 145
+    },
+    {
+     "id": "RUN",
+     "label": "RUN",
+     "x": 500,
+     "y": 155
+    },
+    {
+     "id": "COM",
+     "label": "COM",
+     "x": 500,
+     "y": 165
+    },
+    {
+     "id": "FAULT",
+     "label": "FAULT",
+     "x": 500,
+     "y": 175
+    },
+    {
+     "id": "U",
+     "label": "U2",
+     "x": 452,
+     "y": 195
+    },
+    {
+     "id": "V",
+     "label": "V2",
+     "x": 466,
+     "y": 195
+    },
+    {
+     "id": "W",
+     "label": "W2",
+     "x": 480,
+     "y": 195
+    }
+   ],
+   "hiddenPorts": [
+    "PE",
+    "DC+",
+    "DC−",
+    "PB",
+    "ETH"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_drive_text_labels",
+     "count": 9
+    }
+   ],
+   "description": "方框里只写了“VSD”，没有画符号；通用规则认成变频器；电源输入和电机输出按端子名定；不读额定功率和控制端子，待核对"
+  },
+  {
+   "tag": "-U84",
+   "box": {
+    "x": 60,
+    "y": 365,
+    "w": 60,
+    "h": 50
+   },
+   "ports": [
+    {
+     "id": "U",
+     "label": "U",
+     "x": 72,
+     "y": 365
+    },
+    {
+     "id": "V",
+     "label": "V",
+     "x": 86,
+     "y": 365
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "x": 100,
+     "y": 365
+    },
+    {
+     "id": "L1",
+     "label": "L1",
+     "x": 72,
+     "y": 415
+    },
+    {
+     "id": "L2",
+     "label": "L2",
+     "x": 86,
+     "y": 415
+    },
+    {
+     "id": "L3",
+     "label": "L3",
+     "x": 100,
+     "y": 415
+    }
+   ],
+   "hiddenPorts": [
+    "PE",
+    "DC+",
+    "DC−",
+    "PB",
+    "RUN",
+    "COM",
+    "FAULT",
+    "ETH"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_drive_text_labels",
+     "count": 6
+    }
+   ],
+   "description": "方框里只写了“AC drive”，没有画符号；通用规则认成变频器；电源输入和电机输出按端子名定；不读额定功率和控制端子，待核对"
+  }
+ ]
+}

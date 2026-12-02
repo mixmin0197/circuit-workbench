@@ -1,14 +1,14 @@
-import {mountWholeDocument} from './whole-document-ui.js?v=shaft-sensor-v1';
+import {mountWholeDocument} from './whole-document-ui.js?v=public-generic-symbols-v2';
 import {listDocuments,getDocument,putDocument,importedDocumentIdentity} from './storage.js?v=workflow-v1';
 import {traceSession} from './trace-session.js';
-import {defs} from './symbols.js?v=shaft-sensor-v1';
+import {defs} from './symbols.js?v=public-generic-symbols-v2';
 import {codeKind} from './label-recognition.js?v=generic-release-v1';
-import {transferStore,traceProject} from './trace-transfer.js?v=shaft-sensor-v1';
+import {transferStore,traceProject} from './trace-transfer.js?v=public-generic-symbols-v2';
 import * as pdfjs from './vendor/pdf.min.mjs';
 import {openPdf,recognizePdf} from './recognition.js?v=generic-release-v1';
-import {tracePage,analyzeGeometry} from './vector-trace.js?v=shaft-sensor-v1';
+import {tracePage,analyzeGeometry} from './vector-trace.js?v=public-generic-symbols-v2';
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const embedded=window.top!==window.self;document.body.classList.toggle('embedded',embedded);if(!embedded&&!location.pathname.includes('/work/'))location.replace('index.html?v=wire-labels-v1&workspace=trace');
+const embedded=window.top!==window.self;document.body.classList.toggle('embedded',embedded);if(!embedded&&!location.pathname.includes('/work/'))location.replace('index.html?v=public-generic-symbols-v2&workspace=trace');
 let documentId=null,savedDocuments=[],saveTimer=null,saveQueue=Promise.resolve();
 let selectedGraphic=null,visionFocus=null;
 let pdf=null,result=null,base=null,excluded=new Set(),selected=null,selectedSegment=null,zoom=1,show=true,filename='',busy=false,activePage=0;
@@ -52,10 +52,10 @@ $('#exclude').onclick=()=>{if(!selectedSegment)return;const editedDevices=result
 $('#export').onclick=()=>{const out={schema:'circuit-trace-candidates/1',filename,page:activePage,confirmed:false,excluded:[...excluded],...result};const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`第${activePage}页-追线候选.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};window.addEventListener('resize',fit);
 
 function simulationDraft(){if(!result)throw Error('请先分析本页');const p=traceProject(result,$('#original').toDataURL('image/png'),filename,activePage);if(documentId)p.background.source.documentId=documentId;return p;}
-$('#to-simulator').onclick=async()=>{try{$('#to-simulator').disabled=true;$('#append-simulator').disabled=true;status('正在保存原图底图和识别草稿…');const key=crypto.randomUUID();await transferStore('put',key,simulationDraft());(embedded?window.top:window).location.href='index.html?v=wire-labels-v1&trace='+encodeURIComponent(key);}catch(e){status('导入未完成：'+e.message);$('#to-simulator').disabled=false;$('#append-simulator').disabled=false;}};
+$('#to-simulator').onclick=async()=>{try{$('#to-simulator').disabled=true;$('#append-simulator').disabled=true;status('正在保存原图底图和识别草稿…');const key=crypto.randomUUID();await transferStore('put',key,simulationDraft());(embedded?window.top:window).location.href='index.html?v=public-generic-symbols-v2&trace='+encodeURIComponent(key);}catch(e){status('导入未完成：'+e.message);$('#to-simulator').disabled=false;$('#append-simulator').disabled=false;}};
 $('#export-circuit').onclick=()=>{try{const blob=new Blob([JSON.stringify(simulationDraft())],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`第${activePage}页-带原图.circuit.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}catch(e){status(e.message);}};
 
-$('#append-simulator').onclick=async()=>{try{const key=crypto.randomUUID();await transferStore('put',key,simulationDraft());(embedded?window.top:window).location.href='index.html?v=wire-labels-v1&trace='+encodeURIComponent(key)+'&append=1';}catch(e){status('加入未完成：'+e.message);}};
+$('#append-simulator').onclick=async()=>{try{const key=crypto.randomUUID();await transferStore('put',key,simulationDraft());(embedded?window.top:window).location.href='index.html?v=public-generic-symbols-v2&trace='+encodeURIComponent(key)+'&append=1';}catch(e){status('加入未完成：'+e.message);}};
 
 $('#save-label-review').onclick=()=>{if(selectedGraphic===null||!result?.devices[selectedGraphic])return;const d=result.devices[selectedGraphic],tag=$('#review-code').value.trim(),type=$('#review-type').value;if(!tag){status('请填写实际位号；临时名称不算识别成功');return;}const target=defs[type];if(!target||!(d.type==='terminalBank'?type==='terminalStrip'+d.nodes.length:d.ports.every(p=>target.ports.some(q=>q[0]===p.id)))){status('所选类型与现有端子不匹配；请先核对端子，未更改结果');return;}d.originalRecognition??={tag:d.tag,type:d.type};if(d.type!=='terminalBank')d.type=type;d.tag=tag;d.temporaryTag=false;d.manualReview={tag,type,source:'user_correction'};const a=result.labelAudit?.[selectedGraphic];if(a){a.tag=tag;a.status='reviewed';a.reason='已人工修正；保留原识别值与原图位置';}summary();draw();scheduleSave();status('元件编号已修正，已在本机自动保存');};
 

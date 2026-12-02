@@ -1,0 +1,170 @@
+{
+ "三圆 标记": [
+  {
+   "type": "transformer3",
+   "tag": "-T5",
+   "box": {
+    "x": 292,
+    "y": 263,
+    "w": 30,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 292,
+     "y": 276
+    },
+    {
+     "id": "P2",
+     "label": "P2",
+     "x": 292,
+     "y": 282
+    },
+    {
+     "id": "1S1",
+     "label": "1S1",
+     "x": 322,
+     "y": 268
+    },
+    {
+     "id": "1S2",
+     "label": "1S2",
+     "x": 322,
+     "y": 274
+    },
+    {
+     "id": "2S1",
+     "label": "2S1",
+     "x": 322,
+     "y": 284
+    },
+    {
+     "id": "2S2",
+     "label": "2S2",
+     "x": 322,
+     "y": 290
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_three_circles_terminal_marks_tag",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "三绕组 绕组弧": [
+  {
+   "type": "transformer3",
+   "tag": "-T6",
+   "box": {
+    "x": 290,
+    "y": 245,
+    "w": 20,
+    "h": 56
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 290,
+     "y": 245
+    },
+    {
+     "id": "P2",
+     "label": "P2",
+     "x": 290,
+     "y": 301
+    },
+    {
+     "id": "1S1",
+     "label": "1S1",
+     "x": 310,
+     "y": 245
+    },
+    {
+     "id": "1S2",
+     "label": "1S2",
+     "x": 310,
+     "y": 269
+    },
+    {
+     "id": "2S1",
+     "label": "2S1",
+     "x": 310,
+     "y": 277
+    },
+    {
+     "id": "2S2",
+     "label": "2S2",
+     "x": 310,
+     "y": 301
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_three_windings_voltage_text_tag",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "双铁芯电流互感器": [
+  {
+   "type": "currentTA2",
+   "tag": "-TA3",
+   "box": {
+    "x": 294,
+    "y": 269,
+    "w": 12,
+    "h": 36
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 300,
+     "y": 269
+    },
+    {
+     "id": "P2",
+     "label": "P2",
+     "x": 300,
+     "y": 305
+    },
+    {
+     "id": "1S1",
+     "label": "1S1",
+     "x": 306,
+     "y": 272
+    },
+    {
+     "id": "1S2",
+     "label": "1S2",
+     "x": 306,
+     "y": 278
+    },
+    {
+     "id": "2S1",
+     "label": "2S1",
+     "x": 306,
+     "y": 296
+    },
+    {
+     "id": "2S2",
+     "label": "2S2",
+     "x": 306,
+     "y": 302
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_threaded_two_rings_threaded_rings_tag",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}

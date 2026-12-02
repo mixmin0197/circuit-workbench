@@ -1,0 +1,33 @@
+{
+ "codeKind 全角": "other",
+ "位号拆分": {
+  "-K1": [
+   "-K1|device|K"
+  ],
+  "=A30+NC-K12": [
+   "=A30+NC-K12|device|NC"
+  ],
+  "-K1 A1": [
+   "-K1|device|K",
+   "A1|terminal|terminal"
+  ],
+  "-X1:3": [
+   "-X1|device|X"
+  ],
+  "-F1 gG4A": [
+   "-F1|device|F"
+  ],
+  "KM1/KM2": [
+   "KM1|device|K",
+   "KM2|device|K"
+  ],
+  "－K１": [
+   "-K1|device|K"
+  ],
+  "A1": [
+   "A1|terminal|terminal"
+  ],
+  "24V": [],
+  "Q220A": []
+ }
+}

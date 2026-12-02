@@ -1,0 +1,784 @@
+{
+ "倒画的位置表": [
+  {
+   "type": "selectorMulti",
+   "tag": "5S31",
+   "box": {
+    "x": 130.2,
+    "y": 115,
+    "w": 36.8,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 150,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 150,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 164,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 164,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "HAND",
+    "0",
+    "AUTO"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（HAND / 0 / AUTO）；HAND位闭合触点1，0位各触点断开，AUTO位闭合触点2；位置表（横竖倒过来画：表头一行是各组触点的端子号，左列是档位名）：在该档打×的触点闭合；待核对",
+   "evidence": [
+    {
+     "feature": "generic_position_table_transposed_marks",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "selectorMulti",
+   "tag": "5S32",
+   "box": {
+    "x": 430.2,
+    "y": 115,
+    "w": 50.8,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 450,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 450,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 464,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 464,
+     "y": 145
+    },
+    {
+     "id": "3A",
+     "label": "5 · 触点3",
+     "x": 478,
+     "y": 115
+    },
+    {
+     "id": "3B",
+     "label": "6 · 触点3",
+     "x": 478,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "I",
+    "0",
+    "II",
+    "III"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false,
+     true
+    ],
+    [
+     false,
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     false,
+     true
+    ]
+   ],
+   "description": "通用规则识别：多位置选择开关，3组触点、4个档位（I / 0 / II / III）；I位闭合触点1，0位各触点断开，II位闭合触点2，III位闭合触点1、3；位置表（横竖倒过来画：表头一行是各组触点的端子号，左列是档位名）：在该档打×的触点闭合；待核对",
+   "evidence": [
+    {
+     "feature": "generic_position_table_transposed_marks",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "type": "selectorChangeover",
+   "tag": "-S33",
+   "box": {
+    "x": 130,
+    "y": 275,
+    "w": 73,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "1C",
+     "label": "11 · 触点1",
+     "x": 150,
+     "y": 295
+    },
+    {
+     "id": "1NC",
+     "label": "12 · 触点1",
+     "x": 134,
+     "y": 275
+    },
+    {
+     "id": "1NO",
+     "label": "14 · 触点1",
+     "x": 150,
+     "y": 275
+    },
+    {
+     "id": "2C",
+     "label": "21 · 触点2",
+     "x": 200,
+     "y": 295
+    },
+    {
+     "id": "2NC",
+     "label": "22 · 触点2",
+     "x": 184,
+     "y": 275
+    },
+    {
+     "id": "2NO",
+     "label": "24 · 触点2",
+     "x": 200,
+     "y": 275
+    }
+   ],
+   "hiddenPorts": [
+    "3C",
+    "3NC",
+    "3NO",
+    "4C",
+    "4NC",
+    "4NO",
+    "5C",
+    "5NC",
+    "5NO",
+    "6C",
+    "6NC",
+    "6NO"
+   ],
+   "positions": [
+    "I",
+    "0",
+    "II"
+   ],
+   "positionTable": [
+    [
+     false,
+     true,
+     true
+    ],
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "description": "通用规则识别：多位置选择开关，2组转换触点（公共端、常闭端、常开端）、3个档位（I / 0 / II）；I位触点1接14、触点2接22，0位触点1接12、触点2接22，II位触点1接12、触点2接24；位置表（横竖倒过来画）：表头每列是一条通路（公共端–常闭端、公共端–常开端），左列是档位名，在该档打×的通路接通；待核对",
+   "evidence": [
+    {
+     "feature": "generic_changeover_position_table_transposed_marks",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "多组触点急停": [
+  {
+   "type": "estopMulti",
+   "tag": "7S31",
+   "box": {
+    "x": 103,
+    "y": 120.8,
+    "w": 48.5,
+    "h": 14.2
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "11 · 触点1",
+     "x": 120,
+     "y": 125
+    },
+    {
+     "id": "1B",
+     "label": "12 · 触点1",
+     "x": 120,
+     "y": 135
+    },
+    {
+     "id": "2A",
+     "label": "21 · 触点2",
+     "x": 134,
+     "y": 125
+    },
+    {
+     "id": "2B",
+     "label": "22 · 触点2",
+     "x": 134,
+     "y": 135
+    },
+    {
+     "id": "3A",
+     "label": "31 · 触点3",
+     "x": 148,
+     "y": 125
+    },
+    {
+     "id": "3B",
+     "label": "32 · 触点3",
+     "x": 148,
+     "y": 135
+    }
+   ],
+   "hiddenPorts": [
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "poleKinds": [
+    "NC",
+    "NC",
+    "NC"
+   ],
+   "description": "通用规则识别：急停按钮，3组触点（触点1常闭、触点2常闭、触点3常闭）由一个蘑菇头联动；按下锁定时常闭组断开、常开组闭合；各组端子各自独立；待核对",
+   "evidence": [
+    {
+     "feature": "generic_blade_crossing_hook_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_mushroom",
+     "count": 1
+    },
+    {
+     "feature": "generic_3_nc_0_no_poles_one_mushroom",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "type": "estop2NC1NO",
+   "tag": "7S32",
+   "box": {
+    "x": 243,
+    "y": 120.8,
+    "w": 48,
+    "h": 14.2
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "11 · 触点1",
+     "x": 260,
+     "y": 125
+    },
+    {
+     "id": "2A",
+     "label": "12 · 触点1",
+     "x": 260,
+     "y": 135
+    },
+    {
+     "id": "1B",
+     "label": "21 · 触点2",
+     "x": 274,
+     "y": 125
+    },
+    {
+     "id": "2B",
+     "label": "22 · 触点2",
+     "x": 274,
+     "y": 135
+    },
+    {
+     "id": "3",
+     "label": "33 · 触点3",
+     "x": 288,
+     "y": 125
+    },
+    {
+     "id": "4",
+     "label": "34 · 触点3",
+     "x": 288,
+     "y": 135
+    }
+   ],
+   "description": "通用规则识别：急停按钮总成（两常闭加一常开）；同一位号、并排跨同一断口的三个触点由一个蘑菇头联动，按下锁定时两组常闭断开、常开反馈闭合；三组端子各自独立；待核对",
+   "evidence": [
+    {
+     "feature": "generic_blade_crossing_hook_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_mushroom",
+     "count": 1
+    },
+    {
+     "feature": "generic_two_nc_one_no_poles_one_mushroom",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "type": "estopMulti",
+   "tag": "7S33",
+   "box": {
+    "x": 383,
+    "y": 120.8,
+    "w": 34,
+    "h": 14.2
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "11 · 触点1",
+     "x": 400,
+     "y": 125
+    },
+    {
+     "id": "1B",
+     "label": "12 · 触点1",
+     "x": 400,
+     "y": 135
+    },
+    {
+     "id": "2A",
+     "label": "23 · 触点2",
+     "x": 414,
+     "y": 125
+    },
+    {
+     "id": "2B",
+     "label": "24 · 触点2",
+     "x": 414,
+     "y": 135
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "poleKinds": [
+    "NC",
+    "NO"
+   ],
+   "description": "通用规则识别：急停按钮，2组触点（触点1常闭、触点2常开）由一个蘑菇头联动；按下锁定时常闭组断开、常开组闭合；各组端子各自独立；待核对",
+   "evidence": [
+    {
+     "feature": "generic_blade_crossing_hook_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_mushroom",
+     "count": 1
+    },
+    {
+     "feature": "generic_1_nc_1_no_poles_one_mushroom",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "estopMulti",
+   "tag": "7S34",
+   "box": {
+    "x": 523,
+    "y": 120.8,
+    "w": 62,
+    "h": 14.2
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "11 · 触点1",
+     "x": 540,
+     "y": 125
+    },
+    {
+     "id": "1B",
+     "label": "12 · 触点1",
+     "x": 540,
+     "y": 135
+    },
+    {
+     "id": "2A",
+     "label": "23 · 触点2",
+     "x": 554,
+     "y": 125
+    },
+    {
+     "id": "2B",
+     "label": "24 · 触点2",
+     "x": 554,
+     "y": 135
+    },
+    {
+     "id": "3A",
+     "label": "31 · 触点3",
+     "x": 568,
+     "y": 125
+    },
+    {
+     "id": "3B",
+     "label": "32 · 触点3",
+     "x": 568,
+     "y": 135
+    },
+    {
+     "id": "4A",
+     "label": "43 · 触点4",
+     "x": 582,
+     "y": 125
+    },
+    {
+     "id": "4B",
+     "label": "44 · 触点4",
+     "x": 582,
+     "y": 135
+    }
+   ],
+   "hiddenPorts": [
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "poleKinds": [
+    "NC",
+    "NO",
+    "NC",
+    "NO"
+   ],
+   "description": "通用规则识别：急停按钮，4组触点（触点1常闭、触点2常开、触点3常闭、触点4常开）由一个蘑菇头联动；按下锁定时常闭组断开、常开组闭合；各组端子各自独立；待核对",
+   "evidence": [
+    {
+     "feature": "generic_blade_crossing_hook_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_mushroom",
+     "count": 1
+    },
+    {
+     "feature": "generic_2_nc_2_no_poles_one_mushroom",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "多铁芯电流互感器": [
+  {
+   "type": "currentTA3",
+   "tag": "-TA31",
+   "box": {
+    "x": 294,
+    "y": 245,
+    "w": 12,
+    "h": 60
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 300,
+     "y": 245
+    },
+    {
+     "id": "P2",
+     "label": "P2",
+     "x": 300,
+     "y": 305
+    },
+    {
+     "id": "1S1",
+     "label": "1S1",
+     "x": 306,
+     "y": 248
+    },
+    {
+     "id": "1S2",
+     "label": "1S2",
+     "x": 306,
+     "y": 254
+    },
+    {
+     "id": "2S1",
+     "label": "2S1",
+     "x": 306,
+     "y": 272
+    },
+    {
+     "id": "2S2",
+     "label": "2S2",
+     "x": 306,
+     "y": 278
+    },
+    {
+     "id": "3S1",
+     "label": "3S1",
+     "x": 306,
+     "y": 296
+    },
+    {
+     "id": "3S2",
+     "label": "3S2",
+     "x": 306,
+     "y": 302
+    }
+   ],
+   "description": "通用规则识别：三个二次绕组的电流互感器（一根导线穿过并排的三个圆环，每个圆环一组二次绕组）；不计算变比；待核对",
+   "evidence": [
+    {
+     "feature": "generic_transformer_threaded_3_rings_threaded_rings_tag",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "type": "currentTA4",
+   "tag": "-TA32",
+   "box": {
+    "x": 294,
+    "y": 221,
+    "w": 12,
+    "h": 84
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 300,
+     "y": 221
+    },
+    {
+     "id": "P2",
+     "label": "P2",
+     "x": 300,
+     "y": 305
+    },
+    {
+     "id": "1S1",
+     "label": "1S1",
+     "x": 306,
+     "y": 296
+    },
+    {
+     "id": "1S2",
+     "label": "1S2",
+     "x": 306,
+     "y": 302
+    },
+    {
+     "id": "2S1",
+     "label": "2S1",
+     "x": 306,
+     "y": 272
+    },
+    {
+     "id": "2S2",
+     "label": "2S2",
+     "x": 306,
+     "y": 278
+    },
+    {
+     "id": "3S1",
+     "label": "3S1",
+     "x": 306,
+     "y": 248
+    },
+    {
+     "id": "3S2",
+     "label": "3S2",
+     "x": 306,
+     "y": 254
+    },
+    {
+     "id": "4S1",
+     "label": "4S1",
+     "x": 306,
+     "y": 224
+    },
+    {
+     "id": "4S2",
+     "label": "4S2",
+     "x": 306,
+     "y": 230
+    }
+   ],
+   "description": "通用规则识别：四个二次绕组的电流互感器（一根导线穿过并排的四个圆环，每个圆环一组二次绕组）；不计算变比；待核对",
+   "evidence": [
+    {
+     "feature": "generic_transformer_threaded_4_rings_threaded_rings_tag",
+     "count": 10
+    }
+   ]
+  }
+ ],
+ "带阻尼二极管的三极管": [
+  {
+   "type": "npnDamper",
+   "tag": "-V31",
+   "box": {
+    "x": 120,
+    "y": 265,
+    "w": 61,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 150,
+     "y": 265
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 150,
+     "y": 305
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 120,
+     "y": 285
+    }
+   ],
+   "description": "通用规则识别：NPN 三极管，集电极和发射极之间并一只反向二极管（阻尼 / 续流二极管，阳极接发射极）；三极管按基极没有驱动处理，二极管按 E→C 单向导通；待核对",
+   "evidence": [
+    {
+     "feature": "generic_bjt_bar_base_arrow_out_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_bjt_damper_diode_npn_tag",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "pnpDamper",
+   "tag": "-V32",
+   "box": {
+    "x": 320,
+    "y": 265,
+    "w": 61,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 350,
+     "y": 265
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 350,
+     "y": 305
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 320,
+     "y": 285
+    }
+   ],
+   "description": "通用规则识别：PNP 三极管，集电极和发射极之间并一只反向二极管（阻尼 / 续流二极管，阳极接集电极）；三极管按基极没有驱动处理，二极管按 C→E 单向导通；待核对",
+   "evidence": [
+    {
+     "feature": "generic_bjt_bar_base_arrow_in_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_bjt_damper_diode_pnp_tag",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

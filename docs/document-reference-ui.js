@@ -1,5 +1,5 @@
 import {sectionNames} from './document-sections.js?v=page-sections-v1';
-import {originalPageBackground} from './document-background.js?v=shaft-sensor-v1';
+import {originalPageBackground} from './document-background.js?v=public-generic-symbols-v2';
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mountReferenceLibrary(root,{getProject,movePage,openCircuit}){
  const button=document.createElement('button');button.id='cb-references';button.hidden=true;root.querySelector('#cb-pages').before(button);

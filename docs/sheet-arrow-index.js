@@ -1,4 +1,4 @@
-import {portPosition} from './symbols.js?v=shaft-sensor-v1';
+import {portPosition} from './symbols.js?v=public-generic-symbols-v2';
 
 const clean=value=>String(value??'').normalize('NFKC').trim();
 const portKey=end=>JSON.stringify([end.component,end.port]);

@@ -1,0 +1,189 @@
+{
+ "光耦": [
+  {
+   "type": "optocoupler",
+   "tag": "-U1",
+   "box": {
+    "x": 94,
+    "y": 105,
+    "w": 49,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 100,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 100,
+     "y": 129
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 140,
+     "y": 105
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 140,
+     "y": 137
+    }
+   ],
+   "evidence": [
+    "generic_optocoupler_led_arrows_phototransistor_tag"
+   ]
+  },
+  {
+   "type": "optocoupler",
+   "tag": "-U2",
+   "box": {
+    "x": 244,
+    "y": 105,
+    "w": 49,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "K",
+     "label": "K",
+     "x": 250,
+     "y": 105
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 250,
+     "y": 129
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 290,
+     "y": 105
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 290,
+     "y": 137
+    }
+   ],
+   "evidence": [
+    "generic_optocoupler_led_arrows_phototransistor_tag"
+   ]
+  },
+  {
+   "type": "optocoupler",
+   "tag": "光耦（临时）",
+   "box": {
+    "x": 394,
+    "y": 105,
+    "w": 49,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 400,
+     "y": 105
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 400,
+     "y": 129
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 440,
+     "y": 105
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 440,
+     "y": 137
+    }
+   ],
+   "evidence": [
+    "generic_optocoupler_led_arrows_phototransistor"
+   ]
+  }
+ ],
+ "达林顿管": [
+  {
+   "type": "npnDarlington",
+   "tag": "-V1",
+   "box": {
+    "x": 140,
+    "y": 265,
+    "w": 63,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 200,
+     "y": 265
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 200,
+     "y": 305
+    },
+    {
+     "id": "B",
+     "label": "B1",
+     "x": 140,
+     "y": 283
+    }
+   ],
+   "evidence": [
+    "generic_darlington_driver_npn_tag"
+   ]
+  },
+  {
+   "type": "pnpDarlington",
+   "tag": "-V2",
+   "box": {
+    "x": 340,
+    "y": 265,
+    "w": 63,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 400,
+     "y": 265
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 400,
+     "y": 305
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 340,
+     "y": 283
+    }
+   ],
+   "evidence": [
+    "generic_darlington_driver_pnp_tag"
+   ]
+  }
+ ]
+}

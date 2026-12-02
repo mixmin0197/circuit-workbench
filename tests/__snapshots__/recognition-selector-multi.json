@@ -1,0 +1,983 @@
+{
+ "位置图": [
+  {
+   "tag": "5S1",
+   "box": {
+    "x": 150,
+    "y": 130,
+    "w": 30,
+    "h": 35
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 150,
+     "y": 145
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 180,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 150,
+     "y": 159
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 180,
+     "y": 159
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "I",
+    "0",
+    "II"
+   ],
+   "positionTable": [
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 1,
+   "evidence": [
+    {
+     "feature": "generic_position_diagram_dots",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（I / 0 / II）；I位各触点断开，0位闭合触点1，II位闭合触点2；位置图：每档一根虚线横穿各触点，虚线上打点的触点在该档闭合；待核对"
+  },
+  {
+   "tag": "5S10",
+   "box": {
+    "x": 480,
+    "y": 130,
+    "w": 30,
+    "h": 35
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 480,
+     "y": 145
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 510,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 480,
+     "y": 159
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 510,
+     "y": 159
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "5",
+    "0",
+    "6"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 1,
+   "evidence": [
+    {
+     "feature": "generic_position_diagram_dots",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（5 / 0 / 6）；5位闭合触点1，0位各触点断开，6位闭合触点2；位置图：每档一根虚线横穿各触点，虚线上打点的触点在该档闭合；待核对"
+  },
+  {
+   "tag": "5S2",
+   "box": {
+    "x": 350,
+    "y": 130,
+    "w": 30,
+    "h": 49
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 350,
+     "y": 145
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 380,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 350,
+     "y": 159
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 380,
+     "y": 159
+    },
+    {
+     "id": "3A",
+     "label": "5 · 触点3",
+     "x": 350,
+     "y": 173
+    },
+    {
+     "id": "3B",
+     "label": "6 · 触点3",
+     "x": 380,
+     "y": 173
+    }
+   ],
+   "hiddenPorts": [
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false,
+     true
+    ],
+    [
+     false,
+     false,
+     true,
+     true
+    ],
+    [
+     true,
+     false,
+     false,
+     false
+    ]
+   ],
+   "position": 1,
+   "evidence": [
+    {
+     "feature": "generic_position_diagram_dots",
+     "count": 3
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，3组触点、4个档位（1 / 0 / 2 / 3）；1位闭合触点1、3，0位各触点断开，2位闭合触点2，3位闭合触点1、2；位置图：每档一根虚线横穿各触点，虚线上打点的触点在该档闭合；待核对"
+  },
+  {
+   "tag": "5S3",
+   "box": {
+    "x": 580,
+    "y": 145,
+    "w": 33.004,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "3 · 触点1",
+     "x": 586,
+     "y": 145
+    },
+    {
+     "id": "1B",
+     "label": "4 · 触点1",
+     "x": 586,
+     "y": 175
+    },
+    {
+     "id": "2A",
+     "label": "1 · 触点2",
+     "x": 600,
+     "y": 145
+    },
+    {
+     "id": "2B",
+     "label": "2 · 触点2",
+     "x": 600,
+     "y": 175
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "I",
+    "II",
+    "III"
+   ],
+   "positionTable": [
+    [
+     false,
+     false,
+     true
+    ],
+    [
+     false,
+     true,
+     true
+    ]
+   ],
+   "position": 0,
+   "evidence": [
+    {
+     "feature": "generic_position_diagram_dots",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（I / II / III）；I位各触点断开，II位闭合触点2，III位闭合触点1、2；位置图：每档一根虚线横穿各触点，虚线上打点的触点在该档闭合；待核对"
+  }
+ ],
+ "位置表和档位字": [
+  {
+   "tag": "5S6",
+   "box": {
+    "x": 130.2,
+    "y": 115,
+    "w": 36.8,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 150,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 150,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 164,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 164,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "HAND",
+    "0",
+    "AUTO"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 1,
+   "actuator": "turn",
+   "evidence": [
+    {
+     "feature": "generic_position_table_marks",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（HAND / 0 / AUTO）；HAND位闭合触点1，0位各触点断开，AUTO位闭合触点2；位置表：表里每行是一组触点的端子号，在该档打×的触点闭合；待核对"
+  },
+  {
+   "tag": "5S7",
+   "box": {
+    "x": 380.2,
+    "y": 115,
+    "w": 50.8,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "13 · 触点1",
+     "x": 400,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "14 · 触点1",
+     "x": 400,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "23 · 触点2",
+     "x": 414,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "24 · 触点2",
+     "x": 414,
+     "y": 145
+    },
+    {
+     "id": "3A",
+     "label": "33 · 触点3",
+     "x": 428,
+     "y": 115
+    },
+    {
+     "id": "3B",
+     "label": "34 · 触点3",
+     "x": 428,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "positionTable": [
+    [
+     false,
+     false,
+     false,
+     true
+    ],
+    [
+     true,
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     false,
+     false
+    ]
+   ],
+   "position": 2,
+   "actuator": "turn",
+   "evidence": [
+    {
+     "feature": "generic_position_table_marks",
+     "count": 3
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，3组触点、4个档位（I / II / III / IV）；I位闭合触点2，II位闭合触点2、3，III位各触点断开，IV位闭合触点1；位置表：表里每行是一组触点的端子号，在该档打×的触点闭合；待核对"
+  },
+  {
+   "tag": "5S8",
+   "box": {
+    "x": 630.2,
+    "y": 115,
+    "w": 50.8,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 650,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 650,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 664,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 664,
+     "y": 145
+    },
+    {
+     "id": "3A",
+     "label": "5 · 触点3",
+     "x": 678,
+     "y": 115
+    },
+    {
+     "id": "3B",
+     "label": "6 · 触点3",
+     "x": 678,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 1,
+   "actuator": "turn",
+   "evidence": [
+    {
+     "feature": "generic_turn_poles_position_legend",
+     "count": 3
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，3组触点、4个档位（1 / 0 / 2 / 3）；1位闭合触点1，0位各触点断开，2位闭合触点2，3位闭合触点3；图上只写了档位：零位以外每档闭合一组触点，先写的档位配离旋钮近的触点，是按图示排列推断的；待核对"
+  },
+  {
+   "tag": "5S9",
+   "box": {
+    "x": 130.2,
+    "y": 315,
+    "w": 36.8,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 150,
+     "y": 315
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 150,
+     "y": 345
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 164,
+     "y": 315
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 164,
+     "y": 345
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "HAND",
+    "0",
+    "AUTO"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "position": 1,
+   "actuator": "turn",
+   "evidence": [
+    {
+     "feature": "generic_turn_poles_position_legend",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（HAND / 0 / AUTO）；HAND位闭合触点1，0位各触点断开，AUTO位闭合触点2；图上只写了档位：零位以外每档闭合一组触点，先写的档位配离旋钮近的触点，是按图示排列推断的；待核对"
+  }
+ ],
+ "刀片加位置图": [
+  {
+   "tag": "5S3",
+   "box": {
+    "x": 630.2,
+    "y": 115,
+    "w": 45.136,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 650,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 650,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 664,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 664,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "II",
+    "0",
+    "I"
+   ],
+   "positionTable": [
+    [
+     false,
+     false,
+     true
+    ],
+    [
+     true,
+     false,
+     false
+    ]
+   ],
+   "position": 1,
+   "actuator": "turn",
+   "evidence": [
+    {
+     "feature": "generic_position_diagram_dots",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（II / 0 / I）；II位闭合触点2，0位各触点断开，I位闭合触点1；位置图：每档一根虚线横穿各触点，虚线上打点的触点在该档闭合；待核对"
+  },
+  {
+   "tag": "5S4",
+   "box": {
+    "x": 130.2,
+    "y": 115,
+    "w": 45.136,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 150,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 150,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 164,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 164,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "3A",
+    "3B",
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "II",
+    "0",
+    "I"
+   ],
+   "positionTable": [
+    [
+     false,
+     false,
+     true
+    ],
+    [
+     true,
+     false,
+     false
+    ]
+   ],
+   "position": 1,
+   "actuator": "turn",
+   "evidence": [
+    {
+     "feature": "generic_position_diagram_dots",
+     "count": 2
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，2组触点、3个档位（II / 0 / I）；II位闭合触点2，0位各触点断开，I位闭合触点1；位置图：每档一根虚线横穿各触点，虚线上打点的触点在该档闭合；待核对"
+  },
+  {
+   "tag": "5S5",
+   "box": {
+    "x": 380.2,
+    "y": 115,
+    "w": 72.798,
+    "h": 30
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 400,
+     "y": 115
+    },
+    {
+     "id": "1B",
+     "label": "2 · 触点1",
+     "x": 400,
+     "y": 145
+    },
+    {
+     "id": "2A",
+     "label": "3 · 触点2",
+     "x": 414,
+     "y": 115
+    },
+    {
+     "id": "2B",
+     "label": "4 · 触点2",
+     "x": 414,
+     "y": 145
+    },
+    {
+     "id": "3A",
+     "label": "5 · 触点3",
+     "x": 428,
+     "y": 115
+    },
+    {
+     "id": "3B",
+     "label": "6 · 触点3",
+     "x": 428,
+     "y": 145
+    }
+   ],
+   "hiddenPorts": [
+    "4A",
+    "4B",
+    "5A",
+    "5B",
+    "6A",
+    "6B"
+   ],
+   "positions": [
+    "TEST",
+    "AUTO",
+    "0",
+    "HAND"
+   ],
+   "positionTable": [
+    [
+     true,
+     false,
+     false,
+     true
+    ],
+    [
+     true,
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     false,
+     false,
+     false
+    ]
+   ],
+   "position": 2,
+   "actuator": "turn",
+   "evidence": [
+    {
+     "feature": "generic_position_diagram_dots",
+     "count": 3
+    }
+   ],
+   "description": "通用规则识别：多位置选择开关，3组触点、4个档位（TEST / AUTO / 0 / HAND）；TEST位闭合触点1、2、3，AUTO位闭合触点2，0位各触点断开，HAND位闭合触点1；位置图：每档一根虚线横穿各触点，虚线上打点的触点在该档闭合；待核对"
+  }
+ ],
+ "近似反例": [
+  {
+   "type": "switch",
+   "tag": "5S21",
+   "ports": [
+    "1=1",
+    "2=2"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S21",
+   "ports": [
+    "13=3",
+    "14=4"
+   ]
+  },
+  {
+   "type": "switch",
+   "tag": "5S22",
+   "ports": [
+    "1=1",
+    "2=2"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S22",
+   "ports": [
+    "13=3",
+    "14=4"
+   ]
+  },
+  {
+   "type": "switch",
+   "tag": "5S23",
+   "ports": [
+    "1=1",
+    "2=2"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S23",
+   "ports": [
+    "13=3",
+    "14=4"
+   ]
+  },
+  {
+   "type": "switch",
+   "tag": "5S24",
+   "ports": [
+    "1=1",
+    "2=2"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S24",
+   "ports": [
+    "13=3",
+    "14=4"
+   ]
+  },
+  {
+   "type": "switch",
+   "tag": "5S25",
+   "ports": [
+    "1=1",
+    "2=2"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S25",
+   "ports": [
+    "13=3",
+    "14=4"
+   ]
+  },
+  {
+   "type": "switch",
+   "tag": "5S26",
+   "ports": [
+    "1=1",
+    "2=2"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S26",
+   "ports": [
+    "13=3",
+    "14=4"
+   ]
+  },
+  {
+   "type": "switch",
+   "tag": "5S27",
+   "ports": [
+    "1=1",
+    "2=2"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S27",
+   "ports": [
+    "13=3",
+    "14=4"
+   ]
+  },
+  {
+   "type": "buttonNO",
+   "tag": "5S27",
+   "ports": [
+    "13=5",
+    "14=6"
+   ]
+  }
+ ]
+}

@@ -17,6 +17,10 @@
 python3 -m http.server 8767 --bind 127.0.0.1 --directory docs
 ```
 
+## 回归测试
+
+有 Node.js 20 或更新版本时，在仓库目录运行 `npm test`。说明见 [tests/README.md](tests/README.md)。
+
 ## GitHub Pages
 
 静态站点在 `docs/`。可选择 `main` 分支的 `/docs` 目录发布。

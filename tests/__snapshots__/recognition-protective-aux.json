@@ -1,0 +1,116 @@
+{
+ "脱扣器方框": [
+  {
+   "type": "thermalBreaker1",
+   "tag": "2F1",
+   "box": {
+    "x": 293,
+    "y": 215,
+    "w": 14,
+    "h": 58
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 300,
+     "y": 215
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 273
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "转换辅助触点": [
+  {
+   "type": "breakerAuxChangeover",
+   "tag": "3Q5",
+   "box": {
+    "x": 284,
+    "y": 275,
+    "w": 19,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "11",
+     "label": "11",
+     "x": 300,
+     "y": 295
+    },
+    {
+     "id": "12",
+     "label": "12",
+     "x": 284,
+     "y": 275
+    },
+    {
+     "id": "14",
+     "label": "14",
+     "x": 300,
+     "y": 275
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_changeover_terminal_triple_tag",
+     "count": 3
+    },
+    {
+     "feature": "generic_protective_aux_letter",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "breakerAuxChangeover2",
+   "tag": "-F7",
+   "box": {
+    "x": 484,
+    "y": 275,
+    "w": 19,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "21",
+     "label": "21",
+     "x": 500,
+     "y": 295
+    },
+    {
+     "id": "22",
+     "label": "22",
+     "x": 484,
+     "y": 275
+    },
+    {
+     "id": "24",
+     "label": "24",
+     "x": 500,
+     "y": 275
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_changeover_terminal_triple_tag",
+     "count": 3
+    },
+    {
+     "feature": "generic_protective_aux_letter",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

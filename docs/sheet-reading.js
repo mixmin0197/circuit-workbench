@@ -1,4 +1,4 @@
-import {defs} from './symbols.js?v=shaft-sensor-v1';
+import {defs} from './symbols.js?v=public-generic-symbols-v2';
 import {sourcePortLabel} from './source-labels.js?v=wire-labels-v1';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));

@@ -1,0 +1,83 @@
+{
+ "凸轮 常开": [
+  {
+   "type": "limitNO",
+   "tag": "-S3",
+   "actuator": "cam",
+   "ports": [
+    {
+     "id": "13",
+     "label": "13"
+    },
+    {
+     "id": "14",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_cam",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "手轮 常开": [
+  {
+   "type": "switch",
+   "tag": "-S1",
+   "actuator": "handwheel",
+   "ports": [
+    {
+     "id": "1",
+     "label": "13"
+    },
+    {
+     "id": "2",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_handwheel",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "脚踏 常开": [
+  {
+   "type": "buttonNO",
+   "tag": "-S5",
+   "actuator": "foot",
+   "ports": [
+    {
+     "id": "13",
+     "label": "13"
+    },
+    {
+     "id": "14",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_foot",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 import {plcOutputRequested,plcRuleState} from './plc-rules.js?v=plc-rules-v1';
-import {defs,coilTypes} from './symbols.js?v=shaft-sensor-v1';
-import {terminalDescriptors} from './project-identity.js?v=shaft-sensor-v1';
-import {outputControlTargets} from './control-route.js?v=shaft-sensor-v1';
-import {documentPowerEntries} from './document-power.js?v=shaft-sensor-v1';
+import {defs,coilTypes} from './symbols.js?v=public-generic-symbols-v2';
+import {terminalDescriptors} from './project-identity.js?v=public-generic-symbols-v2';
+import {outputControlTargets} from './control-route.js?v=public-generic-symbols-v2';
+import {documentPowerEntries} from './document-power.js?v=public-generic-symbols-v2';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const tabs=[['control','电路控制'],['devices','图页与器件'],['wires','跨页接线'],['review','待核对']];

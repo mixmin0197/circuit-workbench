@@ -1,0 +1,1139 @@
+{
+ "认出": [
+  {
+   "type": "canSurge4",
+   "tag": "-F21",
+   "box": {
+    "x": 80,
+    "y": 185,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 95,
+     "y": 265
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 95,
+     "y": 185
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 125,
+     "y": 265
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 125,
+     "y": 185
+    },
+    {
+     "id": "G1IN",
+     "label": "机壳接地",
+     "x": 138,
+     "y": 265
+    },
+    {
+     "id": "G1OUT",
+     "label": "机壳接地",
+     "x": 138,
+     "y": 185
+    },
+    {
+     "id": "G2IN",
+     "label": "接地",
+     "x": 158,
+     "y": 265
+    },
+    {
+     "id": "G2OUT",
+     "label": "接地",
+     "x": 158,
+     "y": 185
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 180,
+     "y": 250
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    },
+    {
+     "feature": "generic_bus_spd_two_earth_marked_through_tracks_one_dot_bonded",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "canSurge4",
+   "tag": "-F22",
+   "box": {
+    "x": 300,
+    "y": 185,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 315,
+     "y": 185
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 315,
+     "y": 265
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 345,
+     "y": 185
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 345,
+     "y": 265
+    },
+    {
+     "id": "G1IN",
+     "label": "接地",
+     "x": 378,
+     "y": 185
+    },
+    {
+     "id": "G1OUT",
+     "label": "接地",
+     "x": 378,
+     "y": 265
+    },
+    {
+     "id": "G2IN",
+     "label": "机壳接地",
+     "x": 358,
+     "y": 185
+    },
+    {
+     "id": "G2OUT",
+     "label": "机壳接地",
+     "x": 358,
+     "y": 265
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 400,
+     "y": 250
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    },
+    {
+     "feature": "generic_bus_spd_two_earth_marked_through_tracks_one_dot_bonded",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "canSurge4",
+   "tag": "-F23",
+   "box": {
+    "x": 520,
+    "y": 185,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 535,
+     "y": 265
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 535,
+     "y": 185
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 565,
+     "y": 265
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 565,
+     "y": 185
+    },
+    {
+     "id": "G1IN",
+     "label": "机壳接地",
+     "x": 578,
+     "y": 265
+    },
+    {
+     "id": "G1OUT",
+     "label": "机壳接地",
+     "x": 578,
+     "y": 185
+    },
+    {
+     "id": "G2IN",
+     "label": "接地",
+     "x": 598,
+     "y": 265
+    },
+    {
+     "id": "G2OUT",
+     "label": "接地",
+     "x": 598,
+     "y": 185
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 612,
+     "y": 265
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    },
+    {
+     "feature": "generic_bus_spd_two_earth_marked_through_tracks_one_dot_bonded",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "canSurge4",
+   "tag": "-F24",
+   "box": {
+    "x": 80.5,
+    "y": 455,
+    "w": 79.5,
+    "h": 100
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 80.5,
+     "y": 470
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 160,
+     "y": 470
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 80.5,
+     "y": 500
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 160,
+     "y": 500
+    },
+    {
+     "id": "G1IN",
+     "label": "机壳接地",
+     "x": 80.5,
+     "y": 513
+    },
+    {
+     "id": "G1OUT",
+     "label": "机壳接地",
+     "x": 160,
+     "y": 513
+    },
+    {
+     "id": "G2IN",
+     "label": "接地",
+     "x": 80.5,
+     "y": 533
+    },
+    {
+     "id": "G2OUT",
+     "label": "接地",
+     "x": 160,
+     "y": 533
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 95,
+     "y": 555
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    },
+    {
+     "feature": "generic_bus_spd_two_earth_marked_through_tracks_one_dot_bonded",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "canSurge4",
+   "tag": "-F25",
+   "box": {
+    "x": 300,
+    "y": 395,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 315,
+     "y": 475
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 315,
+     "y": 395
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 345,
+     "y": 475
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 345,
+     "y": 395
+    },
+    {
+     "id": "G1IN",
+     "label": "接地",
+     "x": 358,
+     "y": 475
+    },
+    {
+     "id": "G1OUT",
+     "label": "接地",
+     "x": 358,
+     "y": 395
+    },
+    {
+     "id": "G2IN",
+     "label": "接地",
+     "x": 378,
+     "y": 475
+    },
+    {
+     "id": "G2OUT",
+     "label": "接地",
+     "x": 378,
+     "y": 395
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 400,
+     "y": 460
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    },
+    {
+     "feature": "generic_bus_spd_two_earth_marked_through_tracks_one_dot_bonded",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "canSurge4",
+   "tag": "-F26",
+   "box": {
+    "x": 520,
+    "y": 395,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 535,
+     "y": 475
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 535,
+     "y": 395
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 565,
+     "y": 475
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 565,
+     "y": 395
+    },
+    {
+     "id": "G1IN",
+     "label": "机壳接地",
+     "x": 578,
+     "y": 475
+    },
+    {
+     "id": "G1OUT",
+     "label": "机壳接地",
+     "x": 578,
+     "y": 395
+    },
+    {
+     "id": "G2IN",
+     "label": "接地",
+     "x": 598,
+     "y": 475
+    },
+    {
+     "id": "G2OUT",
+     "label": "接地",
+     "x": 598,
+     "y": 395
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    },
+    {
+     "feature": "generic_bus_spd_two_earth_marked_through_tracks_one_dot_bonded",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "近似反例": [
+  {
+   "type": "signalSPD",
+   "tag": "-F31",
+   "box": {
+    "x": 40,
+    "y": 495,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 55,
+     "y": 575
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 55,
+     "y": 495
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 85,
+     "y": 575
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 85,
+     "y": 495
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F32",
+   "box": {
+    "x": 240,
+    "y": 495,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 255,
+     "y": 575
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 255,
+     "y": 495
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 285,
+     "y": 575
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 285,
+     "y": 495
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F33",
+   "box": {
+    "x": 440,
+    "y": 495,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 455,
+     "y": 575
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 455,
+     "y": 495
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 485,
+     "y": 575
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 485,
+     "y": 495
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F34",
+   "box": {
+    "x": 640,
+    "y": 495,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 655,
+     "y": 575
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 655,
+     "y": 495
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 685,
+     "y": 575
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 685,
+     "y": 495
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F35",
+   "box": {
+    "x": 40,
+    "y": 355,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 55,
+     "y": 435
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 55,
+     "y": 355
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 85,
+     "y": 435
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 85,
+     "y": 355
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F36",
+   "box": {
+    "x": 240,
+    "y": 355,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 255,
+     "y": 435
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 255,
+     "y": 355
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 285,
+     "y": 435
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 285,
+     "y": 355
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F37",
+   "box": {
+    "x": 440,
+    "y": 355,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 455,
+     "y": 435
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 455,
+     "y": 355
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 485,
+     "y": 435
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 485,
+     "y": 355
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F38",
+   "box": {
+    "x": 640,
+    "y": 355,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 655,
+     "y": 435
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 655,
+     "y": 355
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 685,
+     "y": 435
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 685,
+     "y": 355
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F39",
+   "box": {
+    "x": 40,
+    "y": 215,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 55,
+     "y": 295
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 55,
+     "y": 215
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 85,
+     "y": 295
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 85,
+     "y": 215
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F40",
+   "box": {
+    "x": 240,
+    "y": 215,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 255,
+     "y": 295
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 255,
+     "y": 215
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 285,
+     "y": 295
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 285,
+     "y": 215
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F41",
+   "box": {
+    "x": 440,
+    "y": 215,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 455,
+     "y": 295
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 455,
+     "y": 215
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 485,
+     "y": 295
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 485,
+     "y": 215
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F42",
+   "box": {
+    "x": 640,
+    "y": 215,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 655,
+     "y": 295
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 655,
+     "y": 215
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 685,
+     "y": 295
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 685,
+     "y": 215
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F43",
+   "box": {
+    "x": 40,
+    "y": 75,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 55,
+     "y": 155
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 55,
+     "y": 75
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 85,
+     "y": 155
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 85,
+     "y": 75
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F44",
+   "box": {
+    "x": 240,
+    "y": 75,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 255,
+     "y": 155
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 255,
+     "y": 75
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 285,
+     "y": 155
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 285,
+     "y": 75
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "type": "signalSPD",
+   "tag": "-F45",
+   "box": {
+    "x": 440,
+    "y": 75,
+    "w": 100,
+    "h": 80
+   },
+   "ports": [
+    {
+     "id": "IN1",
+     "label": "1",
+     "x": 455,
+     "y": 155
+    },
+    {
+     "id": "OUT1",
+     "label": "1",
+     "x": 455,
+     "y": 75
+    },
+    {
+     "id": "IN2",
+     "label": "2",
+     "x": 485,
+     "y": 155
+    },
+    {
+     "id": "OUT2",
+     "label": "2",
+     "x": 485,
+     "y": 75
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_surge_element_in_housing",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

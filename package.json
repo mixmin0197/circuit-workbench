@@ -1,0 +1,11 @@
+{
+  "name": "circuit-workbench",
+  "private": true,
+  "type": "module",
+  "description": "电路研习台（静态站点在 docs/）。package.json 只用于运行回归测试，不参与网站发布。",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/*.test.mjs",
+    "test:update": "UPDATE_SNAPSHOTS=1 node --test --test-reporter=spec tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,102 @@
+{
+ "照明灯": [
+  {
+   "type": "lighting",
+   "tag": "4H1",
+   "box": {
+    "x": 143,
+    "y": 290,
+    "w": 14,
+    "h": 12
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 143,
+     "y": 295
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 157,
+     "y": 295
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 150,
+     "y": 302
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    "generic_circle_with_cross_supply_labels_pe_tag"
+   ]
+  },
+  {
+   "type": "lighting",
+   "tag": "4H2",
+   "box": {
+    "x": 395,
+    "y": 288,
+    "w": 10,
+    "h": 14
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 400,
+     "y": 288
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 400,
+     "y": 302
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    "generic_circle_with_cross_supply_labels_tag"
+   ]
+  },
+  {
+   "type": "lighting",
+   "tag": "照明灯（临时）",
+   "box": {
+    "x": 643,
+    "y": 290,
+    "w": 14,
+    "h": 12
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 643,
+     "y": 295
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 657,
+     "y": 295
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 650,
+     "y": 302
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    "generic_circle_with_cross_supply_labels_pe"
+   ]
+  }
+ ]
+}

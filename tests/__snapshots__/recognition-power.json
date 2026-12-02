@@ -1,0 +1,714 @@
+{
+ "制动器": [
+  {
+   "type": "brake3",
+   "tag": "-Y51",
+   "box": {
+    "x": 100,
+    "y": 481,
+    "w": 52,
+    "h": 14
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 107,
+     "y": 481
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 120,
+     "y": 481
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 133,
+     "y": 481
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_brake_mark",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "type": "brake",
+   "tag": "制动器（临时）",
+   "box": {
+    "x": 300,
+    "y": 481,
+    "w": 52,
+    "h": 14
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 310,
+     "y": 481
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 330,
+     "y": 481
+    }
+   ],
+   "hiddenPorts": [
+    "PE"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_brake_mark",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "开关电源": [
+  {
+   "type": "psuACDC5",
+   "tag": "-G61",
+   "box": {
+    "x": 100,
+    "y": 223,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 115,
+     "y": 223
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 130,
+     "y": 223
+    },
+    {
+     "id": "PE",
+     "label": "PE",
+     "x": 145,
+     "y": 223
+    },
+    {
+     "id": "P",
+     "label": "+",
+     "x": 160,
+     "y": 233
+    },
+    {
+     "id": "P2",
+     "label": "+",
+     "x": 160,
+     "y": 243
+    },
+    {
+     "id": "M",
+     "label": "−",
+     "x": 160,
+     "y": 253
+    },
+    {
+     "id": "M2",
+     "label": "−",
+     "x": 160,
+     "y": 263
+    },
+    {
+     "id": "M3",
+     "label": "−",
+     "x": 160,
+     "y": 273
+    },
+    {
+     "id": "11",
+     "label": "11",
+     "x": 115,
+     "y": 295
+    },
+    {
+     "id": "14",
+     "label": "14",
+     "x": 125,
+     "y": 295
+    },
+    {
+     "id": "12",
+     "label": "12",
+     "x": 135,
+     "y": 295
+    }
+   ],
+   "hiddenPorts": [],
+   "evidence": [
+    {
+     "feature": "generic_acdc_converter",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "type": "psu",
+   "tag": "-G62",
+   "box": {
+    "x": 300,
+    "y": 223,
+    "w": 60,
+    "h": 72
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L",
+     "x": 315,
+     "y": 223
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "x": 330,
+     "y": 223
+    },
+    {
+     "id": "P",
+     "label": "+",
+     "x": 360,
+     "y": 233
+    },
+    {
+     "id": "M",
+     "label": "−",
+     "x": 360,
+     "y": 243
+    }
+   ],
+   "hiddenPorts": [
+    "PE",
+    "P2",
+    "M2",
+    "11",
+    "12",
+    "14"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_acdc_converter",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "插接件": [
+  {
+   "type": "socket2",
+   "tag": "-X71",
+   "box": {
+    "x": 95.5,
+    "y": 290.5,
+    "w": 23,
+    "h": 12.5
+   },
+   "ports": [
+    {
+     "id": "L",
+     "label": "L·进",
+     "x": 100,
+     "y": 290.5
+    },
+    {
+     "id": "LO",
+     "label": "L·出",
+     "x": 100,
+     "y": 303
+    },
+    {
+     "id": "N",
+     "label": "N·进",
+     "x": 114,
+     "y": 290.5
+    },
+    {
+     "id": "NO",
+     "label": "N·出",
+     "x": 114,
+     "y": 303
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_plug_socket_cores",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "plug",
+   "tag": "-X72",
+   "box": {
+    "x": 295.5,
+    "y": 290.5,
+    "w": 51,
+    "h": 12.5
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1A",
+     "x": 300,
+     "y": 290.5
+    },
+    {
+     "id": "1B",
+     "label": "1B",
+     "x": 300,
+     "y": 303
+    },
+    {
+     "id": "2A",
+     "label": "2A",
+     "x": 314,
+     "y": 290.5
+    },
+    {
+     "id": "2B",
+     "label": "2B",
+     "x": 314,
+     "y": 303
+    },
+    {
+     "id": "3A",
+     "label": "3A",
+     "x": 328,
+     "y": 290.5
+    },
+    {
+     "id": "3B",
+     "label": "3B",
+     "x": 328,
+     "y": 303
+    },
+    {
+     "id": "4A",
+     "label": "4A",
+     "x": 342,
+     "y": 290.5
+    },
+    {
+     "id": "4B",
+     "label": "4B",
+     "x": 342,
+     "y": 303
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_plug_socket_cores",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "热过载": [
+  {
+   "type": "overloadMain3",
+   "tag": "-F41",
+   "box": {
+    "x": 100,
+    "y": 180,
+    "w": 42,
+    "h": 15
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1L1",
+     "x": 107,
+     "y": 180
+    },
+    {
+     "id": "2",
+     "label": "2T1",
+     "x": 107,
+     "y": 195
+    },
+    {
+     "id": "3",
+     "label": "3L2",
+     "x": 121,
+     "y": 180
+    },
+    {
+     "id": "4",
+     "label": "4T2",
+     "x": 121,
+     "y": 195
+    },
+    {
+     "id": "5",
+     "label": "5L3",
+     "x": 135,
+     "y": 180
+    },
+    {
+     "id": "6",
+     "label": "6T3",
+     "x": 135,
+     "y": 195
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_thermal_overload_steps",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "type": "overloadMain3",
+   "tag": "-F42",
+   "box": {
+    "x": 250,
+    "y": 173,
+    "w": 42,
+    "h": 29
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1L1",
+     "x": 257,
+     "y": 173
+    },
+    {
+     "id": "2",
+     "label": "2T1",
+     "x": 257,
+     "y": 202
+    },
+    {
+     "id": "3",
+     "label": "3L2",
+     "x": 271,
+     "y": 173
+    },
+    {
+     "id": "4",
+     "label": "4T2",
+     "x": 271,
+     "y": 202
+    },
+    {
+     "id": "5",
+     "label": "5L3",
+     "x": 285,
+     "y": 173
+    },
+    {
+     "id": "6",
+     "label": "6T3",
+     "x": 285,
+     "y": 202
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_thermal_overload_steps",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "type": "overloadMain3",
+   "tag": "-F43",
+   "box": {
+    "x": 600,
+    "y": 353,
+    "w": 15,
+    "h": 42
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1L1",
+     "x": 600,
+     "y": 360
+    },
+    {
+     "id": "2",
+     "label": "2T1",
+     "x": 615,
+     "y": 360
+    },
+    {
+     "id": "3",
+     "label": "3L2",
+     "x": 600,
+     "y": 374
+    },
+    {
+     "id": "4",
+     "label": "4T2",
+     "x": 615,
+     "y": 374
+    },
+    {
+     "id": "5",
+     "label": "5L3",
+     "x": 600,
+     "y": 388
+    },
+    {
+     "id": "6",
+     "label": "6T3",
+     "x": 615,
+     "y": 388
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_thermal_overload_steps",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "type": "overloadMain3",
+   "tag": "-F47",
+   "box": {
+    "x": 400,
+    "y": 180,
+    "w": 42,
+    "h": 15
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1L1",
+     "x": 407,
+     "y": 195
+    },
+    {
+     "id": "2",
+     "label": "2T1",
+     "x": 407,
+     "y": 180
+    },
+    {
+     "id": "3",
+     "label": "3L2",
+     "x": 421,
+     "y": 195
+    },
+    {
+     "id": "4",
+     "label": "4T2",
+     "x": 421,
+     "y": 180
+    },
+    {
+     "id": "5",
+     "label": "5L3",
+     "x": 435,
+     "y": 195
+    },
+    {
+     "id": "6",
+     "label": "6T3",
+     "x": 435,
+     "y": 180
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_thermal_overload_steps",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "编码器": [
+  {
+   "type": "encoder12",
+   "tag": "ENCODER 1（临时）",
+   "box": {
+    "x": 100,
+    "y": 457,
+    "w": 170,
+    "h": 18
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1 · A+",
+     "x": 107,
+     "y": 457
+    },
+    {
+     "id": "2",
+     "label": "2 · A-",
+     "x": 121,
+     "y": 457
+    },
+    {
+     "id": "3",
+     "label": "3 · B+",
+     "x": 135,
+     "y": 457
+    },
+    {
+     "id": "4",
+     "label": "4 · B-",
+     "x": 149,
+     "y": 457
+    },
+    {
+     "id": "5",
+     "label": "5 · N+",
+     "x": 163,
+     "y": 457
+    },
+    {
+     "id": "6",
+     "label": "6 · N-",
+     "x": 177,
+     "y": 457
+    },
+    {
+     "id": "8",
+     "label": "8 · 0V",
+     "x": 205,
+     "y": 457
+    },
+    {
+     "id": "10",
+     "label": "10 · +24V",
+     "x": 233,
+     "y": 457
+    },
+    {
+     "id": "11",
+     "label": "11 · SH",
+     "x": 247,
+     "y": 457
+    },
+    {
+     "id": "12",
+     "label": "12 · NC",
+     "x": 261,
+     "y": 457
+    }
+   ],
+   "hiddenPorts": [
+    "7",
+    "9"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_box_leads_pins",
+     "count": 10
+    }
+   ]
+  }
+ ],
+ "脱扣器方框": [
+  {
+   "type": "thermalBreaker1",
+   "tag": "-F81",
+   "box": {
+    "x": 294,
+    "y": 215,
+    "w": 11,
+    "h": 55
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 300,
+     "y": 215
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 300,
+     "y": 270
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "thermalBreaker1",
+   "tag": "-F82",
+   "box": {
+    "x": 494,
+    "y": 215,
+    "w": 9,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 500,
+     "y": 215
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 500,
+     "y": 235
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "type": "fuse",
+   "tag": "-F83",
+   "box": {
+    "x": 495,
+    "y": 252,
+    "w": 10,
+    "h": 18
+   },
+   "ports": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 500,
+     "y": 243
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 500,
+     "y": 270
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_threaded_box_tag",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

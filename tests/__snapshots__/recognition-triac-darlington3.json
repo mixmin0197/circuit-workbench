@@ -1,0 +1,189 @@
+{
+ "三只达林顿管": [
+  {
+   "type": "npnDarlington",
+   "tag": "-V1",
+   "box": {
+    "x": 160,
+    "y": 265,
+    "w": 93,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 250,
+     "y": 265
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 250,
+     "y": 305
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 160,
+     "y": 281
+    }
+   ],
+   "stages": 3,
+   "description": "通用规则识别：导线断口内的三只 NPN 三极管，前一只的发射极接后一只的基极、集电极接在一起（NPN 达林顿管）；待核对",
+   "evidence": [
+    "generic_darlington_driver_npn_3_stages_tag"
+   ]
+  },
+  {
+   "type": "npnDarlington",
+   "tag": "-V2",
+   "box": {
+    "x": 330,
+    "y": 265,
+    "w": 123,
+    "h": 40
+   },
+   "ports": [
+    {
+     "id": "C",
+     "label": "C",
+     "x": 450,
+     "y": 265
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 450,
+     "y": 305
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 330,
+     "y": 279
+    }
+   ],
+   "stages": 4,
+   "description": "通用规则识别：导线断口内的四只 NPN 三极管，前一只的发射极接后一只的基极、集电极接在一起（NPN 达林顿管）；待核对",
+   "evidence": [
+    "generic_darlington_driver_npn_4_stages_tag"
+   ]
+  }
+ ],
+ "光耦": [
+  {
+   "type": "optocouplerTriac",
+   "tag": "-U1",
+   "box": {
+    "x": 144,
+    "y": 259,
+    "w": 66,
+    "h": 20
+   },
+   "ports": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 150,
+     "y": 259
+    },
+    {
+     "id": "K",
+     "label": "K",
+     "x": 150,
+     "y": 279
+    },
+    {
+     "id": "T1",
+     "label": "T1",
+     "x": 196,
+     "y": 259
+    },
+    {
+     "id": "T2",
+     "label": "T2",
+     "x": 196,
+     "y": 279
+    }
+   ],
+   "hiddenPorts": [
+    "G2"
+   ],
+   "description": "通用规则识别：发光二极管的两个箭头指向旁边的光控双向晶闸管（光耦）；A/K 为输入、T1/T2 为输出；待核对",
+   "evidence": [
+    "generic_optocoupler_led_arrows_phototriac_tag"
+   ]
+  }
+ ],
+ "双向晶闸管": [
+  {
+   "type": "triac",
+   "tag": "-V1",
+   "box": {
+    "x": 136,
+    "y": 259,
+    "w": 38,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "T2",
+     "label": "T2",
+     "x": 150,
+     "y": 259
+    },
+    {
+     "id": "T1",
+     "label": "T1",
+     "x": 150,
+     "y": 279
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 174,
+     "y": 291
+    }
+   ],
+   "description": "通用规则识别：导线断口内的两道横杠间两个方向相反、分在导线两侧的三角形，横杠旁引出门极（双向晶闸管）；待核对",
+   "evidence": [
+    "generic_triac_two_triangles_gate_tag"
+   ]
+  },
+  {
+   "type": "triac",
+   "tag": "-V2",
+   "box": {
+    "x": 286,
+    "y": 247,
+    "w": 38,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "T1",
+     "label": "T1",
+     "x": 300,
+     "y": 259
+    },
+    {
+     "id": "T2",
+     "label": "T2",
+     "x": 300,
+     "y": 279
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 324,
+     "y": 247
+    }
+   ],
+   "description": "通用规则识别：导线断口内的两道横杠间两个方向相反、分在导线两侧的三角形，横杠旁引出门极（双向晶闸管）；待核对",
+   "evidence": [
+    "generic_triac_two_triangles_gate_tag"
+   ]
+  }
+ ]
+}

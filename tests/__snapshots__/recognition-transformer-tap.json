@@ -1,0 +1,146 @@
+{
+ "带抽头 二次中心抽头": [
+  {
+   "type": "transformerTap",
+   "tag": "-T6",
+   "box": {
+    "x": 290,
+    "y": 265,
+    "w": 20,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "P1",
+     "x": 290,
+     "y": 265
+    },
+    {
+     "id": "P2",
+     "label": "P2",
+     "x": 290,
+     "y": 297
+    },
+    {
+     "id": "S1",
+     "label": "S1",
+     "x": 310,
+     "y": 265
+    },
+    {
+     "id": "ST1",
+     "label": "24V",
+     "x": 310,
+     "y": 281
+    },
+    {
+     "id": "S2",
+     "label": "S2",
+     "x": 310,
+     "y": 297
+    }
+   ],
+   "hiddenPorts": [
+    "PT1",
+    "PT2",
+    "PT3",
+    "ST2",
+    "ST3"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_facing_windings_tapped_voltage_text_tag",
+     "count": 5
+    }
+   ],
+   "description": "通用规则识别：带抽头的变压器（两组相对的绕组弧，绕组中间有抽头引线）；不计算变比；待核对"
+  }
+ ],
+ "自耦 横画": [
+  {
+   "type": "autoTransformer",
+   "tag": "-T5",
+   "box": {
+    "x": 270,
+    "y": 289,
+    "w": 48,
+    "h": 6
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "0.4kV",
+     "x": 270,
+     "y": 295
+    },
+    {
+     "id": "N",
+     "label": "0V",
+     "x": 318,
+     "y": 295
+    },
+    {
+     "id": "S1",
+     "label": "230V",
+     "x": 294,
+     "y": 295
+    }
+   ],
+   "hiddenPorts": [
+    "S2",
+    "S3"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_tapped_winding_voltages_tag",
+     "count": 3
+    }
+   ],
+   "description": "通用规则识别：自耦变压器（一组绕组弧，中间有抽头引线，没有对面的绕组）；不计算变比；按降压接法认（整个绕组接输入，抽头输出），升压接法要人工对调；待核对"
+  }
+ ],
+ "自耦 电压": [
+  {
+   "type": "autoTransformer",
+   "tag": "-T1",
+   "box": {
+    "x": 290,
+    "y": 265,
+    "w": 5,
+    "h": 32
+   },
+   "ports": [
+    {
+     "id": "P1",
+     "label": "400",
+     "x": 290,
+     "y": 265
+    },
+    {
+     "id": "N",
+     "label": "0",
+     "x": 290,
+     "y": 297
+    },
+    {
+     "id": "S1",
+     "label": "230",
+     "x": 290,
+     "y": 281
+    }
+   ],
+   "hiddenPorts": [
+    "S2",
+    "S3"
+   ],
+   "evidence": [
+    {
+     "feature": "generic_transformer_tapped_winding_voltages_tag",
+     "count": 3
+    }
+   ],
+   "description": "通用规则识别：自耦变压器（一组绕组弧，中间有抽头引线，没有对面的绕组）；不计算变比；按降压接法认（整个绕组接输入，抽头输出），升压接法要人工对调；待核对"
+  }
+ ]
+}

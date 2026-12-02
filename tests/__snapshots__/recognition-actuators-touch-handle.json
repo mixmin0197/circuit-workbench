@@ -1,0 +1,58 @@
+{
+ "可拆卸手柄 常开": [
+  {
+   "type": "switch",
+   "tag": "-S1",
+   "actuator": "removable",
+   "ports": [
+    {
+     "id": "1",
+     "label": "13"
+    },
+    {
+     "id": "2",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_removable",
+     "count": 1
+    }
+   ],
+   "description": "通用规则识别：保持开关；执行机构为可拆卸手柄操作（保持型）；待核对"
+  }
+ ],
+ "触摸 旁注": [
+  {
+   "type": "buttonNO",
+   "tag": "-S4",
+   "actuator": "touch",
+   "ports": [
+    {
+     "id": "13",
+     "label": "13"
+    },
+    {
+     "id": "14",
+     "label": "14"
+    }
+   ],
+   "evidence": [
+    {
+     "feature": "generic_blade_no_terminal_labels_tag",
+     "count": 2
+    },
+    {
+     "feature": "generic_actuator_touch_text",
+     "count": 1
+    }
+   ],
+   "description": "通用规则识别：按钮（常开，自复位）；执行机构为触摸操作（松手复位）（据旁注）；待核对"
+  }
+ ]
+}

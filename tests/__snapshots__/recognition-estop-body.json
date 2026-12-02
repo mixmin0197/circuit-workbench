@@ -1,0 +1,88 @@
+{
+ "双常闭急停": [
+  {
+   "type": "estop2NC",
+   "tag": "7S1",
+   "actuator": "mushroom",
+   "box": {
+    "x": 183,
+    "y": 120.8,
+    "w": 34.5,
+    "h": 14.2
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 200,
+     "y": 125
+    },
+    {
+     "id": "2A",
+     "label": "2 · 触点1",
+     "x": 200,
+     "y": 135
+    },
+    {
+     "id": "1B",
+     "label": "1 · 触点2",
+     "x": 214,
+     "y": 125
+    },
+    {
+     "id": "2B",
+     "label": "2 · 触点2",
+     "x": 214,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_crossing_hook_terminal_labels_tag",
+    "generic_actuator_mushroom",
+    "generic_two_nc_poles_one_mushroom"
+   ]
+  },
+  {
+   "type": "estop2NC",
+   "tag": "7S2",
+   "actuator": "mushroom",
+   "box": {
+    "x": 433,
+    "y": 120.8,
+    "w": 34.5,
+    "h": 14.2
+   },
+   "ports": [
+    {
+     "id": "1A",
+     "label": "1 · 触点1",
+     "x": 450,
+     "y": 125
+    },
+    {
+     "id": "2A",
+     "label": "2 · 触点1",
+     "x": 450,
+     "y": 135
+    },
+    {
+     "id": "1B",
+     "label": "1 · 触点2",
+     "x": 464,
+     "y": 125
+    },
+    {
+     "id": "2B",
+     "label": "2 · 触点2",
+     "x": 464,
+     "y": 135
+    }
+   ],
+   "evidence": [
+    "generic_blade_crossing_hook_terminal_labels_tag",
+    "generic_actuator_mushroom",
+    "generic_two_nc_poles_one_mushroom"
+   ]
+  }
+ ]
+}
